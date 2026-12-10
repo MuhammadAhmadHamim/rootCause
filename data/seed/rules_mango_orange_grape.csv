@@ -1,0 +1,56 @@
+rule_code,module,head_atom,conditions,priority,status,source_codes,explanation_note
+O-HLB-01,orange_hlb,Sus_Orange_Huanglongbing,Crop_Orange|Sym_BlotchyMottle,30,active,"HLB1, HLB2",Asymmetrical blotchy leaf mottle on orange suggests Huanglongbing (citrus greening)
+O-HLB-02,orange_hlb,Sus_Orange_Huanglongbing,Crop_Orange|Sym_YellowShoots,30,active,"HLB1, HLB2",Yellow shoots on citrus can indicate Huanglongbing
+O-HLB-03,orange_hlb,Sus_Orange_Huanglongbing,Crop_Orange|Sym_YellowVeins|Sym_GreenIslands,30,active,"HLB1, HLB2",Yellow leaf veins with dark green islands along veins point to Huanglongbing
+O-HLB-04,orange_hlb,Sus_Orange_Huanglongbing,Crop_Orange|Sym_VeinCorking,30,active,"HLB1, HLB2",Corky leaf veins are a symptom associated with Huanglongbing
+O-HLB-05,orange_hlb,Sus_Orange_Huanglongbing,Crop_Orange|Sym_SmallLopsidedFruit|Sym_GreenBitterFruit,30,active,"HLB1, HLB2",Small lopsided fruit staying green at the bottom and tasting bitter indicates Huanglongbing
+O-HLB-06,orange_hlb,Sus_Orange_Huanglongbing,Crop_Orange|Sym_DiebackSparseCanopy,30,active,"HLB1, HLB2",Twig dieback with a sparse canopy can accompany Huanglongbing
+O-CC-01,orange_citrus_canker,Sus_Orange_CitrusCanker,Crop_Orange|Sym_RaisedCorkyLesions|Sym_YellowHalo,30,active,"CC1, CC2",Raised corky blister-like lesions with a yellow halo on orange indicate citrus canker
+O-CC-02,orange_citrus_canker,Sus_Orange_CitrusCanker,Crop_Orange|Sym_WaterSoakedMargin|Sym_LesionsBothLeafSides,30,active,"CC1, CC2",Lesions with water-soaked margins visible on both leaf sides suggest citrus canker
+O-CC-03,orange_citrus_canker,Sus_Orange_CitrusCanker,Crop_Orange|Sym_PrematureDrop|Sym_TwigDieback,30,active,"CC1, CC2",Premature leaf or fruit drop with twig dieback can occur with citrus canker
+O-CBS-01,orange_black_spot,Sus_Orange_CitrusBlackSpot,Crop_Orange|Sym_SunkenRoundFruitSpots|Sym_GrayCenterRedMargin,30,active,"CBS1, CBS2, CBS3",Small round sunken fruit lesions with gray center and reddish-brown margin indicate citrus black spot
+O-CBS-02,orange_black_spot,Sus_Orange_CitrusBlackSpot,Crop_Orange|Sym_CrackedDarkLesions,30,active,"CBS1, CBS2, CBS3",Dark flat lesions with cracked surfaces on fruit suggest citrus black spot
+O-CBS-03,orange_black_spot,Sus_Orange_CitrusBlackSpot,Crop_Orange|Sym_ReddishFreckles|Sym_SpotsAtColorChange,30,active,"CBS1, CBS2, CBS3",Reddish freckle depressions appearing at fruit color change indicate citrus black spot
+O-CBS-04,orange_black_spot,Sus_Orange_CitrusBlackSpot,Crop_Orange|Sym_RedBrownLeafSpots,30,active,"CBS1, CBS2, CBS3",Circular red-brown leaf spots can accompany citrus black spot
+M-AN-01,mango_anthracnose,Sus_Mango_Anthracnose,Crop_Mango|Sym_SunkenBlackFruitLesions,30,active,"MA1, MA2",Large sunken black lesions on mango fruit indicate anthracnose
+M-AN-02,mango_anthracnose,Sus_Mango_Anthracnose,Crop_Mango|Sym_TearStains,30,active,"MA1, MA2",Dark tear-stain decay streaks or spots on mango fruit suggest anthracnose
+M-AN-03,mango_anthracnose,Sus_Mango_Anthracnose,Crop_Mango|Sym_BlackPanicleSpots|Sym_FlowerDeath,30,active,"MA1, MA2",Black or dark-brown panicle spots with flower death indicate mango anthracnose
+M-AN-04,mango_anthracnose,Sus_Mango_Anthracnose,Crop_Mango|Sym_AngularLeafSpots|Sym_DarkStemLesions,30,active,"MA1, MA2",Angular brown-to-black leaf spots and dark green stem lesions suggest anthracnose
+M-AN-05,mango_anthracnose,Sus_Mango_Anthracnose,Crop_Mango|Sym_FruitDrop,30,active,"MA1, MA2",Premature drop of young infected mango fruit can indicate anthracnose
+M-PM-01,mango_powdery_mildew,Sus_Mango_PowderyMildew,Crop_Mango|Sym_PowderOnFlush|Sym_PowderEitherLeafSide,30,active,MPM1,White powdery growth on young mango flush and leaf surfaces indicates powdery mildew
+M-PM-02,mango_powdery_mildew,Sus_Mango_PowderyMildew,Crop_Mango|Sym_PowderOnFlowers|Sym_PanicleShrivel,30,active,MPM1,White powder on flowers with blackening and shriveling panicles indicates mango powdery mildew
+M-PM-03,mango_powdery_mildew,Sus_Mango_PowderyMildew,Crop_Mango|Sym_PowderOnSmallFruit|Sym_FruitDrop,30,active,MPM1,White powder on small mango fruit associated with fruit drop indicates powdery mildew
+M-BBS-01,mango_bacterial_black_spot,Sus_Mango_BacterialBlackSpot,Crop_Mango|Sym_BlackRaisedAngularSpots|Sym_GreasyMargins,30,active,"MBB1, MBB2, MBB3",Black raised angular leaf spots with greasy margins on mango indicate bacterial black spot
+M-BBS-02,mango_bacterial_black_spot,Sus_Mango_BacterialBlackSpot,Crop_Mango|Sym_LenticelSpecks|Sym_ScabbyFruit,30,active,"MBB1, MBB2, MBB3",Water-soaked lenticel specks and raised scabby fruit lesions indicate mango bacterial black spot
+M-BBS-03,mango_bacterial_black_spot,Sus_Mango_BacterialBlackSpot,Crop_Mango|Sym_CrackingOozing|Sym_GreyCrackedOldSpots,30,active,"MBB1, MBB2, MBB3",Cracking and oozing lesions that turn grey and cracked when old suggest bacterial black spot
+M-BBS-04,mango_bacterial_black_spot,Sus_Mango_BacterialBlackSpot,Crop_Mango|Sym_TwigLesions|Sym_YellowHalo,30,active,"MBB1, MBB2, MBB3",Black cracked twig lesions with yellow halos can accompany mango bacterial black spot
+G-DM-01,grapes_downy_mildew,Sus_Grapes_DownyMildew,Crop_Grapes|Sym_YellowOilSpots|Sym_WhiteDownyUnderside,30,active,"GDM1, GDM2, GDM3",Yellow oil-like upper leaf spots with white downy growth underneath indicate grape downy mildew
+G-DM-02,grapes_downy_mildew,Sus_Grapes_DownyMildew,Crop_Grapes|Sym_VeinLimitedAngular|Sym_BrownReddishLesions,30,active,"GDM1, GDM2, GDM3",Vein-limited angular lesions turning brown or reddish suggest grape downy mildew
+G-DM-03,grapes_downy_mildew,Sus_Grapes_DownyMildew,Crop_Grapes|Sym_BrownShriveledBerries,30,active,"GDM1, GDM2, GDM3",Brown shriveled berries can indicate grape downy mildew
+G-PM-01,grapes_powdery_mildew,Sus_Grapes_PowderyMildew,Crop_Grapes|Sym_WhitePowderSurfaces|Sym_UpperLeafGrowth,30,active,"GPM1, GPM2, GPM3",White powdery growth on upper leaf surfaces and shoots/fruit indicates grape powdery mildew
+G-PM-02,grapes_powdery_mildew,Sus_Grapes_PowderyMildew,Crop_Grapes|Sym_AshGrayGrowth|Sym_DistortedLeaves,30,active,"GPM1, GPM2, GPM3",Ash-gray fungal growth and distorted leaves suggest grape powdery mildew
+G-PM-03,grapes_powdery_mildew,Sus_Grapes_PowderyMildew,Crop_Grapes|Sym_CrackedRussetedBerries,30,active,"GPM1, GPM2, GPM3",Cracked or russeted berries can indicate grape powdery mildew
+G-BR-01,grapes_black_rot,Sus_Grapes_BlackRot,Crop_Grapes|Sym_TanCircularSpots|Sym_ReddishBrownBorder|Sym_BlackDotsCenter,30,active,"GBR1, GBR2, GBR3, GBR4",Tan circular leaf spots with reddish-brown borders and tiny black dots in centers indicate black rot
+G-BR-02,grapes_black_rot,Sus_Grapes_BlackRot,Crop_Grapes|Sym_WhitishBerryRing,30,active,"GBR1, GBR2, GBR3, GBR4",Whitish berry spots surrounded by a brown ring suggest grape black rot
+G-BR-03,grapes_black_rot,Sus_Grapes_BlackRot,Crop_Grapes|Sym_BlackMummies,30,active,"GBR1, GBR2, GBR3, GBR4",Berries shriveled into hard black mummies are a classic sign of grape black rot
+G-BR-04,grapes_black_rot,Sus_Grapes_BlackRot,Crop_Grapes|Sym_SunkenShootLesions,30,active,"GBR1, GBR2, GBR3, GBR4",Sunken purple-black shoot lesions can accompany grape black rot
+O-HLB-07,orange_hlb,Risk_HighSpread,Sus_Orange_Huanglongbing|Field_AsianCitrusPsyllidPresent,30,active,"HLB1, HLB2",Asian citrus psyllids vector HLB and increase spread risk
+O-HLB-08,orange_hlb,Act_ManagePsyllidsAndUseCleanNurseryStock,Sus_Orange_Huanglongbing,50,active,"HLB1, HLB2",Vector management and clean nursery stock are essential for HLB management
+O-HLB-09,orange_hlb,Act_MaintainBalancedNutritionForHLB,Sus_Orange_Huanglongbing,70,active,HLB2,Balanced nutrition and consistent watering support HLB-affected trees without curing infection
+O-CC-04,orange_citrus_canker,Risk_HighSpread,Sus_Orange_CitrusCanker|Wx_RainRecent,30,active,CC1,Wind-driven rain and wet foliage favor citrus canker spread
+O-CC-05,orange_citrus_canker,Act_InstallWindbreaksAndAvoidOverheadIrrigation,Sus_Orange_CitrusCanker,70,active,CC1,Windbreaks and avoiding overhead irrigation reduce citrus canker spread
+O-CC-06,orange_citrus_canker,Act_SanitizeToolsAndUseCleanNurseryStock,Sus_Orange_CitrusCanker,70,active,CC1,Sanitizing equipment and using clean nursery stock help limit citrus canker spread
+O-CBS-05,orange_black_spot,Risk_HighSpread,Sus_Orange_CitrusBlackSpot|Wx_LeafWetnessLong,30,active,CBS1,Prolonged leaf wetness favors citrus black spot spore infection
+O-CBS-06,orange_black_spot,Act_UseDripIrrigationAndRemoveDebris,Sus_Orange_CitrusBlackSpot,70,active,"CBS1, CBS2",Reducing leaf litter and avoiding overhead wetness lower citrus black spot pressure
+O-CBS-07,orange_black_spot,Act_RotateFungicideGroupsForResistance,Sus_Orange_CitrusBlackSpot,50,active,CBS2,Rotate fungicide modes of action and avoid overusing FRAC 11 sprays
+M-AN-06,mango_anthracnose,Risk_HighSpread,Sus_Mango_Anthracnose|Wx_RainRecent,30,active,"MA1, MA2",Rain and wet panicles or fruit favor mango anthracnose infection
+M-AN-07,mango_anthracnose,Act_PruneForCanopyAirflowAndSanitize,Sus_Mango_Anthracnose,70,active,"MA1, MA2",Canopy pruning for airflow and removing fallen debris reduce anthracnose inoculum
+M-PM-04,mango_powdery_mildew,Act_PruneForCanopyAirflowAndSanitize,Sus_Mango_PowderyMildew,70,active,MPM1,Pruning for airflow and sanitation help reduce mango powdery mildew pressure
+M-BBS-05,mango_bacterial_black_spot,Risk_HighSpread,Sus_Mango_BacterialBlackSpot|Wx_RainRecent,30,active,MBB1,Rain and wind-driven moisture favor mango bacterial black spot spread
+M-BBS-06,mango_bacterial_black_spot,Act_ApplyCopperBactericideInWetSeason,Sus_Mango_BacterialBlackSpot|Risk_HighSpread,50,active,MBB1,Copper bactericide sprays help suppress bacterial black spot during wet periods
+M-BBS-07,mango_bacterial_black_spot,Act_InstallWindbreaksAndAvoidOverheadIrrigation,Sus_Mango_BacterialBlackSpot,70,active,MBB1,Windbreaks and avoiding canopy-wetting irrigation reduce bacterial black spot
+G-DM-04,grapes_downy_mildew,Risk_HighSpread,Sus_Grapes_DownyMildew|Wx_RainRecent,30,active,"GDM1, GDM2",Rain and moisture drive grape downy mildew infections
+G-DM-05,grapes_downy_mildew,Act_ApplyPreventiveFungicideBeforeBloom,Sus_Grapes_DownyMildew|Risk_HighSpread,50,active,"GDM1, GDM2",Preventive fungicide applications before bloom and during wet periods help manage downy mildew
+G-PM-04,grapes_powdery_mildew,Act_PruneForCanopyAirflowAndSanitize,Sus_Grapes_PowderyMildew,70,active,GPM1,Canopy management and leaf pulling improve airflow and spray coverage for grape powdery mildew
+G-BR-05,grapes_black_rot,Act_RemoveMummiesAndPruneCanopy,Sus_Grapes_BlackRot,70,active,"GBR1, GBR2",Removing mummies and pruning infected wood cut primary black rot inoculum
+G-BR-06,grapes_black_rot,Act_ApplyPreBloomAndPostBloomFungicides,Sus_Grapes_BlackRot|Risk_HighSpread,50,active,"GBR1, GBR2",Timed fungicide applications around bloom through post-bloom protect developing grape clusters

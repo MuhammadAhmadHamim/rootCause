@@ -1,0 +1,255 @@
+rule_code,module,head_atom,conditions,priority,status,source_codes,explanation_note
+TPL1-01,templates_cnn,Sus_Tomato_BacterialSpot,CNN_ConfHigh|Dx_Tomato_BacterialSpot,30,active,DESIGN,High-confidence CNN diagnosis for tomato bacterial spot
+TPL1-02,templates_cnn,Sus_Tomato_EarlyBlight,CNN_ConfHigh|Dx_Tomato_EarlyBlight,30,active,DESIGN,High-confidence CNN diagnosis for tomato early blight
+TPL1-03,templates_cnn,Sus_Tomato_LateBlight,CNN_ConfHigh|Dx_Tomato_LateBlight,30,active,DESIGN,High-confidence CNN diagnosis for tomato late blight
+TPL1-04,templates_cnn,Sus_Tomato_LeafMold,CNN_ConfHigh|Dx_Tomato_LeafMold,30,active,DESIGN,High-confidence CNN diagnosis for tomato leaf mold
+TPL1-05,templates_cnn,Sus_Tomato_SeptoriaLeafSpot,CNN_ConfHigh|Dx_Tomato_SeptoriaLeafSpot,30,active,DESIGN,High-confidence CNN diagnosis for tomato septoria leaf spot
+TPL1-06,templates_cnn,Sus_Tomato_SpiderMites,CNN_ConfHigh|Dx_Tomato_SpiderMites,30,active,DESIGN,High-confidence CNN diagnosis for tomato spider mites
+TPL1-07,templates_cnn,Sus_Tomato_TargetSpot,CNN_ConfHigh|Dx_Tomato_TargetSpot,30,active,DESIGN,High-confidence CNN diagnosis for tomato target spot
+TPL1-08,templates_cnn,Sus_Tomato_MosaicVirus,CNN_ConfHigh|Dx_Tomato_MosaicVirus,30,active,DESIGN,High-confidence CNN diagnosis for tomato mosaic virus
+TPL1-09,templates_cnn,Sus_Tomato_YellowLeafCurlVirus,CNN_ConfHigh|Dx_Tomato_YellowLeafCurlVirus,30,active,DESIGN,High-confidence CNN diagnosis for tomato yellow leaf curl virus
+TPL1-10,templates_cnn,Sus_Potato_EarlyBlight,CNN_ConfHigh|Dx_Potato_EarlyBlight,30,active,DESIGN,High-confidence CNN diagnosis for potato early blight
+TPL1-11,templates_cnn,Sus_Potato_LateBlight,CNN_ConfHigh|Dx_Potato_LateBlight,30,active,DESIGN,High-confidence CNN diagnosis for potato late blight
+TPL1-12,templates_cnn,Sus_Pepper_BacterialSpot,CNN_ConfHigh|Dx_Pepper_BacterialSpot,30,active,DESIGN,High-confidence CNN diagnosis for pepper bacterial spot
+TPL2-01,templates_cnn,Act_ContinueRoutineScouting,CNN_ConfHigh|Dx_Tomato_Healthy,70,active,"LB1, LB5",Regular scouting when tomato crop appears healthy with high CNN confidence
+TPL2-02,templates_cnn,Act_ContinueRoutineScouting,CNN_ConfHigh|Dx_Potato_Healthy,70,active,"LB1, LB5",Regular scouting when potato crop appears healthy with high CNN confidence
+TPL3-01,templates_pathogen,Path_EarlyBlight,Sus_Tomato_EarlyBlight,30,active,"EB4, PE1",Shared early blight pathogen inferred from tomato early blight
+TPL3-02,templates_pathogen,Path_EarlyBlight,Sus_Potato_EarlyBlight,30,active,"EB4, PE1",Shared early blight pathogen inferred from potato early blight
+TPL3-03,templates_pathogen,Path_LateBlight,Sus_Tomato_LateBlight,30,active,"LB2, LB5",Shared late blight pathogen inferred from tomato late blight
+TPL3-04,templates_pathogen,Path_LateBlight,Sus_Potato_LateBlight,30,active,"LB2, LB5",Shared late blight pathogen inferred from potato late blight
+TPL3-05,templates_pathogen,Path_BacterialSpot,Sus_Tomato_BacterialSpot,30,active,"BS5, BS2",Shared bacterial spot pathogen inferred from tomato bacterial spot
+TPL3-06,templates_pathogen,Path_BacterialSpot,Sus_Pepper_BacterialSpot,30,active,"BS5, BS3",Shared bacterial spot pathogen inferred from pepper bacterial spot
+TPL4-01,templates_escalation,Escalate_Agronomist,Sus_Tomato_BacterialSpot|Sev_Severe|Risk_HighSpread,10,active,DESIGN,Severe tomato bacterial spot with high spread risk requires agronomist escalation
+TPL4-02,templates_escalation,Escalate_Agronomist,Sus_Tomato_EarlyBlight|Sev_Severe|Risk_HighSpread,10,active,DESIGN,Severe tomato early blight with high spread risk requires agronomist escalation
+TPL4-03,templates_escalation,Escalate_Agronomist,Sus_Tomato_LateBlight|Sev_Severe|Risk_HighSpread,10,active,DESIGN,Severe tomato late blight with high spread risk requires agronomist escalation
+TPL4-04,templates_escalation,Escalate_Agronomist,Sus_Tomato_LeafMold|Sev_Severe|Risk_HighSpread,10,active,DESIGN,Severe tomato leaf mold with high spread risk requires agronomist escalation
+TPL4-05,templates_escalation,Escalate_Agronomist,Sus_Tomato_SeptoriaLeafSpot|Sev_Severe|Risk_HighSpread,10,active,DESIGN,Severe tomato septoria leaf spot with high spread risk requires agronomist escalation
+TPL4-06,templates_escalation,Escalate_Agronomist,Sus_Tomato_SpiderMites|Sev_Severe|Risk_HighSpread,10,active,DESIGN,Severe tomato spider mites with high spread risk requires agronomist escalation
+TPL4-07,templates_escalation,Escalate_Agronomist,Sus_Tomato_TargetSpot|Sev_Severe|Risk_HighSpread,10,active,DESIGN,Severe tomato target spot with high spread risk requires agronomist escalation
+TPL4-08,templates_escalation,Escalate_Agronomist,Sus_Tomato_MosaicVirus|Sev_Severe|Risk_HighSpread,10,active,DESIGN,Severe tomato mosaic virus with high spread risk requires agronomist escalation
+TPL4-09,templates_escalation,Escalate_Agronomist,Sus_Tomato_YellowLeafCurlVirus|Sev_Severe|Risk_HighSpread,10,active,DESIGN,Severe tomato yellow leaf curl virus with high spread risk requires agronomist escalation
+TPL4-10,templates_escalation,Escalate_Agronomist,Sus_Potato_EarlyBlight|Sev_Severe|Risk_HighSpread,10,active,DESIGN,Severe potato early blight with high spread risk requires agronomist escalation
+TPL4-11,templates_escalation,Escalate_Agronomist,Sus_Potato_LateBlight|Sev_Severe|Risk_HighSpread,10,active,DESIGN,Severe potato late blight with high spread risk requires agronomist escalation
+TPL4-12,templates_escalation,Escalate_Agronomist,Sus_Pepper_BacterialSpot|Sev_Severe|Risk_HighSpread,10,active,DESIGN,Severe pepper bacterial spot with high spread risk requires agronomist escalation
+TPL4-13,templates_escalation,Escalate_Agronomist,Sus_Pepper_Tobamovirus|Sev_Severe|Risk_HighSpread,10,active,DESIGN,Severe pepper tobamovirus with high spread risk requires agronomist escalation
+X-SEV-01,shared_severity,Sev_Mild,Sym_LesionCoverageUnder10pct,30,active,DESIGN,Lesion coverage under 10% maps to mild severity
+X-SEV-02,shared_severity,Sev_Moderate,Sym_LesionCoverage10to30pct,30,active,DESIGN,Lesion coverage of 10-30% maps to moderate severity
+X-SEV-03,shared_severity,Sev_Severe,Sym_LesionCoverageOver30pct,30,active,DESIGN,Lesion coverage over 30% maps to severe severity
+X-CNN-01,shared_cnn,Act_ConfirmBySymptoms,CNN_ConfMedium,30,active,DESIGN,Medium CNN confidence requires symptom confirmation
+X-CNN-02,shared_cnn,Act_RequestAnotherImage,CNN_ConfLow,30,active,DESIGN,Low CNN confidence requires another image
+X-EB-01,shared_early_blight,Risk_HighSpread,Path_EarlyBlight|Wx_TempWarm|Wx_HumidityHigh,30,active,EB1,Infection is rapid under warm and humid conditions
+X-EB-02,shared_early_blight,Risk_HighSpread,Path_EarlyBlight|Wx_RainRecent,30,active,EB6,Early blight is favored by recent rainfall
+X-EB-03,shared_early_blight,Risk_HighSpread,Path_EarlyBlight|Wx_HeavyDew,30,active,EB6,Early blight is favored by heavy dews
+X-EB-04,shared_early_blight,Risk_HighSpread,Path_EarlyBlight|Wx_AlternatingWetDry,30,active,"PE2, PE4",Alternating wet and dry periods favor early blight spores
+X-EB-05,shared_early_blight,Risk_HighSpread,Path_EarlyBlight|Field_PlantStress,30,active,"PE2, PE3, EB3",Stressed or low-vigor plants are more susceptible
+X-EB-06,shared_early_blight,Act_UseDripOrAvoidOverheadIrrigation,Path_EarlyBlight|Field_OverheadIrrigation,70,active,"EB1, EB2, EB3",Use drip irrigation or avoid overhead irrigation
+X-EB-07,shared_early_blight,Act_ImproveAirflowByStakingAndSpacing,Path_EarlyBlight|Field_DensePlanting,70,active,"EB2, EB7, EB3",Improve airflow by staking and proper plant spacing
+X-EB-08,shared_early_blight,Act_CropRotation,Path_EarlyBlight|Field_SameFamilyPrevCrop,70,active,"EB1, EB7",Rotate away from solanaceous crops for at least two years
+X-EB-09,shared_early_blight,Act_ControlNightshadeWeedsAndVolunteers,Path_EarlyBlight|Field_NightshadeWeedsPresent,70,active,"EB3, EB7",Control nightshade weeds and volunteer plants
+X-EB-10,shared_early_blight,Act_RemoveCropDebris,Path_EarlyBlight,70,active,"EB1, EB6, PE1",Remove crop debris where pathogen survives
+X-EB-11,shared_early_blight,Act_UseResistantVarietyButExpectSomeDisease,Path_EarlyBlight,70,active,"EB3, EB7",Resistant cultivars reduce disease but are not immune
+X-EB-12,shared_early_blight,Act_UsePathogenFreeSeedAndTransplants,Path_EarlyBlight|Field_InfectedTransplantsOrSeed,70,active,"EB6, EB7",Start with pathogen-free seed and transplants
+X-EB-13,shared_early_blight,Act_ConsiderFungicide,Path_EarlyBlight|Hist_SevereEveryYear,50,active,EB6,Consider early fungicide where early blight is severe every year
+X-EB-14,shared_early_blight,Act_FungicideEvery7to14Days,Path_EarlyBlight|Hist_SevereEveryYear|Stage_Fruiting,50,active,EB1,Apply fungicide every 7-14 days starting from fruit set when severe annually
+X-EB-15,shared_early_blight,Safe_AvoidFRAC11Fungicides,Path_EarlyBlight|Field_QoIInsensitivityKnown,10,active,EB7,Avoid FRAC group 11 fungicides when QoI insensitivity is known
+X-EB-16,shared_early_blight,Act_RemoveInfectedLeaves,Path_EarlyBlight|Sym_FewLowerLeavesInfected,70,active,"EB7, EB3",Remove infected lower leaves when only a few are affected
+X-EB-17,shared_early_blight,Act_LimitPruningToOneThird,Act_RemoveInfectedLeaves,70,active,EB7,Do not remove more than one-third of foliage
+X-EB-18,shared_early_blight,Act_SanitizeToolsAndWashHands,Act_RemoveInfectedLeaves,70,active,EB7,Sanitize tools and wash hands after pruning infected leaves
+X-LB-01,shared_late_blight,Risk_HighSpread,Path_LateBlight|Wx_TempCool|Wx_RainRecent,30,active,"LB1, LB2, LB5",Cool and wet weather favors late blight spread
+X-LB-02,shared_late_blight,Risk_HighSpread,Path_LateBlight|Wx_TempCool|Wx_HumidityHigh,30,active,"LB2, LB5, LB6",Cool and humid or foggy weather favors late blight spread
+X-LB-03,shared_late_blight,Risk_LowSpread,Path_LateBlight|Wx_TempHot|Wx_HumidityLow,30,active,"LB2, LB5, LB4",Hot dry weather slows or halts late blight spread
+X-LB-04,shared_late_blight,Act_ScoutDaily,Path_LateBlight|Risk_HighSpread,70,active,"LB1, LB3",Scout daily or more often when late blight spread risk is high
+X-LB-05,shared_late_blight,Act_ConsiderFungicide,Path_LateBlight|Risk_HighSpread,50,active,"LB5, LB6, PL2",Consider protectant fungicide when weather favors late blight
+X-LB-06,shared_late_blight,Act_ApplyFungicidePreventivelyNotAfterInfection,Path_LateBlight|Risk_HighSpread,50,active,"LB5, LB6, PL2",Apply fungicide preventively before infection occurs
+X-LB-07,shared_late_blight,Act_ShortenSprayInterval,Path_LateBlight|Risk_HighSpread|Act_ConsiderFungicide,50,active,"LB1, LB6",Shorten spray interval while favorable conditions persist
+X-LB-08,shared_late_blight,Act_DoNotRelyOnFungicideAlone,Path_LateBlight,70,active,PL2,Combine fungicides with integrated management practices
+X-LB-09,shared_late_blight,Safe_AvoidEradicantFungicideReliance,Path_LateBlight|Sev_Severe,10,active,PL2,Avoid relying on eradicant fungicide for established severe disease to reduce resistance risk
+X-LB-10,shared_late_blight,Act_DestroyVolunteersAndCullPiles,Path_LateBlight|Field_VolunteerPlantsOrCullPiles,70,active,"LB2, PL2, PL5",Destroy volunteer plants and cull piles that harbor late blight
+X-LB-11,shared_late_blight,Act_UseHealthyCertifiedSeedAndTransplants,Path_LateBlight|Field_InfectedTransplantsOrSeed,70,active,"LB5, PL2, PL5",Use healthy certified seed and transplants
+X-LB-12,shared_late_blight,Act_AvoidFrequentOrNightIrrigation,Path_LateBlight|Field_OverheadIrrigation,70,active,"PL2, PL3",Avoid frequent or night irrigation that prolongs leaf wetness
+X-LB-13,shared_late_blight,Act_ControlNightshadeWeeds,Path_LateBlight|Field_NightshadeWeedsPresent,70,active,"LB2, PL2",Control nightshade weed hosts
+X-LB-14,shared_late_blight,Act_AlertNeighborsAndCheckExtensionAdvisories,Path_LateBlight|Risk_HighSpread,70,active,"PL2, LB1",Check regional extension advisories and alert nearby growers during high spread risk
+X-LB-15,shared_late_blight,Act_RotateFungicideGroupsOrTankMix,Path_LateBlight|Act_ConsiderFungicide,50,active,LB5,Rotate fungicide modes of action or tank mix when spraying
+X-LB-16,shared_late_blight,Act_ConsiderCopperProtectant,Path_LateBlight|Pref_Organic,50,active,"LB4, PL2",Consider fixed copper protectant for organic production after checking label
+X-BS-01,shared_bacterial_spot,Risk_HighSpread,Path_BacterialSpot|Wx_TempWarm|Wx_HumidityHigh,30,active,"BS5, BS2",Warm temperatures and high humidity favor bacterial spot spread
+X-BS-02,shared_bacterial_spot,Risk_HighSpread,Path_BacterialSpot|Wx_RainRecent,30,active,BS5,Frequent rain or overhead irrigation favors bacterial spot spread
+X-BS-03,shared_bacterial_spot,Act_AvoidOverheadIrrigation,Path_BacterialSpot|Field_OverheadIrrigation,70,active,BS5,Avoid overhead irrigation to limit bacterial splash dispersal
+X-BS-04,shared_bacterial_spot,Act_UseCertifiedPathogenFreeSeedAndTransplants,Path_BacterialSpot|Field_InfectedTransplantsOrSeed,70,active,"BS2, BS1, BS4",Use certified pathogen-free seed and transplants
+X-BS-05,shared_bacterial_spot,Act_DiscardSymptomaticTransplants,Path_BacterialSpot|Stage_Seedling,50,active,BS5,Discard symptomatic transplants since infected plants cannot be cured
+X-BS-06,shared_bacterial_spot,Act_RemoveVolunteersAndDebris,Path_BacterialSpot|Field_VolunteersOrDebris,70,active,"BS2, BS5",Remove volunteer plants and crop debris
+X-BS-07,shared_bacterial_spot,Act_RotateOutOfTomatoAndPepper,Path_BacterialSpot,70,active,BS2,Rotate out of tomato and pepper crops
+X-BS-08,shared_bacterial_spot,Act_SanitizeToolsAndHands,Path_BacterialSpot,70,active,"BS5, BS4",Sanitize tools and wash hands as bacteria spread on equipment and foliage
+X-BS-09,shared_bacterial_spot,Act_RemoveSymptomaticLeaves,Path_BacterialSpot|Sev_Mild|Field_SmallGarden,70,active,BS5,Remove mildly symptomatic leaves in small garden settings
+X-BS-10,shared_bacterial_spot,Act_ConsiderCopperBactericide,Path_BacterialSpot|Risk_HighSpread,50,active,"BS1, BS4",Consider preventive fixed copper bactericide when spread risk is high
+X-BS-11,shared_bacterial_spot,Act_TankMixCopperWithMancozeb,Act_ConsiderCopperBactericide,50,active,"BS4, BS3",Tank-mixing copper with mancozeb increases bactericidal effectiveness
+X-BS-12,shared_bacterial_spot,Safe_AvoidCopperAlone,Path_BacterialSpot|Field_CopperResistanceKnown,10,active,"BS4, BS5, BS8",Avoid copper alone where copper-resistant bacterial spot strains are known
+X-BS-13,shared_bacterial_spot,Act_AlternateWithNonCopperProduct,Path_BacterialSpot|Field_CopperResistanceKnown,50,active,"BS8, BS3",Alternate with non-copper products when copper resistance is present
+X-BS-14,shared_bacterial_spot,Risk_FruitLossLikely,Path_BacterialSpot|Sym_FruitSpots,30,active,BS5,Fruit spots can render harvested fruit unmarketable
+X-BS-15,shared_bacterial_spot,Act_MaintainBalancedFertility,Path_BacterialSpot,70,active,BS4,Maintain balanced fertility since low fertility increases susceptibility
+X-BS-16,shared_bacterial_spot,Act_ScoutOnWetHumidDays,Path_BacterialSpot|Wx_HumidityHigh,70,active,BS5,Scout closely during wet and humid periods
+X-BS-17,shared_bacterial_spot,Act_ConsiderHotWaterSeedTreatment,Path_BacterialSpot|Field_InfectedTransplantsOrSeed,50,active,"BS5, BS6",Consider hot water seed treatment to reduce seedborne bacteria
+X-SAF-01,shared_safety,Safe_CheckLabelPHIandREI,Act_ConsiderFungicide,10,active,SF1,Check product label for preharvest interval (PHI) and restricted-entry interval (REI)
+X-SAF-02,shared_safety,Safe_CheckLabelPHIandREI,Act_ConsiderCopperBactericide,10,active,SF1,Check product label for preharvest interval (PHI) and restricted-entry interval (REI)
+X-SAF-03,shared_safety,Treatment_NotRecommended,Act_ConsiderFungicide|Safe_ProductPHILongerThanHarvestWindow,10,active,"SF1, SF3",Do not recommend product when PHI exceeds planned harvest window
+X-SAF-04,shared_safety,Act_ChooseShorterPHIProductOrDelayHarvest,Treatment_NotRecommended|Safe_ProductPHILongerThanHarvestWindow,50,active,"SF1, SF3",Select a shorter-PHI option or delay harvest until PHI passes
+X-SAF-05,shared_safety,Safe_UseLongestPHIAndREI,Safe_TankMixPlanned,10,active,SF1,Use the longest PHI and REI among products in a tank mix
+X-SAF-06,shared_safety,Safe_NoHandLabourInTreatedAreaUntilREIEnds,Safe_ProductREIActive,10,active,SF2,Restrict hand labor in treated areas until the REI expires
+X-SAF-07,shared_safety,Safe_ObserveREIBeforeHarvestEntry,Safe_ProductREIActive|Stage_Harvest,10,active,SF4,Observe REI restrictions before entering for harvest even if PHI differs
+X-SAF-08,shared_safety,Act_RotateFungicideGroups,Act_ConsiderFungicide,50,active,"EB7, PE3, LB5",Rotate fungicide groups to manage resistance risk
+X-SAF-09,shared_safety,Safe_ProductMustBeLabeledForGreenhouseUse,Act_ConsiderFungicide|Field_GreenhouseOrTunnel,10,active,LM1,Confirm product label allows greenhouse or high-tunnel use
+X-SAF-10,shared_safety,Act_ConfirmOrganicLabelStatus,Act_ConsiderFungicide|Pref_Organic,50,active,PL2,Verify organic approval on the product label before application
+X-SAF-11,shared_safety,Safe_FollowLabelAndLocalRegulations,Act_ConsiderFungicide,10,active,"SP2, BS5",Always follow pesticide label directions and local regulations
+X-SAF-12,shared_safety,Act_ConsiderNonChemicalOptions,Safe_ProductPHILongerThanHarvestWindow|Treatment_NotRecommended,50,active,"DESIGN, SM2",Consider non-chemical alternatives when frequent harvests restrict synthetic PHI windows
+T-EB-01,tomato_early_blight,Sus_Tomato_EarlyBlight,Crop_Tomato|Sym_BrownSpotsOlderLeaves|Sym_ConcentricRings,30,active,"EB5, EB2",Older tomato leaves with brown spots and concentric rings indicate early blight
+T-EB-02,tomato_early_blight,Sus_Tomato_EarlyBlight,Crop_Tomato|Sym_BrownSpotsOlderLeaves|Sym_YellowHalo,30,active,"EB5, EB6",Older tomato leaves with brown spots and yellow halos indicate early blight
+T-EB-03,tomato_early_blight,Sus_Tomato_EarlyBlight,Crop_Tomato|Stage_Seedling|Sym_DarkCankerAtSeedlingStemBase,30,active,EB1,Dark stem-base cankers on tomato seedlings indicate early blight
+T-EB-04,tomato_early_blight,Act_MonitorWithoutFungicide,Crop_Tomato|Path_EarlyBlight|Sev_Mild|Stage_Fruiting,70,active,"EB2, EB7",Mild lower-leaf early blight after fruit set often needs monitoring without fungicide
+T-EB-05,tomato_early_blight,Act_ControlRecommended,Crop_Tomato|Path_EarlyBlight|Sym_SpreadingToYoungerLeaves|Stage_Vegetative,50,active,EB2,Active control may be warranted if spreading to younger leaves during vegetative growth
+T-LB-01,tomato_late_blight,Sus_Tomato_LateBlight,Crop_Tomato|Sym_WaterSoakedGreasyLesions|Wx_HumidityHigh,30,active,"LB7, LB3",Water-soaked greasy tomato lesions in high humidity indicate late blight
+T-LB-02,tomato_late_blight,Sus_Tomato_LateBlight,Crop_Tomato|Sym_WhiteFuzzOnLeaf|Wx_HumidityHigh,30,active,"LB3, LB7",White fungal growth on tomato leaves in humid conditions indicates late blight
+T-LB-03,tomato_late_blight,Sus_Tomato_LateBlight,Crop_Tomato|Sym_DarkFirmStemLesions|Wx_TempCool,30,active,LB5,Firm dark brown tomato stem lesions in cool weather indicate late blight
+T-LB-04,tomato_late_blight,Act_RemoveAndDestroyInfectedPlants,Crop_Tomato|Path_LateBlight|Sev_Severe,50,active,LB4,Remove and destroy severely late-blight-infected tomato plants
+T-LB-05,tomato_late_blight,Act_DoNotCompostInfectedPlants,Crop_Tomato|Path_LateBlight|Sev_Severe,10,active,LB4,Do not compost late-blight-infected plant material
+T-LB-06,tomato_late_blight,Act_TreatAsLateBlightUntilConfirmed,Sus_Tomato_LateBlight|Sus_Tomato_EarlyBlight,30,active,"DESIGN, LB8",Treat as late blight until confirmed when both late and early blight are suspected
+T-LB-07,tomato_late_blight,Act_ConfirmDiagnosisWithExtension,Sus_Tomato_LateBlight|Sus_Tomato_SeptoriaLeafSpot,30,active,LB1,Confirm diagnosis with extension when late blight and septoria leaf spot overlap
+T-LB-08,tomato_late_blight,Act_ConfirmDiagnosisWithExtension,Sus_Tomato_LateBlight|Sus_Tomato_LeafMold,30,active,"LB1, LB8",Confirm diagnosis with extension when late blight and leaf mold overlap
+T-BS-01,tomato_bacterial_spot,Sus_Tomato_BacterialSpot,Crop_Tomato|Sym_SmallDarkSpotsWaterSoakedUnderside|Wx_HumidityHigh,30,active,"EB4, BS1",Small dark spots water-soaked on underside in high humidity suggest bacterial spot
+T-BS-02,tomato_bacterial_spot,Sus_Tomato_BacterialSpot,Crop_Tomato|Sym_SpotCenterFallsOut,30,active,EB4,Lesion centers dropping out can indicate bacterial spot
+T-BS-03,tomato_bacterial_spot,Sus_Tomato_BacterialSpot,Crop_Tomato|Sym_RaisedScabbyFruitSpots|Sym_WhiteHaloOnFruitSpot,30,active,BS5,Raised scabby tomato fruit spots with white halo indicate bacterial spot
+T-BS-04,tomato_bacterial_spot,Act_ConsiderAcibenzolarAlternatingWithCopperMancozeb,Crop_Tomato|Path_BacterialSpot|Field_CopperResistanceKnown,50,active,"BS3, BS7",Consider acibenzolar-S-methyl alternating with copper-mancozeb on tomato where copper resistance exists
+T-BS-05,tomato_bacterial_spot,Act_InspectLesionSizeAndLeafUnderside,Sus_Tomato_BacterialSpot|Sus_Tomato_EarlyBlight,30,active,EB4,Inspect lesion size leaf underside and center drop to distinguish bacterial spot from early blight
+T-BS-06,tomato_bacterial_spot,Act_RecommendLabConfirmation,Sus_Tomato_BacterialSpot|Sus_Tomato_TargetSpot,30,active,"TS1, TS3, TS4",Recommend lab confirmation when bacterial spot and target spot look similar
+T-LM-01,tomato_leaf_mold,Sus_Tomato_LeafMold,Crop_Tomato|Sym_YellowSpotsOnUpperLeaf|Sym_OliveGrayVelvetOnUnderside,30,active,"LM5, LM6",Yellow upper-leaf spots with olive-gray velvety underside growth indicate leaf mold
+T-LM-02,tomato_leaf_mold,Sus_Tomato_LeafMold,Crop_Tomato|Sym_OldestLeavesFirst|Sym_YellowSpotsOnUpperLeaf|Field_GreenhouseOrTunnel,30,active,LM1,Oldest leaves affected first in greenhouse or high tunnel suggests leaf mold
+T-LM-03,tomato_leaf_mold,Risk_HighSpread,Sus_Tomato_LeafMold|Wx_HumidityAbove85,30,active,"LM1, LM2, LM4",Relative humidity of 85% or higher favors severe leaf mold spread
+T-LM-04,tomato_leaf_mold,Act_ReduceHumidityAndImproveVentilation,Sus_Tomato_LeafMold|Field_GreenhouseOrTunnel,70,active,"LM4, LM2",Lower humidity and improve ventilation in greenhouse or tunnel structures
+T-LM-05,tomato_leaf_mold,Act_ScoutTwoToThreeTimesWeekly,Sus_Tomato_LeafMold|Field_GreenhouseOrTunnel,70,active,LM4,Scout greenhouse or tunnel crops two to three times per week
+T-LM-06,tomato_leaf_mold,Act_ScoutDuringHighHumidity,Sus_Tomato_LeafMold|Wx_HumidityAbove85,70,active,LM1,Increase scouting frequency during high-humidity periods
+T-LM-07,tomato_leaf_mold,Act_RemoveCropResidueAtSeasonEnd,Sus_Tomato_LeafMold,70,active,"LM1, LM2",Remove crop residue at the end of the season
+T-LM-08,tomato_leaf_mold,Act_DisinfectStructuresAndBenches,Sus_Tomato_LeafMold|Field_GreenhouseOrTunnel,70,active,"LM1, LM2",Disinfect greenhouse or tunnel structures and benches between crops
+T-LM-09,tomato_leaf_mold,Act_TrialRaceSpecificResistantVarietyOnSmallScale,Sus_Tomato_LeafMold,70,active,LM1,Trial race-specific resistant cultivars on a small scale due to pathogen race diversity
+T-LM-10,tomato_leaf_mold,Act_ConsiderCopperHydroxideWithOrganicLabel,Sus_Tomato_LeafMold|Pref_Organic,50,active,"LM1, LM3",Consider organically labeled copper hydroxide if organic management is preferred
+T-LM-11,tomato_leaf_mold,Act_RecheckDiagnosisConsiderMagnesiumDeficiency,Sus_Tomato_LeafMold|Field_OpenField|Wx_HumidityLow,30,active,"LM1, LM3, LM6",Recheck diagnosis and consider magnesium deficiency in dry open-field conditions
+T-LM-12,tomato_leaf_mold,Act_UseCleanSeed,Sus_Tomato_LeafMold|Field_SeedSavedOrUntreated,70,active,LM1,Use clean seed rather than saved or untreated seed
+T-LM-13,tomato_leaf_mold,Act_SanitizeTools,Sus_Tomato_LeafMold,70,active,LM6,Sanitize tools to limit spread
+T-SP-01,tomato_septoria,Sus_Tomato_SeptoriaLeafSpot,Crop_Tomato|Sym_ManySmallCircularSpotsGrayCenterDarkBorder|Sym_LowerLeavesFirst,30,active,"SP2, SP4, SP6",Many small circular spots with gray centers and dark borders starting low indicate septoria leaf spot
+T-SP-02,tomato_septoria,Sus_Tomato_SeptoriaLeafSpot,Crop_Tomato|Sym_SmallCircularSpots|Sym_TinyBlackDotsInLesions,30,active,"SP2, SP4",Small circular spots containing tiny black dots (pycnidia) indicate septoria leaf spot
+T-SP-03,tomato_septoria,Sus_Tomato_SeptoriaLeafSpot,Crop_Tomato|Stage_Fruiting|Sym_SmallCircularSpots|Sym_LowerLeavesFirst,30,active,"SP2, SP4",Lower-leaf small circular spots after fruit set suggest septoria leaf spot
+T-SP-04,tomato_septoria,Risk_HighSpread,Sus_Tomato_SeptoriaLeafSpot|Wx_HumidityHigh|Wx_LeafWetnessLong,30,active,"SP2, SP1, SP6",High humidity and prolonged leaf wetness favor septoria leaf spot spread
+T-SP-05,tomato_septoria,Risk_LowSpread,Sus_Tomato_SeptoriaLeafSpot|Wx_TempBelow15,30,active,SP3,Temperatures below 15 C limit septoria sporulation and spread
+T-SP-06,tomato_septoria,Act_RemoveInfectedLowerLeaves,Sus_Tomato_SeptoriaLeafSpot|Sym_FewLowerLeavesInfected,70,active,"SP2, SP3",Remove infected lower leaves when infection is light
+T-SP-07,tomato_septoria,Safe_DoNotStripLeavesAboveFruit,Act_RemoveInfectedLowerLeaves,10,active,SP2,Do not strip leaves above fruit clusters to avoid weakening plants and sunscald
+T-SP-08,tomato_septoria,Act_MulchToPreventSoilSplash,Sus_Tomato_SeptoriaLeafSpot,70,active,SP5,Apply mulch to reduce soil splash onto lower foliage
+T-SP-09,tomato_septoria,Act_AvoidWorkingWhenFoliageWet,Sus_Tomato_SeptoriaLeafSpot,70,active,"SP1, SP3",Avoid working among plants when foliage is wet
+T-SP-10,tomato_septoria,Act_WaterAtBaseNotFoliage,Sus_Tomato_SeptoriaLeafSpot,70,active,SP4,Water at the base of plants rather than wetting foliage
+T-SP-11,tomato_septoria,Act_RotateOutOfTomatoTwoYears,Sus_Tomato_SeptoriaLeafSpot,70,active,LB8,Rotate out of tomato for at least two years and incorporate debris
+T-SP-12,tomato_septoria,Act_ConsiderFungicide,Sus_Tomato_SeptoriaLeafSpot|Risk_HighSpread,50,active,"SP1, SP3",Consider protective fungicide sprays at regular 7-14 day intervals under high spread risk
+T-SP-13,tomato_septoria,Act_ConsiderCopperOrBiofungicide,Sus_Tomato_SeptoriaLeafSpot|Pref_Organic,50,active,"SP3, SP5",Consider copper or biofungicide options where organic management is preferred
+T-SP-14,tomato_septoria,Act_DisposeOfDebrisDoNotCompost,Sus_Tomato_SeptoriaLeafSpot,70,active,SP2,Dispose of infected debris rather than composting
+T-SP-15,tomato_septoria,Act_ControlNightshadeWeeds,Sus_Tomato_SeptoriaLeafSpot|Field_NightshadeWeedsPresent,70,active,SP2,Control nightshade and horsenettle weed hosts
+T-SP-16,tomato_septoria,Act_StakeAndSpaceForAirflow,Sus_Tomato_SeptoriaLeafSpot,70,active,"SP1, SP4",Stake and space plants to improve canopy airflow and drying
+T-SP-17,tomato_septoria,Act_PreferPreventiveMeasures,Sus_Tomato_SeptoriaLeafSpot,70,active,SP6,Prioritize preventive measures since control is difficult after symptoms establish
+T-SM-01,tomato_spider_mites,Sus_Tomato_SpiderMites,Crop_Tomato|Sym_StippledYellowSpotsOnLeaves|Wx_TempHot|Wx_HumidityLow,30,active,"SM1, SM2",Stippled yellow leaf spots in hot dry weather indicate spider mites
+T-SM-02,tomato_spider_mites,Sus_Tomato_SpiderMites,Crop_Tomato|Sym_FineWebbingOnLeaves,30,active,SM2,Fine webbing on leaves indicates spider mite infestation
+T-SM-03,tomato_spider_mites,Sus_Tomato_SpiderMites,Crop_Tomato|Sym_TinyMovingDotsOnLeafUnderside,30,active,SM1,Tiny moving mites on leaf undersides indicate spider mites
+T-SM-04,tomato_spider_mites,Risk_HighSpread,Sus_Tomato_SpiderMites|Wx_TempHot|Wx_HumidityLow,30,active,"SM1, SM2, SM5",Hot dry weather accelerates spider mite development and spread
+T-SM-05,tomato_spider_mites,Act_TreatEarly,Sus_Tomato_SpiderMites,50,active,"SM2, SM3",Act early as soon as spider mites are detected
+T-SM-06,tomato_spider_mites,Act_ScoutTwiceWeekly,Sus_Tomato_SpiderMites|Field_GreenhouseOrTunnel,70,active,SM4,Scout greenhouse or tunnel crops twice weekly
+T-SM-07,tomato_spider_mites,Act_WashMitesOffWithWaterStream,Sus_Tomato_SpiderMites|Sev_Mild,70,active,SM1,Wash mites off foliage with a strong water stream when infestation is mild
+T-SM-08,tomato_spider_mites,Safe_AvoidPyrethroidsAndMalathion,Sus_Tomato_SpiderMites,10,active,SM1,Avoid pyrethroids and malathion as they can flare spider mite populations
+T-SM-09,tomato_spider_mites,Act_ConserveNaturalEnemies,Sus_Tomato_SpiderMites,70,active,"SM1, SM5",Conserve predatory insects and natural enemies
+T-SM-10,tomato_spider_mites,Act_ConsiderPredatoryMites,Sus_Tomato_SpiderMites|Field_GreenhouseOrTunnel,50,active,"SM2, SM4",Consider releasing predatory mites in greenhouses or tunnels
+T-SM-11,tomato_spider_mites,Act_ConsiderInsecticidalSoapOrHorticulturalOil,Sus_Tomato_SpiderMites|Sev_Mild,50,active,SM2,Consider insecticidal soap or horticultural oil when populations are mild
+T-SM-12,tomato_spider_mites,Safe_AvoidOilSprays,Sus_Tomato_SpiderMites|Wx_TempVeryHot,10,active,SM2,Avoid oil sprays above 32 C (90 F) to prevent phytotoxicity
+T-SM-13,tomato_spider_mites,Act_ApplySoapAtNight,Sus_Tomato_SpiderMites|Wx_TempHot,50,active,SM1,Apply soap sprays in the evening or night during hot weather to reduce leaf injury
+T-SM-14,tomato_spider_mites,Act_ReduceDroughtStress,Sus_Tomato_SpiderMites|Field_DroughtStress,70,active,"SM1, SM5",Reduce drought stress as water-stressed plants are more vulnerable to mites
+T-SM-15,tomato_spider_mites,Act_ReduceDustOnFoliage,Sus_Tomato_SpiderMites|Field_DustyConditions,70,active,SM1,Reduce dust on foliage since dusty leaves favor spider mites
+T-SM-16,tomato_spider_mites,Act_PreferSoapsOilsOrPredatorMites,Sus_Tomato_SpiderMites|Safe_ShortHarvestWindow,50,active,SM2,Prefer soaps oils or predatory mites when short harvest intervals limit synthetic miticides
+T-SM-17,tomato_spider_mites,Act_ControlUrgentBecauseWebbingBlocksSprayCoverage,Sus_Tomato_SpiderMites|Sym_FineWebbingOnLeaves,50,active,SM2,Act urgently because dense webbing reduces spray coverage
+T-SM-18,tomato_spider_mites,Act_AvoidMovingEquipmentFromInfestedAreas,Sus_Tomato_SpiderMites,70,active,SM4,Avoid moving equipment from infested areas without cleaning
+T-TS-01,tomato_target_spot,Sus_Tomato_TargetSpot,Crop_Tomato|Sym_BrownBlackLesionsFaintRings|Wx_LeafWetnessLong,30,active,"TS4, TS2",Brown-black lesions with faint rings under prolonged leaf wetness indicate target spot
+T-TS-02,tomato_target_spot,Sus_Tomato_TargetSpot,Crop_Tomato|Sym_PinpointWaterSoakedLesionsOlderLeaves|Wx_LeafWetnessLong,30,active,"TS3, TS1",Pinpoint water-soaked lesions on older leaves with long wetness suggest target spot
+T-TS-03,tomato_target_spot,Sus_Tomato_TargetSpot,Crop_Tomato|Sym_SunkenPittedFruitLesions,30,active,"TS4, TS3",Sunken pitted fruit lesions can indicate target spot
+T-TS-04,tomato_target_spot,Risk_HighSpread,Sus_Tomato_TargetSpot|Wx_TempWarm|Wx_LeafWetnessLong,30,active,"TS2, TS4",Warm temperatures around 20-28 C with prolonged wetness favor target spot spread
+T-TS-05,tomato_target_spot,Risk_HighSpread,Sus_Tomato_TargetSpot|Field_DensePlanting,30,active,TS1,Dense planting retains moisture and increases target spot spread risk
+T-TS-06,tomato_target_spot,Act_ConsiderFungicide,Sus_Tomato_TargetSpot,50,active,TS4,Consider protectant fungicides for target spot management
+T-TS-07,tomato_target_spot,Safe_AvoidFRAC11Fungicides,Sus_Tomato_TargetSpot,10,active,TS4,Avoid FRAC group 11 fungicides due to widespread QoI resistance in target spot
+T-TS-08,tomato_target_spot,Safe_CopperManebTankMixNotEffective,Sus_Tomato_TargetSpot,10,active,TS4,Do not rely on copper-maneb tank mix as it is not effective for target spot
+T-TS-09,tomato_target_spot,Act_RelyOnCulturalControls,Sus_Tomato_TargetSpot,70,active,TS1,Rely on cultural practices since commercial resistant varieties are lacking
+T-TS-10,tomato_target_spot,Act_CropRotation,Sus_Tomato_TargetSpot,70,active,TS3,Practice crop rotation to reduce overwintering inoculum
+T-TS-11,tomato_target_spot,Act_RecommendLabConfirmation,Sus_Tomato_TargetSpot|Sus_Tomato_EarlyBlight,30,active,"TS4, TS3",Recommend lab confirmation because target spot and early blight look similar
+T-TS-12,tomato_target_spot,Act_ProtectSeedlingsEarly,Sus_Tomato_TargetSpot|Stage_Seedling,50,active,TS1,Protect seedlings early since young plants are especially vulnerable
+T-MV-01,tomato_mosaic_virus,Sus_Tomato_MosaicVirus,Crop_Tomato|Sym_MildMosaicMottling|Sym_FernlikeLeafDistortion,30,active,VR1,Mild mosaic mottling and fernlike leaf distortion suggest tobamovirus/mosaic virus
+T-MV-02,tomato_mosaic_virus,Sus_Tomato_MosaicVirus,Crop_Tomato|Sym_MildMosaicMottling|Sym_NecroticFruitPatterns,30,active,VR1,Mosaic mottling with necrotic fruit symptoms suggests tomato mosaic virus
+T-MV-03,tomato_mosaic_virus,Risk_HighSpread,Sus_Tomato_MosaicVirus|Field_HandlingPlantsFrequently,30,active,VR1,Frequent plant handling spreads tobamoviruses mechanically
+T-MV-04,tomato_mosaic_virus,Act_RemoveAndBurnInfectedPlants,Sus_Tomato_MosaicVirus,50,active,VR3,Remove and burn infected plants to eliminate virus reservoirs
+T-MV-05,tomato_mosaic_virus,Act_DoNotCompostInfectedPlants,Sus_Tomato_MosaicVirus,10,active,VR3,Do not compost virus-infected plants
+T-MV-06,tomato_mosaic_virus,Act_WashHandsBeforeHandlingPlants,Sus_Tomato_MosaicVirus,70,active,VR3,Wash hands with soap and water or milk before handling plants
+T-MV-07,tomato_mosaic_virus,Act_DisinfectToolsRegularly,Sus_Tomato_MosaicVirus,70,active,VR3,Disinfect tools regularly to prevent mechanical transmission
+T-MV-08,tomato_mosaic_virus,Safe_NoCureForInfectedPlants,Sus_Tomato_MosaicVirus,10,active,VR3,Infected plants cannot be cured once infected with virus
+T-MV-09,tomato_mosaic_virus,Act_UseTreatedVirusFreeSeed,Sus_Tomato_MosaicVirus|Field_SeedSavedOrUntreated,70,active,VR1,Use treated virus-tested seed instead of saved or untreated seed
+T-MV-10,tomato_mosaic_virus,Act_AvoidTobaccoContactBeforeHandlingPlants,Sus_Tomato_MosaicVirus,70,active,VR1,Avoid handling tobacco products before working with tomato plants
+T-MV-11,tomato_mosaic_virus,Act_UseResistantVariety,Sus_Tomato_MosaicVirus,70,active,"VR3, VR1",Select resistant cultivars where available
+T-MV-12,tomato_mosaic_virus,Act_RemoveAllPlantDebris,Sus_Tomato_MosaicVirus,70,active,VR1,Remove all plant debris since virus persists in residue
+T-MV-13,tomato_mosaic_virus,Act_RecommendLabTesting,Sus_Tomato_MosaicVirus,30,active,VR3,Recommend laboratory testing for definitive virus identification
+T-MV-14,tomato_mosaic_virus,Act_ExtremeSanitation,Sus_Tomato_MosaicVirus,70,active,VR1,Enforce strict sanitation across workers and tools
+T-MV-15,tomato_mosaic_virus,Act_RecommendLabTesting,Sus_Tomato_MosaicVirus|Sus_Tomato_YellowLeafCurlVirus,30,active,VR3,Recommend lab testing when multiple virus symptoms overlap
+T-YL-01,tomato_tylcv,Sus_Tomato_YellowLeafCurlVirus,Crop_Tomato|Sym_UpwardLeafCurl|Sym_StuntedBushyPlant,30,active,YL1,Upward leaf curling and stunted bushy growth suggest tomato yellow leaf curl virus
+T-YL-02,tomato_tylcv,Sus_Tomato_YellowLeafCurlVirus,Crop_Tomato|Sym_LeafYellowingChlorosis|Sym_WhitefliesPresent,30,active,YL1,Leaf yellowing/chlorosis with whiteflies present suggests TYLCV
+T-YL-03,tomato_tylcv,Risk_HighSpread,Sus_Tomato_YellowLeafCurlVirus|Sym_WhitefliesPresent,30,active,"YL3, YL2",Whiteflies retain TYLCV and drive rapid spread
+T-YL-04,tomato_tylcv,Act_UseReflectiveMulch,Sus_Tomato_YellowLeafCurlVirus,70,active,"YL1, YL2, YL4",Use UV-reflective mulch to repel whitefly vectors
+T-YL-05,tomato_tylcv,Act_UseResistantCultivar,Sus_Tomato_YellowLeafCurlVirus,70,active,"YL1, YL4",Use resistant or tolerant cultivars particularly for early-season protection
+T-YL-06,tomato_tylcv,Act_UseVirusFreeTransplants,Sus_Tomato_YellowLeafCurlVirus|Stage_Seedling,70,active,"YL2, YL1",Start with virus-free transplants at the seedling stage
+T-YL-07,tomato_tylcv,Act_MonitorWhitefliesWithStickyTraps,Sus_Tomato_YellowLeafCurlVirus,70,active,YL1,Monitor whitefly activity using sticky traps
+T-YL-08,tomato_tylcv,Act_AvoidPlantingNextToOldTomatoFields,Sus_Tomato_YellowLeafCurlVirus|Field_OldTomatoFieldNearby,70,active,YL2,Avoid planting adjacent to older tomato fields harboring whiteflies and virus
+T-YL-09,tomato_tylcv,Act_RemoveInfectedTomatoRegrowth,Sus_Tomato_YellowLeafCurlVirus,70,active,YL2,Remove infected tomato regrowth that acts as a virus reservoir
+T-YL-10,tomato_tylcv,Safe_InsecticideAloneNotSufficient,Sus_Tomato_YellowLeafCurlVirus,10,active,YL4,Insecticides alone often do not sufficiently prevent TYLCV infection
+T-YL-11,tomato_tylcv,Act_ControlAlternateHosts,Sus_Tomato_YellowLeafCurlVirus|Field_PepperOrBeanNearby,70,active,YL3,Manage nearby weed and crop hosts such as common bean or susceptible pepper
+T-YL-12,tomato_tylcv,Act_ProtectYoungCropFromWhiteflies,Sus_Tomato_YellowLeafCurlVirus|Stage_Seedling,50,active,YL3,Protect young seedlings early when virus infection causes worst yield loss
+T-YL-13,tomato_tylcv,Act_ConsiderBiocontrolWithTolerantCultivars,Sus_Tomato_YellowLeafCurlVirus|Field_GreenhouseOrTunnel,50,active,YL3,Consider biological control paired with tolerant cultivars in protected structures
+P-EB-01,potato_early_blight,Sus_Potato_EarlyBlight,Crop_Potato|Sym_DarkBrownBlackSpotsOlderLeaves|Sym_TargetRings,30,active,"PE1, PE2",Dark brown-black spots with target rings on older potato leaves indicate early blight
+P-EB-02,potato_early_blight,Sus_Potato_EarlyBlight,Crop_Potato|Sym_SunkenDarkTuberLesions,30,active,"PE1, PE4",Sunken dark tuber lesions can indicate potato early blight
+P-EB-03,potato_early_blight,Act_ImproveFertilityIrrigationAndReduceStress,Sus_Potato_EarlyBlight|Field_PlantStress,70,active,"PE2, PE3",Maintain balanced fertility and irrigation to reduce crop stress
+P-EB-04,potato_early_blight,Act_ScoutFieldMarginsFirst,Sus_Potato_EarlyBlight|Field_AdjacentPriorPotatoField,70,active,PE2,Scout field margins adjacent to prior potato fields first
+P-EB-05,potato_early_blight,Act_AvoidEarlyMaturingSusceptibleCultivars,Sus_Potato_EarlyBlight,70,active,"PE2, PE3",Avoid highly susceptible early-maturing cultivars where early blight is common
+P-EB-06,potato_early_blight,Act_HoldFungicideUnlessEconomicLossLikely,Sus_Potato_EarlyBlight|Sev_Mild,70,active,PE3,Hold off on fungicide for mild early blight unless economic loss is threatened
+P-EB-07,potato_early_blight,Act_ConsiderFungicideEvery7to10Days,Sus_Potato_EarlyBlight|Hist_EarlyOnset,50,active,PE3,Consider fungicide every 7-10 days when early onset is typical
+P-EB-08,potato_early_blight,Act_AlternateFungicideModesOfAction,Sus_Potato_EarlyBlight|Act_ConsiderFungicide,50,active,"PE2, PE3",Alternate fungicide modes of action to delay resistance
+P-EB-09,potato_early_blight,Act_MinimizeTuberBruisingAndSoilContactAtHarvest,Sus_Potato_EarlyBlight|Stage_Harvest,70,active,"PE3, PE4",Minimize tuber bruising and prolonged soil contact during harvest
+P-EB-10,potato_early_blight,Act_DestroyPotatoRefuseAndVolunteers,Sus_Potato_EarlyBlight,70,active,"PE3, PE1",Destroy cull piles and volunteer potato plants
+P-EB-11,potato_early_blight,Act_NoStorageSpreadConcern,Sus_Potato_EarlyBlight|Sym_SunkenDarkTuberLesions,70,active,PE1,Early blight tuber lesions generally do not spread in storage
+P-EB-12,potato_early_blight,Act_TreatAsLateBlightUntilConfirmed,Sus_Potato_EarlyBlight|Sus_Potato_LateBlight,30,active,"DESIGN, PL3",Treat as late blight until confirmed when both early and late blight are suspected
+P-LB-01,potato_late_blight,Sus_Potato_LateBlight,Crop_Potato|Sym_WaterSoakedGreenSpotsFoliage|Wx_TempCool|Wx_HumidityHigh,30,active,"PL3, LB1",Water-soaked spots on potato foliage in cool humid weather indicate late blight
+P-LB-02,potato_late_blight,Sus_Potato_LateBlight,Crop_Potato|Sym_ReddishBrownTuberStain,30,active,PL2,Irregular reddish-brown staining beneath tuber skin indicates late blight
+P-LB-03,potato_late_blight,Sus_Potato_LateBlight,Crop_Potato|Sym_DepressedBrownPurplishTuberSkin,30,active,PL3,Depressed brown-purplish tuber skin lesions indicate late blight
+P-LB-04,potato_late_blight,Sus_Potato_LateBlight,Crop_Potato|Sym_WhiteFuzzOnLeaf|Wx_HumidityHigh,30,active,LB3,White sporulation on leaves in humid conditions indicates late blight
+P-LB-05,potato_late_blight,Act_StartPreventiveFungicideProgram,Crop_Potato|Path_LateBlight|Stage_Vegetative,50,active,PL3,Start preventive fungicide program during vegetative growth when late blight threat is present
+P-LB-06,potato_late_blight,Act_UseProtectantPlusSystemicCombination,Sus_Potato_LateBlight|Sev_Moderate,50,active,PL3,Use a protectant plus systemic fungicide combination for moderate late blight
+P-LB-07,potato_late_blight,Act_HillPotatoesProperly,Sus_Potato_LateBlight,70,active,"PL2, PL3, PL5",Hill soil properly around tubers to reduce spore leaching
+P-LB-08,potato_late_blight,Act_UseCertifiedSeedAndDiscardSuspectTubers,Sus_Potato_LateBlight,70,active,"PL2, PL5",Plant certified seed and discard any suspect tubers
+P-LB-09,potato_late_blight,Act_KillVinesBeforeHarvest,Sus_Potato_LateBlight|Stage_Harvest,50,active,"PL1, PL4",Kill vines prior to harvest to reduce tuber infection
+P-LB-10,potato_late_blight,Act_WaitTwoToThreeWeeksAfterVineKill,Sus_Potato_LateBlight|Stage_Harvest,70,active,"PL4, PL5",Wait two to three weeks after vine kill before harvesting to allow skin set and spore die-off
+P-LB-11,potato_late_blight,Act_HarvestOnlyWhenVinesAndTubersAreDry,Sus_Potato_LateBlight|Stage_Harvest,70,active,"PL1, PL2, PL3",Harvest only when foliage and tubers are dry
+P-LB-12,potato_late_blight,Act_HarvestSuspectShadedWetAreasLast,Sus_Potato_LateBlight|Stage_Harvest,70,active,PL2,Harvest wet or shaded field areas last
+P-LB-13,potato_late_blight,Act_GradeAndRemoveInfectedTubersBeforeStorage,Sus_Potato_LateBlight|Stage_Harvest,70,active,"PL1, PL2",Grade out and remove infected tubers before placing into storage
+P-LB-14,potato_late_blight,Act_MinimizeBruisingAndSkinning,Sus_Potato_LateBlight|Stage_Harvest,70,active,"PL1, PL4",Handle tubers gently to avoid bruising and skinning
+P-LB-15,potato_late_blight,Safe_MechanicalVineKillMaySpreadDisease,Sus_Potato_LateBlight|Field_MechanicalVineKillPlanned,10,active,PL1,Mechanical vine beating can spread late blight spores; prefer chemical or flaming when blight is present
+P-LB-16,potato_late_blight,Act_DiscardInfectedTubersImmediately,Sus_Potato_LateBlight|Sym_TubersInfected,50,active,LB6,Discard infected tubers immediately
+P-LB-17,potato_late_blight,Act_CutOpenSeedTubersToInspect,Sus_Potato_LateBlight|Field_SeedTubersPurchased,70,active,LB3,Cut open a sample of seed tubers to inspect for internal discoloration
+P-LB-18,potato_late_blight,Act_CleanAndDisinfectStorageAndEquipment,Sus_Potato_LateBlight|Stage_Harvest,70,active,PL5,Clean and disinfect storage facilities and handling equipment
+P-LB-19,potato_late_blight,Act_IncreaseSpacingToReduceCanopy,Sus_Potato_LateBlight,70,active,PL5,Increase plant spacing to improve airflow and reduce canopy wetness
+B-BS-01,pepper_bacterial_spot,Sus_Pepper_BacterialSpot,Crop_Pepper|Sym_SmallDarkWaterSoakedLeafSpotsUnderside|Wx_HumidityHigh,30,active,"BS3, BS5",Small dark water-soaked pepper leaf spots in high humidity indicate bacterial spot
+B-BS-02,pepper_bacterial_spot,Sus_Pepper_BacterialSpot,Crop_Pepper|Sym_RaisedCrackedWartyFruitSpots,30,active,BS4,Raised cracked warty spots on pepper fruit indicate bacterial spot
+B-BS-03,pepper_bacterial_spot,Sus_Pepper_BacterialSpot,Crop_Pepper|Sym_WaterSoakedFruitSpotsAtStemEnd,30,active,BS5,Water-soaked spots near stem end of pepper fruit indicate bacterial spot
+B-BS-04,pepper_bacterial_spot,Act_UseDiseaseFreeSeedOrTransplants,Sus_Pepper_BacterialSpot,70,active,BS6,Use disease-free seed or transplants since infested seed is a primary source
+B-BS-05,pepper_bacterial_spot,Act_ConsiderHotWaterSeedTreatment,Sus_Pepper_BacterialSpot|Field_InfestedSeed,50,active,BS6,Consider hot water seed treatment if seed may be infested
+B-BS-06,pepper_bacterial_spot,Safe_GerminationTestBeforeTreatingAllSeed,Act_ConsiderHotWaterSeedTreatment,10,active,BS6,Run a germination test on a seed sample before treating an entire seed lot
+B-BS-07,pepper_bacterial_spot,Act_UseResistantPepperVariety,Sus_Pepper_BacterialSpot,70,active,"BS4, BS5",Use bacterial-spot-resistant pepper cultivars
+B-BS-08,pepper_bacterial_spot,Act_ConsiderCopperMancozebOrBacillusProgram,Sus_Pepper_BacterialSpot|Risk_HighSpread,50,active,BS3,Consider a copper-mancozeb or Bacillus spray program when spread risk is high
+B-BS-09,pepper_bacterial_spot,Act_ControlTomatoAndPepperVolunteers,Sus_Pepper_BacterialSpot,70,active,"BS5, BS2",Control volunteer tomato and pepper plants
+B-BS-10,pepper_bacterial_spot,Act_SanitizeAndSeparateTomatoAndPepper,Sus_Pepper_BacterialSpot|Field_TomatoNearby,70,active,"BS1, BS8",Sanitize equipment and separate pepper and tomato blocks where shared strains occur
+B-TM-01,pepper_tobamovirus,Sus_Pepper_Tobamovirus,Crop_Pepper|Sym_MildMosaicMottling|Sym_FernlikeLeafDistortion,30,active,VR2,Mosaic mottling and leaf distortion in pepper suggest tobamovirus
+B-TM-02,pepper_tobamovirus,Safe_NoEffectiveChemicalControl,Sus_Pepper_Tobamovirus,10,active,VR2,No chemical cure or effective chemical control exists for established tobamovirus in pepper
+B-TM-03,pepper_tobamovirus,Act_UseTreatedSeedAndMinimizeHandling,Sus_Pepper_Tobamovirus,70,active,VR2,Use treated seed and minimize handling to limit mechanical spread
+B-TM-04,pepper_tobamovirus,Act_UseResistantCultivar,Sus_Pepper_Tobamovirus,70,active,VR2,Choose resistant pepper cultivars when available
+B-TM-05,pepper_tobamovirus,Act_RemoveAllPlantDebris,Sus_Pepper_Tobamovirus,70,active,VR2,Remove all plant debris as tobamoviruses survive in residue for years

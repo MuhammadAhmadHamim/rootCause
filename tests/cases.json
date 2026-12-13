@@ -1,0 +1,2050 @@
+{
+  "project": "Crop Disease Expert System",
+  "version": "1.0",
+  "db_path": "data/expert_system.sqlite",
+  "engine_target": "core.engine.InferenceEngine",
+  "description": "All 80 forward-chaining validation cases aligned to the SQLite knowledge base (atoms, rules, rule_conditions) and InferenceEngine output contract.",
+  "total_cases": 80,
+  "tests": [
+    {
+      "test_id": "T-O-HLB-01",
+      "type": "positive",
+      "crop": "Crop_Orange",
+      "module": "orange_hlb",
+      "target_rule_code": "O-HLB-01",
+      "expected_rule_priority": 30,
+      "description": "Rule O-HLB-01 should derive Sus_Orange_Huanglongbing",
+      "input_facts": [
+        "Crop_Orange",
+        "Sym_BlotchyMottle"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Sus_Orange_Huanglongbing"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "O-HLB-01"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-O-HLB-02",
+      "type": "positive",
+      "crop": "Crop_Orange",
+      "module": "orange_hlb",
+      "target_rule_code": "O-HLB-02",
+      "expected_rule_priority": 30,
+      "description": "Rule O-HLB-02 should derive Sus_Orange_Huanglongbing",
+      "input_facts": [
+        "Crop_Orange",
+        "Sym_YellowShoots"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Sus_Orange_Huanglongbing"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "O-HLB-02"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-O-HLB-03",
+      "type": "positive",
+      "crop": "Crop_Orange",
+      "module": "orange_hlb",
+      "target_rule_code": "O-HLB-03",
+      "expected_rule_priority": 30,
+      "description": "Rule O-HLB-03 should derive Sus_Orange_Huanglongbing",
+      "input_facts": [
+        "Crop_Orange",
+        "Sym_YellowVeins",
+        "Sym_GreenIslands"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Sus_Orange_Huanglongbing"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "O-HLB-03"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-O-HLB-04",
+      "type": "positive",
+      "crop": "Crop_Orange",
+      "module": "orange_hlb",
+      "target_rule_code": "O-HLB-04",
+      "expected_rule_priority": 30,
+      "description": "Rule O-HLB-04 should derive Sus_Orange_Huanglongbing",
+      "input_facts": [
+        "Crop_Orange",
+        "Sym_VeinCorking"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Sus_Orange_Huanglongbing"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "O-HLB-04"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-O-HLB-05",
+      "type": "positive",
+      "crop": "Crop_Orange",
+      "module": "orange_hlb",
+      "target_rule_code": "O-HLB-05",
+      "expected_rule_priority": 30,
+      "description": "Rule O-HLB-05 should derive Sus_Orange_Huanglongbing",
+      "input_facts": [
+        "Crop_Orange",
+        "Sym_SmallLopsidedFruit",
+        "Sym_GreenBitterFruit"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Sus_Orange_Huanglongbing"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "O-HLB-05"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-O-HLB-06",
+      "type": "positive",
+      "crop": "Crop_Orange",
+      "module": "orange_hlb",
+      "target_rule_code": "O-HLB-06",
+      "expected_rule_priority": 30,
+      "description": "Rule O-HLB-06 should derive Sus_Orange_Huanglongbing",
+      "input_facts": [
+        "Crop_Orange",
+        "Sym_DiebackSparseCanopy"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Sus_Orange_Huanglongbing"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "O-HLB-06"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-O-CC-01",
+      "type": "positive",
+      "crop": "Crop_Orange",
+      "module": "orange_citrus_canker",
+      "target_rule_code": "O-CC-01",
+      "expected_rule_priority": 30,
+      "description": "Rule O-CC-01 should derive Sus_Orange_CitrusCanker",
+      "input_facts": [
+        "Crop_Orange",
+        "Sym_RaisedCorkyLesions",
+        "Sym_YellowHalo"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Sus_Orange_CitrusCanker"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "O-CC-01"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-O-CC-02",
+      "type": "positive",
+      "crop": "Crop_Orange",
+      "module": "orange_citrus_canker",
+      "target_rule_code": "O-CC-02",
+      "expected_rule_priority": 30,
+      "description": "Rule O-CC-02 should derive Sus_Orange_CitrusCanker",
+      "input_facts": [
+        "Crop_Orange",
+        "Sym_WaterSoakedMargin",
+        "Sym_LesionsBothLeafSides"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Sus_Orange_CitrusCanker"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "O-CC-02"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-O-CC-03",
+      "type": "positive",
+      "crop": "Crop_Orange",
+      "module": "orange_citrus_canker",
+      "target_rule_code": "O-CC-03",
+      "expected_rule_priority": 30,
+      "description": "Rule O-CC-03 should derive Sus_Orange_CitrusCanker",
+      "input_facts": [
+        "Crop_Orange",
+        "Sym_PrematureDrop",
+        "Sym_TwigDieback"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Sus_Orange_CitrusCanker"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "O-CC-03"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-O-CBS-01",
+      "type": "positive",
+      "crop": "Crop_Orange",
+      "module": "orange_black_spot",
+      "target_rule_code": "O-CBS-01",
+      "expected_rule_priority": 30,
+      "description": "Rule O-CBS-01 should derive Sus_Orange_CitrusBlackSpot",
+      "input_facts": [
+        "Crop_Orange",
+        "Sym_SunkenRoundFruitSpots",
+        "Sym_GrayCenterRedMargin"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Sus_Orange_CitrusBlackSpot"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "O-CBS-01"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-O-CBS-02",
+      "type": "positive",
+      "crop": "Crop_Orange",
+      "module": "orange_black_spot",
+      "target_rule_code": "O-CBS-02",
+      "expected_rule_priority": 30,
+      "description": "Rule O-CBS-02 should derive Sus_Orange_CitrusBlackSpot",
+      "input_facts": [
+        "Crop_Orange",
+        "Sym_CrackedDarkLesions"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Sus_Orange_CitrusBlackSpot"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "O-CBS-02"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-O-CBS-03",
+      "type": "positive",
+      "crop": "Crop_Orange",
+      "module": "orange_black_spot",
+      "target_rule_code": "O-CBS-03",
+      "expected_rule_priority": 30,
+      "description": "Rule O-CBS-03 should derive Sus_Orange_CitrusBlackSpot",
+      "input_facts": [
+        "Crop_Orange",
+        "Sym_ReddishFreckles",
+        "Sym_SpotsAtColorChange"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Sus_Orange_CitrusBlackSpot"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "O-CBS-03"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-O-CBS-04",
+      "type": "positive",
+      "crop": "Crop_Orange",
+      "module": "orange_black_spot",
+      "target_rule_code": "O-CBS-04",
+      "expected_rule_priority": 30,
+      "description": "Rule O-CBS-04 should derive Sus_Orange_CitrusBlackSpot",
+      "input_facts": [
+        "Crop_Orange",
+        "Sym_RedBrownLeafSpots"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Sus_Orange_CitrusBlackSpot"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "O-CBS-04"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-M-AN-01",
+      "type": "positive",
+      "crop": "Crop_Mango",
+      "module": "mango_anthracnose",
+      "target_rule_code": "M-AN-01",
+      "expected_rule_priority": 30,
+      "description": "Rule M-AN-01 should derive Sus_Mango_Anthracnose",
+      "input_facts": [
+        "Crop_Mango",
+        "Sym_SunkenBlackFruitLesions"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Sus_Mango_Anthracnose"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "M-AN-01"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-M-AN-02",
+      "type": "positive",
+      "crop": "Crop_Mango",
+      "module": "mango_anthracnose",
+      "target_rule_code": "M-AN-02",
+      "expected_rule_priority": 30,
+      "description": "Rule M-AN-02 should derive Sus_Mango_Anthracnose",
+      "input_facts": [
+        "Crop_Mango",
+        "Sym_TearStains"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Sus_Mango_Anthracnose"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "M-AN-02"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-M-AN-03",
+      "type": "positive",
+      "crop": "Crop_Mango",
+      "module": "mango_anthracnose",
+      "target_rule_code": "M-AN-03",
+      "expected_rule_priority": 30,
+      "description": "Rule M-AN-03 should derive Sus_Mango_Anthracnose",
+      "input_facts": [
+        "Crop_Mango",
+        "Sym_BlackPanicleSpots",
+        "Sym_FlowerDeath"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Sus_Mango_Anthracnose"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "M-AN-03"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-M-AN-04",
+      "type": "positive",
+      "crop": "Crop_Mango",
+      "module": "mango_anthracnose",
+      "target_rule_code": "M-AN-04",
+      "expected_rule_priority": 30,
+      "description": "Rule M-AN-04 should derive Sus_Mango_Anthracnose",
+      "input_facts": [
+        "Crop_Mango",
+        "Sym_AngularLeafSpots",
+        "Sym_DarkStemLesions"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Sus_Mango_Anthracnose"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "M-AN-04"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-M-AN-05",
+      "type": "positive",
+      "crop": "Crop_Mango",
+      "module": "mango_anthracnose",
+      "target_rule_code": "M-AN-05",
+      "expected_rule_priority": 30,
+      "description": "Rule M-AN-05 should derive Sus_Mango_Anthracnose",
+      "input_facts": [
+        "Crop_Mango",
+        "Sym_FruitDrop"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Sus_Mango_Anthracnose"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "M-AN-05"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-M-PM-01",
+      "type": "positive",
+      "crop": "Crop_Mango",
+      "module": "mango_powdery_mildew",
+      "target_rule_code": "M-PM-01",
+      "expected_rule_priority": 30,
+      "description": "Rule M-PM-01 should derive Sus_Mango_PowderyMildew",
+      "input_facts": [
+        "Crop_Mango",
+        "Sym_PowderOnFlush",
+        "Sym_PowderEitherLeafSide"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Sus_Mango_PowderyMildew"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "M-PM-01"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-M-PM-02",
+      "type": "positive",
+      "crop": "Crop_Mango",
+      "module": "mango_powdery_mildew",
+      "target_rule_code": "M-PM-02",
+      "expected_rule_priority": 30,
+      "description": "Rule M-PM-02 should derive Sus_Mango_PowderyMildew",
+      "input_facts": [
+        "Crop_Mango",
+        "Sym_PowderOnFlowers",
+        "Sym_PanicleShrivel"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Sus_Mango_PowderyMildew"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "M-PM-02"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-M-PM-03",
+      "type": "positive",
+      "crop": "Crop_Mango",
+      "module": "mango_powdery_mildew",
+      "target_rule_code": "M-PM-03",
+      "expected_rule_priority": 30,
+      "description": "Rule M-PM-03 should derive Sus_Mango_PowderyMildew",
+      "input_facts": [
+        "Crop_Mango",
+        "Sym_PowderOnSmallFruit",
+        "Sym_FruitDrop"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Sus_Mango_PowderyMildew"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "M-PM-03"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-M-BBS-01",
+      "type": "positive",
+      "crop": "Crop_Mango",
+      "module": "mango_bacterial_black_spot",
+      "target_rule_code": "M-BBS-01",
+      "expected_rule_priority": 30,
+      "description": "Rule M-BBS-01 should derive Sus_Mango_BacterialBlackSpot",
+      "input_facts": [
+        "Crop_Mango",
+        "Sym_BlackRaisedAngularSpots",
+        "Sym_GreasyMargins"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Sus_Mango_BacterialBlackSpot"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "M-BBS-01"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-M-BBS-02",
+      "type": "positive",
+      "crop": "Crop_Mango",
+      "module": "mango_bacterial_black_spot",
+      "target_rule_code": "M-BBS-02",
+      "expected_rule_priority": 30,
+      "description": "Rule M-BBS-02 should derive Sus_Mango_BacterialBlackSpot",
+      "input_facts": [
+        "Crop_Mango",
+        "Sym_LenticelSpecks",
+        "Sym_ScabbyFruit"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Sus_Mango_BacterialBlackSpot"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "M-BBS-02"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-M-BBS-03",
+      "type": "positive",
+      "crop": "Crop_Mango",
+      "module": "mango_bacterial_black_spot",
+      "target_rule_code": "M-BBS-03",
+      "expected_rule_priority": 30,
+      "description": "Rule M-BBS-03 should derive Sus_Mango_BacterialBlackSpot",
+      "input_facts": [
+        "Crop_Mango",
+        "Sym_CrackingOozing",
+        "Sym_GreyCrackedOldSpots"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Sus_Mango_BacterialBlackSpot"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "M-BBS-03"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-M-BBS-04",
+      "type": "positive",
+      "crop": "Crop_Mango",
+      "module": "mango_bacterial_black_spot",
+      "target_rule_code": "M-BBS-04",
+      "expected_rule_priority": 30,
+      "description": "Rule M-BBS-04 should derive Sus_Mango_BacterialBlackSpot",
+      "input_facts": [
+        "Crop_Mango",
+        "Sym_TwigLesions",
+        "Sym_YellowHalo"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Sus_Mango_BacterialBlackSpot"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "M-BBS-04"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-G-DM-01",
+      "type": "positive",
+      "crop": "Crop_Grapes",
+      "module": "grapes_downy_mildew",
+      "target_rule_code": "G-DM-01",
+      "expected_rule_priority": 30,
+      "description": "Rule G-DM-01 should derive Sus_Grapes_DownyMildew",
+      "input_facts": [
+        "Crop_Grapes",
+        "Sym_YellowOilSpots",
+        "Sym_WhiteDownyUnderside"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Sus_Grapes_DownyMildew"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "G-DM-01"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-G-DM-02",
+      "type": "positive",
+      "crop": "Crop_Grapes",
+      "module": "grapes_downy_mildew",
+      "target_rule_code": "G-DM-02",
+      "expected_rule_priority": 30,
+      "description": "Rule G-DM-02 should derive Sus_Grapes_DownyMildew",
+      "input_facts": [
+        "Crop_Grapes",
+        "Sym_VeinLimitedAngular",
+        "Sym_BrownReddishLesions"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Sus_Grapes_DownyMildew"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "G-DM-02"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-G-DM-03",
+      "type": "positive",
+      "crop": "Crop_Grapes",
+      "module": "grapes_downy_mildew",
+      "target_rule_code": "G-DM-03",
+      "expected_rule_priority": 30,
+      "description": "Rule G-DM-03 should derive Sus_Grapes_DownyMildew",
+      "input_facts": [
+        "Crop_Grapes",
+        "Sym_BrownShriveledBerries"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Sus_Grapes_DownyMildew"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "G-DM-03"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-G-PM-01",
+      "type": "positive",
+      "crop": "Crop_Grapes",
+      "module": "grapes_powdery_mildew",
+      "target_rule_code": "G-PM-01",
+      "expected_rule_priority": 30,
+      "description": "Rule G-PM-01 should derive Sus_Grapes_PowderyMildew",
+      "input_facts": [
+        "Crop_Grapes",
+        "Sym_WhitePowderSurfaces",
+        "Sym_UpperLeafGrowth"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Sus_Grapes_PowderyMildew"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "G-PM-01"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-G-PM-02",
+      "type": "positive",
+      "crop": "Crop_Grapes",
+      "module": "grapes_powdery_mildew",
+      "target_rule_code": "G-PM-02",
+      "expected_rule_priority": 30,
+      "description": "Rule G-PM-02 should derive Sus_Grapes_PowderyMildew",
+      "input_facts": [
+        "Crop_Grapes",
+        "Sym_AshGrayGrowth",
+        "Sym_DistortedLeaves"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Sus_Grapes_PowderyMildew"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "G-PM-02"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-G-PM-03",
+      "type": "positive",
+      "crop": "Crop_Grapes",
+      "module": "grapes_powdery_mildew",
+      "target_rule_code": "G-PM-03",
+      "expected_rule_priority": 30,
+      "description": "Rule G-PM-03 should derive Sus_Grapes_PowderyMildew",
+      "input_facts": [
+        "Crop_Grapes",
+        "Sym_CrackedRussetedBerries"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Sus_Grapes_PowderyMildew"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "G-PM-03"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-G-BR-01",
+      "type": "positive",
+      "crop": "Crop_Grapes",
+      "module": "grapes_black_rot",
+      "target_rule_code": "G-BR-01",
+      "expected_rule_priority": 30,
+      "description": "Rule G-BR-01 should derive Sus_Grapes_BlackRot",
+      "input_facts": [
+        "Crop_Grapes",
+        "Sym_TanCircularSpots",
+        "Sym_ReddishBrownBorder",
+        "Sym_BlackDotsCenter"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Sus_Grapes_BlackRot"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "G-BR-01"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-G-BR-02",
+      "type": "positive",
+      "crop": "Crop_Grapes",
+      "module": "grapes_black_rot",
+      "target_rule_code": "G-BR-02",
+      "expected_rule_priority": 30,
+      "description": "Rule G-BR-02 should derive Sus_Grapes_BlackRot",
+      "input_facts": [
+        "Crop_Grapes",
+        "Sym_WhitishBerryRing"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Sus_Grapes_BlackRot"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "G-BR-02"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-G-BR-03",
+      "type": "positive",
+      "crop": "Crop_Grapes",
+      "module": "grapes_black_rot",
+      "target_rule_code": "G-BR-03",
+      "expected_rule_priority": 30,
+      "description": "Rule G-BR-03 should derive Sus_Grapes_BlackRot",
+      "input_facts": [
+        "Crop_Grapes",
+        "Sym_BlackMummies"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Sus_Grapes_BlackRot"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "G-BR-03"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-G-BR-04",
+      "type": "positive",
+      "crop": "Crop_Grapes",
+      "module": "grapes_black_rot",
+      "target_rule_code": "G-BR-04",
+      "expected_rule_priority": 30,
+      "description": "Rule G-BR-04 should derive Sus_Grapes_BlackRot",
+      "input_facts": [
+        "Crop_Grapes",
+        "Sym_SunkenShootLesions"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Sus_Grapes_BlackRot"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "G-BR-04"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-O-HLB-07",
+      "type": "positive",
+      "crop": "Crop_Orange",
+      "module": "orange_hlb",
+      "target_rule_code": "O-HLB-07",
+      "expected_rule_priority": 30,
+      "description": "Rule O-HLB-07 should derive Risk_HighSpread",
+      "input_facts": [
+        "Crop_Orange",
+        "Sym_BlotchyMottle",
+        "Field_AsianCitrusPsyllidPresent"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Risk_HighSpread"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "O-HLB-07"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-O-HLB-08",
+      "type": "positive",
+      "crop": "Crop_Orange",
+      "module": "orange_hlb",
+      "target_rule_code": "O-HLB-08",
+      "expected_rule_priority": 50,
+      "description": "Rule O-HLB-08 should derive Act_ManagePsyllidsAndUseCleanNurseryStock",
+      "input_facts": [
+        "Crop_Orange",
+        "Sym_BlotchyMottle"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Act_ManagePsyllidsAndUseCleanNurseryStock"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "O-HLB-08"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-O-HLB-09",
+      "type": "positive",
+      "crop": "Crop_Orange",
+      "module": "orange_hlb",
+      "target_rule_code": "O-HLB-09",
+      "expected_rule_priority": 70,
+      "description": "Rule O-HLB-09 should derive Act_MaintainBalancedNutritionForHLB",
+      "input_facts": [
+        "Crop_Orange",
+        "Sym_BlotchyMottle"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Act_MaintainBalancedNutritionForHLB"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "O-HLB-09"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-O-CC-04",
+      "type": "positive",
+      "crop": "Crop_Orange",
+      "module": "orange_citrus_canker",
+      "target_rule_code": "O-CC-04",
+      "expected_rule_priority": 30,
+      "description": "Rule O-CC-04 should derive Risk_HighSpread",
+      "input_facts": [
+        "Crop_Orange",
+        "Sym_RaisedCorkyLesions",
+        "Sym_YellowHalo",
+        "Wx_RainRecent"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Risk_HighSpread"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "O-CC-04"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-O-CC-05",
+      "type": "positive",
+      "crop": "Crop_Orange",
+      "module": "orange_citrus_canker",
+      "target_rule_code": "O-CC-05",
+      "expected_rule_priority": 70,
+      "description": "Rule O-CC-05 should derive Act_InstallWindbreaksAndAvoidOverheadIrrigation",
+      "input_facts": [
+        "Crop_Orange",
+        "Sym_RaisedCorkyLesions",
+        "Sym_YellowHalo"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Act_InstallWindbreaksAndAvoidOverheadIrrigation"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "O-CC-05"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-O-CC-06",
+      "type": "positive",
+      "crop": "Crop_Orange",
+      "module": "orange_citrus_canker",
+      "target_rule_code": "O-CC-06",
+      "expected_rule_priority": 70,
+      "description": "Rule O-CC-06 should derive Act_SanitizeToolsAndUseCleanNurseryStock",
+      "input_facts": [
+        "Crop_Orange",
+        "Sym_RaisedCorkyLesions",
+        "Sym_YellowHalo"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Act_SanitizeToolsAndUseCleanNurseryStock"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "O-CC-06"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-O-CBS-05",
+      "type": "positive",
+      "crop": "Crop_Orange",
+      "module": "orange_black_spot",
+      "target_rule_code": "O-CBS-05",
+      "expected_rule_priority": 30,
+      "description": "Rule O-CBS-05 should derive Risk_HighSpread",
+      "input_facts": [
+        "Crop_Orange",
+        "Sym_SunkenRoundFruitSpots",
+        "Sym_GrayCenterRedMargin",
+        "Wx_LeafWetnessLong"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Risk_HighSpread"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "O-CBS-05"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-O-CBS-06",
+      "type": "positive",
+      "crop": "Crop_Orange",
+      "module": "orange_black_spot",
+      "target_rule_code": "O-CBS-06",
+      "expected_rule_priority": 70,
+      "description": "Rule O-CBS-06 should derive Act_UseDripIrrigationAndRemoveDebris",
+      "input_facts": [
+        "Crop_Orange",
+        "Sym_SunkenRoundFruitSpots",
+        "Sym_GrayCenterRedMargin"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Act_UseDripIrrigationAndRemoveDebris"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "O-CBS-06"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-O-CBS-07",
+      "type": "positive",
+      "crop": "Crop_Orange",
+      "module": "orange_black_spot",
+      "target_rule_code": "O-CBS-07",
+      "expected_rule_priority": 50,
+      "description": "Rule O-CBS-07 should derive Act_RotateFungicideGroupsForResistance",
+      "input_facts": [
+        "Crop_Orange",
+        "Sym_SunkenRoundFruitSpots",
+        "Sym_GrayCenterRedMargin"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Act_RotateFungicideGroupsForResistance"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "O-CBS-07"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-M-AN-06",
+      "type": "positive",
+      "crop": "Crop_Mango",
+      "module": "mango_anthracnose",
+      "target_rule_code": "M-AN-06",
+      "expected_rule_priority": 30,
+      "description": "Rule M-AN-06 should derive Risk_HighSpread",
+      "input_facts": [
+        "Crop_Mango",
+        "Sym_SunkenBlackFruitLesions",
+        "Wx_RainRecent"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Risk_HighSpread"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "M-AN-06"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-M-AN-07",
+      "type": "positive",
+      "crop": "Crop_Mango",
+      "module": "mango_anthracnose",
+      "target_rule_code": "M-AN-07",
+      "expected_rule_priority": 70,
+      "description": "Rule M-AN-07 should derive Act_PruneForCanopyAirflowAndSanitize",
+      "input_facts": [
+        "Crop_Mango",
+        "Sym_SunkenBlackFruitLesions"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Act_PruneForCanopyAirflowAndSanitize"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "M-AN-07"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-M-PM-04",
+      "type": "positive",
+      "crop": "Crop_Mango",
+      "module": "mango_powdery_mildew",
+      "target_rule_code": "M-PM-04",
+      "expected_rule_priority": 70,
+      "description": "Rule M-PM-04 should derive Act_PruneForCanopyAirflowAndSanitize",
+      "input_facts": [
+        "Crop_Mango",
+        "Sym_PowderOnFlush",
+        "Sym_PowderEitherLeafSide"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Act_PruneForCanopyAirflowAndSanitize"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "M-PM-04"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-M-BBS-05",
+      "type": "positive",
+      "crop": "Crop_Mango",
+      "module": "mango_bacterial_black_spot",
+      "target_rule_code": "M-BBS-05",
+      "expected_rule_priority": 30,
+      "description": "Rule M-BBS-05 should derive Risk_HighSpread",
+      "input_facts": [
+        "Crop_Mango",
+        "Sym_BlackRaisedAngularSpots",
+        "Sym_GreasyMargins",
+        "Wx_RainRecent"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Risk_HighSpread"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "M-BBS-05"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-M-BBS-06",
+      "type": "positive",
+      "crop": "Crop_Mango",
+      "module": "mango_bacterial_black_spot",
+      "target_rule_code": "M-BBS-06",
+      "expected_rule_priority": 50,
+      "description": "Rule M-BBS-06 should derive Act_ApplyCopperBactericideInWetSeason",
+      "input_facts": [
+        "Crop_Mango",
+        "Sym_BlackRaisedAngularSpots",
+        "Sym_GreasyMargins",
+        "Wx_RainRecent"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Act_ApplyCopperBactericideInWetSeason"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "M-BBS-06"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-M-BBS-07",
+      "type": "positive",
+      "crop": "Crop_Mango",
+      "module": "mango_bacterial_black_spot",
+      "target_rule_code": "M-BBS-07",
+      "expected_rule_priority": 70,
+      "description": "Rule M-BBS-07 should derive Act_InstallWindbreaksAndAvoidOverheadIrrigation",
+      "input_facts": [
+        "Crop_Mango",
+        "Sym_BlackRaisedAngularSpots",
+        "Sym_GreasyMargins"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Act_InstallWindbreaksAndAvoidOverheadIrrigation"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "M-BBS-07"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-G-DM-04",
+      "type": "positive",
+      "crop": "Crop_Grapes",
+      "module": "grapes_downy_mildew",
+      "target_rule_code": "G-DM-04",
+      "expected_rule_priority": 30,
+      "description": "Rule G-DM-04 should derive Risk_HighSpread",
+      "input_facts": [
+        "Crop_Grapes",
+        "Sym_YellowOilSpots",
+        "Sym_WhiteDownyUnderside",
+        "Wx_RainRecent"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Risk_HighSpread"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "G-DM-04"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-G-DM-05",
+      "type": "positive",
+      "crop": "Crop_Grapes",
+      "module": "grapes_downy_mildew",
+      "target_rule_code": "G-DM-05",
+      "expected_rule_priority": 50,
+      "description": "Rule G-DM-05 should derive Act_ApplyPreventiveFungicideBeforeBloom",
+      "input_facts": [
+        "Crop_Grapes",
+        "Sym_YellowOilSpots",
+        "Sym_WhiteDownyUnderside",
+        "Wx_RainRecent"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Act_ApplyPreventiveFungicideBeforeBloom"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "G-DM-05"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-G-PM-04",
+      "type": "positive",
+      "crop": "Crop_Grapes",
+      "module": "grapes_powdery_mildew",
+      "target_rule_code": "G-PM-04",
+      "expected_rule_priority": 70,
+      "description": "Rule G-PM-04 should derive Act_PruneForCanopyAirflowAndSanitize",
+      "input_facts": [
+        "Crop_Grapes",
+        "Sym_WhitePowderSurfaces",
+        "Sym_UpperLeafGrowth"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Act_PruneForCanopyAirflowAndSanitize"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "G-PM-04"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-G-BR-05",
+      "type": "positive",
+      "crop": "Crop_Grapes",
+      "module": "grapes_black_rot",
+      "target_rule_code": "G-BR-05",
+      "expected_rule_priority": 70,
+      "description": "Rule G-BR-05 should derive Act_RemoveMummiesAndPruneCanopy",
+      "input_facts": [
+        "Crop_Grapes",
+        "Sym_TanCircularSpots",
+        "Sym_ReddishBrownBorder",
+        "Sym_BlackDotsCenter"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Act_RemoveMummiesAndPruneCanopy"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "G-BR-05"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "T-G-BR-06",
+      "type": "positive",
+      "crop": "Crop_Grapes",
+      "module": "grapes_black_rot",
+      "target_rule_code": "G-BR-06",
+      "expected_rule_priority": 50,
+      "description": "Rule G-BR-06 should derive Act_ApplyPreBloomAndPostBloomFungicides",
+      "input_facts": [
+        "Crop_Grapes",
+        "Sym_TanCircularSpots",
+        "Sym_ReddishBrownBorder",
+        "Sym_BlackDotsCenter",
+        "Risk_HighSpread"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [
+          "Act_ApplyPreBloomAndPostBloomFungicides"
+        ],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [
+          "G-BR-06"
+        ],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "N-O-HLB-03",
+      "type": "negative",
+      "crop": "Crop_Orange",
+      "module": "orange_hlb",
+      "target_rule_code": "O-HLB-03",
+      "expected_rule_priority": 30,
+      "description": "Missing symptom 'Sym_GreenIslands' so Sus_Orange_Huanglongbing must NOT fire from this rule alone",
+      "input_facts": [
+        "Crop_Orange",
+        "Sym_YellowVeins"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [],
+        "must_not_contain_atoms": [
+          "Sus_Orange_Huanglongbing"
+        ],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [],
+        "must_not_fire_rule_codes": [
+          "O-HLB-03"
+        ]
+      }
+    },
+    {
+      "test_id": "N-O-HLB-05",
+      "type": "negative",
+      "crop": "Crop_Orange",
+      "module": "orange_hlb",
+      "target_rule_code": "O-HLB-05",
+      "expected_rule_priority": 30,
+      "description": "Missing symptom 'Sym_GreenBitterFruit' so Sus_Orange_Huanglongbing must NOT fire from this rule alone",
+      "input_facts": [
+        "Crop_Orange",
+        "Sym_SmallLopsidedFruit"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [],
+        "must_not_contain_atoms": [
+          "Sus_Orange_Huanglongbing"
+        ],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [],
+        "must_not_fire_rule_codes": [
+          "O-HLB-05"
+        ]
+      }
+    },
+    {
+      "test_id": "N-O-CC-01",
+      "type": "negative",
+      "crop": "Crop_Orange",
+      "module": "orange_citrus_canker",
+      "target_rule_code": "O-CC-01",
+      "expected_rule_priority": 30,
+      "description": "Missing symptom 'Sym_YellowHalo' so Sus_Orange_CitrusCanker must NOT fire from this rule alone",
+      "input_facts": [
+        "Crop_Orange",
+        "Sym_RaisedCorkyLesions"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [],
+        "must_not_contain_atoms": [
+          "Sus_Orange_CitrusCanker"
+        ],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [],
+        "must_not_fire_rule_codes": [
+          "O-CC-01"
+        ]
+      }
+    },
+    {
+      "test_id": "N-O-CC-02",
+      "type": "negative",
+      "crop": "Crop_Orange",
+      "module": "orange_citrus_canker",
+      "target_rule_code": "O-CC-02",
+      "expected_rule_priority": 30,
+      "description": "Missing symptom 'Sym_LesionsBothLeafSides' so Sus_Orange_CitrusCanker must NOT fire from this rule alone",
+      "input_facts": [
+        "Crop_Orange",
+        "Sym_WaterSoakedMargin"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [],
+        "must_not_contain_atoms": [
+          "Sus_Orange_CitrusCanker"
+        ],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [],
+        "must_not_fire_rule_codes": [
+          "O-CC-02"
+        ]
+      }
+    },
+    {
+      "test_id": "N-O-CC-03",
+      "type": "negative",
+      "crop": "Crop_Orange",
+      "module": "orange_citrus_canker",
+      "target_rule_code": "O-CC-03",
+      "expected_rule_priority": 30,
+      "description": "Missing symptom 'Sym_TwigDieback' so Sus_Orange_CitrusCanker must NOT fire from this rule alone",
+      "input_facts": [
+        "Crop_Orange",
+        "Sym_PrematureDrop"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [],
+        "must_not_contain_atoms": [
+          "Sus_Orange_CitrusCanker"
+        ],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [],
+        "must_not_fire_rule_codes": [
+          "O-CC-03"
+        ]
+      }
+    },
+    {
+      "test_id": "N-O-CBS-01",
+      "type": "negative",
+      "crop": "Crop_Orange",
+      "module": "orange_black_spot",
+      "target_rule_code": "O-CBS-01",
+      "expected_rule_priority": 30,
+      "description": "Missing symptom 'Sym_GrayCenterRedMargin' so Sus_Orange_CitrusBlackSpot must NOT fire from this rule alone",
+      "input_facts": [
+        "Crop_Orange",
+        "Sym_SunkenRoundFruitSpots"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [],
+        "must_not_contain_atoms": [
+          "Sus_Orange_CitrusBlackSpot"
+        ],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [],
+        "must_not_fire_rule_codes": [
+          "O-CBS-01"
+        ]
+      }
+    },
+    {
+      "test_id": "N-O-CBS-03",
+      "type": "negative",
+      "crop": "Crop_Orange",
+      "module": "orange_black_spot",
+      "target_rule_code": "O-CBS-03",
+      "expected_rule_priority": 30,
+      "description": "Missing symptom 'Sym_SpotsAtColorChange' so Sus_Orange_CitrusBlackSpot must NOT fire from this rule alone",
+      "input_facts": [
+        "Crop_Orange",
+        "Sym_ReddishFreckles"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [],
+        "must_not_contain_atoms": [
+          "Sus_Orange_CitrusBlackSpot"
+        ],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [],
+        "must_not_fire_rule_codes": [
+          "O-CBS-03"
+        ]
+      }
+    },
+    {
+      "test_id": "N-M-AN-03",
+      "type": "negative",
+      "crop": "Crop_Mango",
+      "module": "mango_anthracnose",
+      "target_rule_code": "M-AN-03",
+      "expected_rule_priority": 30,
+      "description": "Missing symptom 'Sym_FlowerDeath' so Sus_Mango_Anthracnose must NOT fire from this rule alone",
+      "input_facts": [
+        "Crop_Mango",
+        "Sym_BlackPanicleSpots"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [],
+        "must_not_contain_atoms": [
+          "Sus_Mango_Anthracnose"
+        ],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [],
+        "must_not_fire_rule_codes": [
+          "M-AN-03"
+        ]
+      }
+    },
+    {
+      "test_id": "N-M-AN-04",
+      "type": "negative",
+      "crop": "Crop_Mango",
+      "module": "mango_anthracnose",
+      "target_rule_code": "M-AN-04",
+      "expected_rule_priority": 30,
+      "description": "Missing symptom 'Sym_DarkStemLesions' so Sus_Mango_Anthracnose must NOT fire from this rule alone",
+      "input_facts": [
+        "Crop_Mango",
+        "Sym_AngularLeafSpots"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [],
+        "must_not_contain_atoms": [
+          "Sus_Mango_Anthracnose"
+        ],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [],
+        "must_not_fire_rule_codes": [
+          "M-AN-04"
+        ]
+      }
+    },
+    {
+      "test_id": "N-M-PM-01",
+      "type": "negative",
+      "crop": "Crop_Mango",
+      "module": "mango_powdery_mildew",
+      "target_rule_code": "M-PM-01",
+      "expected_rule_priority": 30,
+      "description": "Missing symptom 'Sym_PowderEitherLeafSide' so Sus_Mango_PowderyMildew must NOT fire from this rule alone",
+      "input_facts": [
+        "Crop_Mango",
+        "Sym_PowderOnFlush"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [],
+        "must_not_contain_atoms": [
+          "Sus_Mango_PowderyMildew"
+        ],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [],
+        "must_not_fire_rule_codes": [
+          "M-PM-01"
+        ]
+      }
+    },
+    {
+      "test_id": "N-M-PM-02",
+      "type": "negative",
+      "crop": "Crop_Mango",
+      "module": "mango_powdery_mildew",
+      "target_rule_code": "M-PM-02",
+      "expected_rule_priority": 30,
+      "description": "Missing symptom 'Sym_PanicleShrivel' so Sus_Mango_PowderyMildew must NOT fire from this rule alone",
+      "input_facts": [
+        "Crop_Mango",
+        "Sym_PowderOnFlowers"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [],
+        "must_not_contain_atoms": [
+          "Sus_Mango_PowderyMildew"
+        ],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [],
+        "must_not_fire_rule_codes": [
+          "M-PM-02"
+        ]
+      }
+    },
+    {
+      "test_id": "N-M-PM-03",
+      "type": "negative",
+      "crop": "Crop_Mango",
+      "module": "mango_powdery_mildew",
+      "target_rule_code": "M-PM-03",
+      "expected_rule_priority": 30,
+      "description": "Missing symptom 'Sym_FruitDrop' so Sus_Mango_PowderyMildew must NOT fire from this rule alone",
+      "input_facts": [
+        "Crop_Mango",
+        "Sym_PowderOnSmallFruit"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [],
+        "must_not_contain_atoms": [
+          "Sus_Mango_PowderyMildew"
+        ],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [],
+        "must_not_fire_rule_codes": [
+          "M-PM-03"
+        ]
+      }
+    },
+    {
+      "test_id": "N-M-BBS-01",
+      "type": "negative",
+      "crop": "Crop_Mango",
+      "module": "mango_bacterial_black_spot",
+      "target_rule_code": "M-BBS-01",
+      "expected_rule_priority": 30,
+      "description": "Missing symptom 'Sym_GreasyMargins' so Sus_Mango_BacterialBlackSpot must NOT fire from this rule alone",
+      "input_facts": [
+        "Crop_Mango",
+        "Sym_BlackRaisedAngularSpots"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [],
+        "must_not_contain_atoms": [
+          "Sus_Mango_BacterialBlackSpot"
+        ],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [],
+        "must_not_fire_rule_codes": [
+          "M-BBS-01"
+        ]
+      }
+    },
+    {
+      "test_id": "N-M-BBS-02",
+      "type": "negative",
+      "crop": "Crop_Mango",
+      "module": "mango_bacterial_black_spot",
+      "target_rule_code": "M-BBS-02",
+      "expected_rule_priority": 30,
+      "description": "Missing symptom 'Sym_ScabbyFruit' so Sus_Mango_BacterialBlackSpot must NOT fire from this rule alone",
+      "input_facts": [
+        "Crop_Mango",
+        "Sym_LenticelSpecks"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [],
+        "must_not_contain_atoms": [
+          "Sus_Mango_BacterialBlackSpot"
+        ],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [],
+        "must_not_fire_rule_codes": [
+          "M-BBS-02"
+        ]
+      }
+    },
+    {
+      "test_id": "N-M-BBS-03",
+      "type": "negative",
+      "crop": "Crop_Mango",
+      "module": "mango_bacterial_black_spot",
+      "target_rule_code": "M-BBS-03",
+      "expected_rule_priority": 30,
+      "description": "Missing symptom 'Sym_GreyCrackedOldSpots' so Sus_Mango_BacterialBlackSpot must NOT fire from this rule alone",
+      "input_facts": [
+        "Crop_Mango",
+        "Sym_CrackingOozing"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [],
+        "must_not_contain_atoms": [
+          "Sus_Mango_BacterialBlackSpot"
+        ],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [],
+        "must_not_fire_rule_codes": [
+          "M-BBS-03"
+        ]
+      }
+    },
+    {
+      "test_id": "N-M-BBS-04",
+      "type": "negative",
+      "crop": "Crop_Mango",
+      "module": "mango_bacterial_black_spot",
+      "target_rule_code": "M-BBS-04",
+      "expected_rule_priority": 30,
+      "description": "Missing symptom 'Sym_YellowHalo' so Sus_Mango_BacterialBlackSpot must NOT fire from this rule alone",
+      "input_facts": [
+        "Crop_Mango",
+        "Sym_TwigLesions"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [],
+        "must_not_contain_atoms": [
+          "Sus_Mango_BacterialBlackSpot"
+        ],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [],
+        "must_not_fire_rule_codes": [
+          "M-BBS-04"
+        ]
+      }
+    },
+    {
+      "test_id": "N-G-DM-01",
+      "type": "negative",
+      "crop": "Crop_Grapes",
+      "module": "grapes_downy_mildew",
+      "target_rule_code": "G-DM-01",
+      "expected_rule_priority": 30,
+      "description": "Missing symptom 'Sym_WhiteDownyUnderside' so Sus_Grapes_DownyMildew must NOT fire from this rule alone",
+      "input_facts": [
+        "Crop_Grapes",
+        "Sym_YellowOilSpots"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [],
+        "must_not_contain_atoms": [
+          "Sus_Grapes_DownyMildew"
+        ],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [],
+        "must_not_fire_rule_codes": [
+          "G-DM-01"
+        ]
+      }
+    },
+    {
+      "test_id": "N-G-DM-02",
+      "type": "negative",
+      "crop": "Crop_Grapes",
+      "module": "grapes_downy_mildew",
+      "target_rule_code": "G-DM-02",
+      "expected_rule_priority": 30,
+      "description": "Missing symptom 'Sym_BrownReddishLesions' so Sus_Grapes_DownyMildew must NOT fire from this rule alone",
+      "input_facts": [
+        "Crop_Grapes",
+        "Sym_VeinLimitedAngular"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [],
+        "must_not_contain_atoms": [
+          "Sus_Grapes_DownyMildew"
+        ],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [],
+        "must_not_fire_rule_codes": [
+          "G-DM-02"
+        ]
+      }
+    },
+    {
+      "test_id": "N-G-PM-01",
+      "type": "negative",
+      "crop": "Crop_Grapes",
+      "module": "grapes_powdery_mildew",
+      "target_rule_code": "G-PM-01",
+      "expected_rule_priority": 30,
+      "description": "Missing symptom 'Sym_UpperLeafGrowth' so Sus_Grapes_PowderyMildew must NOT fire from this rule alone",
+      "input_facts": [
+        "Crop_Grapes",
+        "Sym_WhitePowderSurfaces"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [],
+        "must_not_contain_atoms": [
+          "Sus_Grapes_PowderyMildew"
+        ],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [],
+        "must_not_fire_rule_codes": [
+          "G-PM-01"
+        ]
+      }
+    },
+    {
+      "test_id": "N-G-PM-02",
+      "type": "negative",
+      "crop": "Crop_Grapes",
+      "module": "grapes_powdery_mildew",
+      "target_rule_code": "G-PM-02",
+      "expected_rule_priority": 30,
+      "description": "Missing symptom 'Sym_DistortedLeaves' so Sus_Grapes_PowderyMildew must NOT fire from this rule alone",
+      "input_facts": [
+        "Crop_Grapes",
+        "Sym_AshGrayGrowth"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [],
+        "must_not_contain_atoms": [
+          "Sus_Grapes_PowderyMildew"
+        ],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [],
+        "must_not_fire_rule_codes": [
+          "G-PM-02"
+        ]
+      }
+    },
+    {
+      "test_id": "N-G-BR-01",
+      "type": "negative",
+      "crop": "Crop_Grapes",
+      "module": "grapes_black_rot",
+      "target_rule_code": "G-BR-01",
+      "expected_rule_priority": 30,
+      "description": "Missing symptom 'Sym_BlackDotsCenter' so Sus_Grapes_BlackRot must NOT fire from this rule alone",
+      "input_facts": [
+        "Crop_Grapes",
+        "Sym_TanCircularSpots",
+        "Sym_ReddishBrownBorder"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [],
+        "must_not_contain_atoms": [
+          "Sus_Grapes_BlackRot"
+        ],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [],
+        "must_not_fire_rule_codes": [
+          "G-BR-01"
+        ]
+      }
+    },
+    {
+      "test_id": "N-CROP-ORANGE",
+      "type": "negative",
+      "crop": "Crop_Orange",
+      "module": "all",
+      "target_rule_code": null,
+      "expected_rule_priority": null,
+      "description": "Only crop given (Crop_Orange), no symptoms: no disease should be derived",
+      "input_facts": [
+        "Crop_Orange"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [
+          "Sus_"
+        ],
+        "must_fire_rule_codes": [],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "N-CROP-MANGO",
+      "type": "negative",
+      "crop": "Crop_Mango",
+      "module": "all",
+      "target_rule_code": null,
+      "expected_rule_priority": null,
+      "description": "Only crop given (Crop_Mango), no symptoms: no disease should be derived",
+      "input_facts": [
+        "Crop_Mango"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [
+          "Sus_"
+        ],
+        "must_fire_rule_codes": [],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "N-CROP-GRAPES",
+      "type": "negative",
+      "crop": "Crop_Grapes",
+      "module": "all",
+      "target_rule_code": null,
+      "expected_rule_priority": null,
+      "description": "Only crop given (Crop_Grapes), no symptoms: no disease should be derived",
+      "input_facts": [
+        "Crop_Grapes"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [],
+        "must_not_contain_atoms": [],
+        "must_not_contain_prefixes": [
+          "Sus_"
+        ],
+        "must_fire_rule_codes": [],
+        "must_not_fire_rule_codes": []
+      }
+    },
+    {
+      "test_id": "N-WRONG-CROP",
+      "type": "negative",
+      "crop": "Crop_Orange",
+      "module": "mango_anthracnose",
+      "target_rule_code": "M-AN-01",
+      "expected_rule_priority": null,
+      "description": "Mango symptom on an orange crop must not give mango anthracnose",
+      "input_facts": [
+        "Crop_Orange",
+        "Sym_SunkenBlackFruitLesions"
+      ],
+      "false_facts": [],
+      "expected": {
+        "must_contain_atoms": [],
+        "must_not_contain_atoms": [
+          "Sus_Mango_Anthracnose"
+        ],
+        "must_not_contain_prefixes": [],
+        "must_fire_rule_codes": [],
+        "must_not_fire_rule_codes": [
+          "M-AN-01"
+        ]
+      }
+    }
+  ]
+}

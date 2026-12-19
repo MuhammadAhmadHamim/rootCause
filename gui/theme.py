@@ -19,7 +19,7 @@ MC_PALETTE: dict[str, str] = {
     "stone_dark": "#3A3B3E",
     "stone_mid": "#5A5C61",
     "stone_light": "#8A8D93",
-    "stone_rim": "#18181A",
+    "stone_rim": "#2B2D31",
     "slot_bg": "#232427",
     "slot_hover": "#34363B",
     "slot_active": "#4B4E54",
@@ -100,6 +100,40 @@ def shadow_text(
     return canvas.create_text(x, y, text=text, fill=fill, font=font, anchor=anchor, tags=tags)
 
 
+def draw_rounded_rect(
+    canvas: tk.Canvas,
+    x1: int,
+    y1: int,
+    x2: int,
+    y2: int,
+    radius: int = 8,
+    fill: str = MC_PALETTE["stone_mid"],
+    outline: str = MC_PALETTE["stone_rim"],
+    width: int = 1,
+    tags: str | tuple[str, ...] = (),
+) -> int:
+    """Draws a smooth polygon rounded rectangle on a Tkinter Canvas."""
+    r = max(0, min(radius, (x2 - x1) // 2, (y2 - y1) // 2))
+    if r == 0:
+        return canvas.create_rectangle(x1, y1, x2, y2, fill=fill, outline=outline, width=width, tags=tags)
+
+    points = [
+        x1 + r, y1,
+        x2 - r, y1,
+        x2, y1,
+        x2, y1 + r,
+        x2, y2 - r,
+        x2, y2,
+        x2 - r, y2,
+        x1 + r, y2,
+        x1, y2,
+        x1, y2 - r,
+        x1, y1 + r,
+        x1, y1,
+    ]
+    return canvas.create_polygon(points, smooth=True, splinesteps=12, fill=fill, outline=outline, width=width, tags=tags)
+
+
 def draw_stone_bevel(
     canvas: tk.Canvas,
     x1: int,
@@ -110,16 +144,27 @@ def draw_stone_bevel(
     border: int = 3,
     sunken: bool = False,
     tags: str | tuple[str, ...] = (),
+    radius: int = 8,
 ) -> None:
-    """Draws a crisp stepped bevel rectangle on a Canvas."""
+    """Draws a softened rounded bevel rectangle on a Canvas."""
     hi = MC_PALETTE["slot_border_hi"] if sunken else MC_PALETTE["stone_light"]
     lo = MC_PALETTE["stone_light"] if sunken else MC_PALETTE["stone_dark"]
 
-    canvas.create_rectangle(x1, y1, x2, y2, fill=MC_PALETTE["stone_rim"], outline="", tags=tags)
-    canvas.create_rectangle(x1 + 1, y1 + 1, x2 - 1, y2 - 1, fill=hi, outline="", tags=tags)
-    canvas.create_rectangle(x1 + border, y1 + border, x2 - 1, y2 - 1, fill=lo, outline="", tags=tags)
-    canvas.create_rectangle(
-        x1 + border, y1 + border, x2 - border, y2 - border, fill=fill, outline="", tags=tags
+    draw_rounded_rect(canvas, x1, y1, x2, y2, radius=radius, fill=MC_PALETTE["stone_rim"], outline="", tags=tags)
+    draw_rounded_rect(canvas, x1 + 1, y1 + 1, x2 - 1, y2 - 1, radius=max(2, radius - 1), fill=hi, outline="", tags=tags)
+    draw_rounded_rect(
+        canvas, x1 + border, y1 + border, x2 - 1, y2 - 1, radius=max(2, radius - 2), fill=lo, outline="", tags=tags
+    )
+    draw_rounded_rect(
+        canvas,
+        x1 + border,
+        y1 + border,
+        x2 - border,
+        y2 - border,
+        radius=max(2, radius - 2),
+        fill=fill,
+        outline="",
+        tags=tags,
     )
 
 
@@ -141,10 +186,9 @@ def draw_cobble_slab_border(
 
     t = max(8, min(rail_thickness, min(w, h) // 3))
 
-    canvas.create_rectangle(x1, y1, x2, y2, fill=MC_PALETTE["stone_rim"], outline="", tags=tags)
-    canvas.create_rectangle(x1 + t, y1 + t, x2 - t, y2 - t, fill=fill, outline="", tags=tags)
-    canvas.create_rectangle(
-        x1 + t, y1 + t, x2 - t, y2 - t, outline=MC_PALETTE["stone_rim"], width=2, tags=tags
+    draw_rounded_rect(canvas, x1, y1, x2, y2, radius=10, fill=MC_PALETTE["stone_rim"], outline="", tags=tags)
+    draw_rounded_rect(
+        canvas, x1 + t, y1 + t, x2 - t, y2 - t, radius=8, fill=fill, outline=MC_PALETTE["stone_rim"], width=2, tags=tags
     )
 
     slab_w = 34
@@ -161,15 +205,16 @@ def draw_cobble_slab_border(
                 sx2 = min(x2, cur_x + slab_w)
                 if sx2 > sx1 + 1:
                     tone = _SLAB_SHADES[idx % len(_SLAB_SHADES)]
-                    canvas.create_rectangle(
+                    draw_rounded_rect(
+                        canvas,
                         sx1 + 1, ry1 + 1, sx2 - 1, ry2 - 1,
-                        fill=tone, outline=MC_PALETTE["stone_rim"], width=1, tags=tags,
+                        radius=3, fill=tone, outline=MC_PALETTE["stone_rim"], width=1, tags=tags,
                     )
                     canvas.create_line(
-                        sx1 + 1, ry1 + 1, sx2 - 2, ry1 + 1, fill="#C5C9D1", width=1, tags=tags
+                        sx1 + 3, ry1 + 1, sx2 - 3, ry1 + 1, fill="#C5C9D1", width=1, tags=tags
                     )
                     canvas.create_line(
-                        sx1 + 1, ry2 - 1, sx2 - 1, ry2 - 1, fill="#3D4045", width=1, tags=tags
+                        sx1 + 3, ry2 - 1, sx2 - 3, ry2 - 1, fill="#3D4045", width=1, tags=tags
                     )
                 cur_x += slab_w
                 idx += 1
@@ -183,20 +228,22 @@ def draw_cobble_slab_border(
             cy2 = min(y2 - t, cur_y + cobble_h + ((idx % 3) - 1) * 2)
             if cy2 > cy1 + 2:
                 tone = _COBBLE_SHADES[idx % len(_COBBLE_SHADES)]
-                canvas.create_rectangle(
+                draw_rounded_rect(
+                    canvas,
                     rail_x + 1, cy1 + 1, rail_x + t - 1, cy2 - 1,
-                    fill=tone, outline=MC_PALETTE["stone_rim"], width=1, tags=tags,
+                    radius=3, fill=tone, outline=MC_PALETTE["stone_rim"], width=1, tags=tags,
                 )
                 canvas.create_line(
-                    rail_x + 1, cy1 + 1, rail_x + t - 2, cy1 + 1, fill="#7E828A", width=1, tags=tags
+                    rail_x + 2, cy1 + 1, rail_x + t - 2, cy1 + 1, fill="#7E828A", width=1, tags=tags
                 )
             cur_y = cy2
             idx += 1
 
     for cx, cy in ((x1, y1), (x2 - t, y1), (x1, y2 - t), (x2 - t, y2 - t)):
-        canvas.create_rectangle(
+        draw_rounded_rect(
+            canvas,
             cx, cy, cx + t, cy + t,
-            fill="#6C7078", outline=MC_PALETTE["stone_rim"], width=2, tags=tags,
+            radius=4, fill="#6C7078", outline=MC_PALETTE["stone_rim"], width=2, tags=tags,
         )
         canvas.create_rectangle(
             cx + 2, cy + 2, cx + t - 3, cy + 4, fill="#B2B7C0", outline="", tags=tags
@@ -213,7 +260,7 @@ def draw_wood_bolt_strip(
     title_color: str = MC_PALETTE["gold"],
     tags: str | tuple[str, ...] = (),
 ) -> None:
-    """Draws a wooden plank header strip with two small metallic nuts/bolts on either side."""
+    """Draws a rounded wooden plank header strip with two small metallic nuts/bolts on either side."""
     w = max(0, x2 - x1)
     h = max(0, y2 - y1)
     if w < 24 or h < 12:
@@ -224,31 +271,28 @@ def draw_wood_bolt_strip(
     wood_hi = "#9E6D43"
     wood_lo = "#3A2413"
 
-    canvas.create_rectangle(x1, y1, x2, y2, fill=wood_mid, outline=MC_PALETTE["stone_rim"], width=2, tags=tags)
-    canvas.create_line(x1 + 2, y1 + 2, x2 - 2, y1 + 2, fill=wood_hi, width=2, tags=tags)
-    canvas.create_line(x1 + 2, y2 - 2, x2 - 2, y2 - 2, fill=wood_lo, width=2, tags=tags)
+    draw_rounded_rect(canvas, x1, y1, x2, y2, radius=7, fill=wood_mid, outline=MC_PALETTE["stone_rim"], width=2, tags=tags)
+    canvas.create_line(x1 + 6, y1 + 2, x2 - 6, y1 + 2, fill=wood_hi, width=2, tags=tags)
+    canvas.create_line(x1 + 6, y2 - 2, x2 - 6, y2 - 2, fill=wood_lo, width=2, tags=tags)
 
     seam_step = max(7, h // 3)
     sy = y1 + seam_step
     while sy < y2 - 3:
-        canvas.create_line(x1 + 4, sy, x2 - 4, sy, fill=wood_dark, width=1, tags=tags)
+        canvas.create_line(x1 + 8, sy, x2 - 8, sy, fill=wood_dark, width=1, tags=tags)
         sy += seam_step
 
     bolt_r = 3
     cy = (y1 + y2) // 2
-    for bx in (x1 + 10, x1 + 22, x2 - 22, x2 - 10):
-        canvas.create_rectangle(
-            bx - bolt_r - 1, cy - bolt_r - 1, bx + bolt_r + 1, cy + bolt_r + 1,
-            fill="#27292D", outline="", tags=tags,
+    for bx in (x1 + 12, x1 + 24, x2 - 24, x2 - 12):
+        draw_rounded_rect(
+            canvas, bx - bolt_r - 1, cy - bolt_r - 1, bx + bolt_r + 1, cy + bolt_r + 1,
+            radius=2, fill="#27292D", outline="", tags=tags,
         )
-        canvas.create_rectangle(
-            bx - bolt_r, cy - bolt_r, bx + bolt_r, cy + bolt_r,
-            fill="#B7BCC4", outline="#5E636B", width=1, tags=tags,
+        draw_rounded_rect(
+            canvas, bx - bolt_r, cy - bolt_r, bx + bolt_r, cy + bolt_r,
+            radius=2, fill="#B7BCC4", outline="#5E636B", width=1, tags=tags,
         )
-        canvas.create_rectangle(
-            bx - 1, cy - 1, bx + 1, cy + 1,
-            fill="#5E636B", outline="", tags=tags,
-        )
+        canvas.create_rectangle(bx - 1, cy - 1, bx + 1, cy + 1, fill="#5E636B", outline="", tags=tags)
 
     shadow_text(
         canvas,
@@ -283,10 +327,12 @@ def themed_entry(
         disabledbackground=MC_PALETTE["plaque_bg"],
         disabledforeground=MC_PALETTE["muted"],
         readonlybackground=MC_PALETTE["plaque_bg"],
-        relief="sunken",
+        relief="flat",
         bd=3,
         font=font,
-        highlightthickness=0,
+        highlightthickness=1,
+        highlightbackground="#45484E",
+        highlightcolor=MC_PALETTE["gold"],
         **kw,
     )
 
@@ -298,11 +344,13 @@ def themed_text(parent: tk.Widget, height: int = 4, font: Any = FONT_SMALL, **kw
         bg=MC_PALETTE["slot_bg"],
         fg=MC_PALETTE["text"],
         insertbackground=MC_PALETTE["gold"],
-        relief="sunken",
+        relief="flat",
         bd=3,
         font=font,
         wrap="word",
-        highlightthickness=0,
+        highlightthickness=1,
+        highlightbackground="#45484E",
+        highlightcolor=MC_PALETTE["gold"],
         **kw,
     )
 
@@ -418,7 +466,7 @@ class PixelPanel(tk.Canvas):
 
 
 class PixelButton(tk.Frame):
-    """Chunky inventory-style button/tab with hover/press feedback and role-lock support."""
+    """Soft-edged inventory button/tab with hover/press feedback and role-lock support."""
 
     def __init__(
         self,
@@ -437,7 +485,7 @@ class PixelButton(tk.Frame):
             parent,
             width=int(width),
             height=int(height),
-            bg=MC_PALETTE["void"],
+            bg=MC_PALETTE["stone_mid"] if tab_mode else MC_PALETTE["void"],
             highlightthickness=0,
             bd=0,
         )
@@ -447,7 +495,7 @@ class PixelButton(tk.Frame):
             self,
             width=int(width),
             height=int(height),
-            bg=MC_PALETTE["void"],
+            bg=MC_PALETTE["stone_mid"] if tab_mode else MC_PALETTE["void"],
             highlightthickness=0,
             bd=0,
             cursor="hand2",
@@ -511,17 +559,17 @@ class PixelButton(tk.Frame):
         lit = (self._hover or self._selected or self._pressed) and not self._blocked
 
         if self._tab_mode:
-            tab_fill = MC_PALETTE["stone_mid"] if self._selected else (self._active_bg if lit else "#3E4045")
-            top_y = 0 if self._selected else 4
-            bot_y = self._btn_h
-            c.create_rectangle(0, top_y, self._btn_w, bot_y, fill=tab_fill, outline=MC_PALETTE["stone_rim"], width=2)
-            c.create_line(2, top_y + 2, self._btn_w - 2, top_y + 2, fill="#9BA0A8", width=2)
-            c.create_line(2, top_y + 2, 2, bot_y, fill="#7D8188", width=2)
+            # Blend unselected tabs seamlessly with the main stone_mid backdrop.
+            tab_fill = "#6A6D74" if self._selected else ("#62656B" if lit else MC_PALETTE["stone_mid"])
+            outline_col = MC_PALETTE["gold"] if self._selected else "#7E828A"
+            top_y = 2 if self._selected else 6
+            bot_y = self._btn_h - 1
+            draw_rounded_rect(
+                c, 2, top_y, self._btn_w - 2, bot_y,
+                radius=9, fill=tab_fill, outline=outline_col, width=2 if self._selected else 1,
+            )
             if self._selected:
-                c.create_line(2, bot_y - 1, self._btn_w - 2, bot_y - 1, fill=MC_PALETTE["stone_mid"], width=3)
-                c.create_line(3, top_y + 3, self._btn_w - 3, top_y + 3, fill=MC_PALETTE["gold"], width=2)
-            else:
-                c.create_line(0, bot_y - 1, self._btn_w, bot_y - 1, fill=MC_PALETTE["stone_rim"], width=2)
+                c.create_line(10, bot_y, self._btn_w - 10, bot_y, fill=MC_PALETTE["gold"], width=3)
             color = self._lock_fg if self._locked else (MC_PALETTE["gold"] if self._selected else self._base_fg)
             dy = (top_y // 2) + (1 if self._pressed else 0)
             shadow_text(c, self._btn_w // 2, self._btn_h // 2 + dy, self._text, color, self._font, offset=1)
@@ -529,11 +577,11 @@ class PixelButton(tk.Frame):
 
         fill = self._active_bg if lit else self._bg
         sunken = self._pressed or self._selected
-        draw_stone_bevel(c, 0, 0, self._btn_w, self._btn_h, fill=fill, border=3, sunken=sunken)
+        draw_stone_bevel(c, 0, 0, self._btn_w, self._btn_h, fill=fill, border=3, sunken=sunken, radius=8)
         if self._selected:
-            c.create_rectangle(3, 3, self._btn_w - 3, self._btn_h - 3, outline=MC_PALETTE["gold"], width=2)
+            draw_rounded_rect(c, 3, 3, self._btn_w - 3, self._btn_h - 3, radius=6, fill="", outline=MC_PALETTE["gold"], width=2)
         elif self._hover and not self._blocked:
-            c.create_rectangle(3, 3, self._btn_w - 3, self._btn_h - 3, outline=MC_PALETTE["stone_light"], width=1)
+            draw_rounded_rect(c, 3, 3, self._btn_w - 3, self._btn_h - 3, radius=6, fill="", outline=MC_PALETTE["stone_light"], width=1)
 
         color = self._lock_fg if self._locked else self._base_fg
         dy = 1 if self._pressed else 0
@@ -564,13 +612,13 @@ class PixelButton(tk.Frame):
 
 
 class CraftingProgressBar(tk.Canvas):
-    """XP-bar style meter. Gold by default; pass green/red for verified/failed states."""
+    """XP-bar style meter with rounded edges. Gold by default; green/red for status states."""
 
     def __init__(self, parent: tk.Widget, height: int = 24) -> None:
         super().__init__(
             parent,
             height=height,
-            bg=MC_PALETTE["slot_bg"],
+            bg=MC_PALETTE["stone_mid"],
             highlightthickness=0,
             bd=0,
         )
@@ -596,15 +644,15 @@ class CraftingProgressBar(tk.Canvas):
         except tk.TclError:
             return
 
-        draw_stone_bevel(self, 0, 0, w, h, fill=MC_PALETTE["slot_bg"], border=2, sunken=True)
+        draw_rounded_rect(self, 0, 0, w, h, radius=7, fill=MC_PALETTE["slot_bg"], outline="#787B82", width=1)
 
         inner_w = max(0, w - 8)
         fill_w = int(inner_w * self._ratio)
         if fill_w > 0:
-            self.create_rectangle(4, 4, 4 + fill_w, h - 4, fill=self._color, outline="")
+            draw_rounded_rect(self, 4, 4, 4 + max(8, fill_w), h - 4, radius=5, fill=self._color, outline="")
             tip_x = min(w - 6, 4 + fill_w)
             tip = _TIP_COLORS.get(self._color, "#FFF2A6")
-            self.create_rectangle(tip_x - 4, 3, tip_x + 2, h - 3, fill=tip, outline="")
+            self.create_rectangle(tip_x - 3, 4, tip_x + 1, h - 4, fill=tip, outline="")
 
         shadow_text(self, w // 2, h // 2, self._label, MC_PALETTE["text"], FONT_SMALL, offset=1)
 

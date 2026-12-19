@@ -13,6 +13,7 @@ from gui.theme import (
     PixelButton,
     PixelPanel,
     SpriteCache,
+    draw_rounded_rect,
     draw_stone_bevel,
 )
 
@@ -251,7 +252,7 @@ class DiagnoseView(tk.Frame):
         for idx, (atom_name, label, accent) in enumerate(CROP_SLOTS):
             slot = tk.Canvas(grid, width=64, height=64, bg=MC_PALETTE["stone_mid"], highlightthickness=0, cursor="hand2")
             slot.grid(row=idx // 3, column=idx % 3, padx=4, pady=4)
-            draw_stone_bevel(slot, 0, 0, 64, 64, fill=MC_PALETTE["slot_bg"], border=3, sunken=True)
+            draw_stone_bevel(slot, 0, 0, 64, 64, fill=MC_PALETTE["slot_bg"], border=3, sunken=True, radius=8)
             self._draw_pixel_crop(slot, atom_name, accent)
             slot.create_text(32, 55, text=label[:6], fill=MC_PALETTE["text"], font=(SOFT_FONT_FAMILY, 8, "bold"))
             slot.bind("<Button-1>", lambda _e, c=atom_name: self._select_crop(c))
@@ -304,12 +305,14 @@ class DiagnoseView(tk.Frame):
             bg=MC_PALETTE["plaque_bg"],
             fg=MC_PALETTE["text"],
             font=FONT_BODY_BOLD,
-            relief="sunken",
+            relief="flat",
             bd=4,
             wrap="word",
             state="disabled",
             padx=12,
             pady=12,
+            highlightthickness=1,
+            highlightbackground="#787B82",
         )
         self.chain_box.pack(fill="both", expand=True)
         self._set_chain_text(
@@ -329,7 +332,7 @@ class DiagnoseView(tk.Frame):
 
         self.icon_canvas = tk.Canvas(top, width=84, height=84, bg=MC_PALETTE["stone_mid"], highlightthickness=0)
         self.icon_canvas.pack(side="left", padx=(0, 10))
-        draw_stone_bevel(self.icon_canvas, 0, 0, 84, 84, fill=MC_PALETTE["slot_bg"], border=3, sunken=True)
+        draw_stone_bevel(self.icon_canvas, 0, 0, 84, 84, fill=MC_PALETTE["slot_bg"], border=3, sunken=True, radius=10)
         self.icon_canvas.create_oval(20, 18, 64, 62, fill=MC_PALETTE["green_dark"], outline=MC_PALETTE["green"], width=2)
 
         info = tk.Frame(top, bg=MC_PALETTE["stone_mid"])
@@ -356,17 +359,39 @@ class DiagnoseView(tk.Frame):
         )
         self.priority_badge.pack(anchor="w", pady=(6, 0))
 
-        tk.Label(parent, text="Symptom Match: --", bg=MC_PALETTE["stone_mid"], fg=MC_PALETTE["text"], font=FONT_SMALL).pack(anchor="w")
-        self.match_bar = CraftingProgressBar(parent, height=18)
-        self.match_bar.pack(fill="x", pady=(2, 8))
+        # Distinct rounded container wrapping Symptom Match, bar, and Confidence.
+        metrics_card = tk.Canvas(parent, height=96, bg=MC_PALETTE["stone_mid"], highlightthickness=0)
+        metrics_card.pack(fill="x", pady=(0, 10))
+        metrics_inner = tk.Frame(metrics_card, bg="#47494F")
+        metrics_win = metrics_card.create_window(10, 8, window=metrics_inner, anchor="nw")
 
-        self.conf_lbl = tk.Label(parent, text="Confidence: --", bg=MC_PALETTE["stone_mid"], fg=MC_PALETTE["text"], font=FONT_BODY_BOLD)
-        self.conf_lbl.pack(anchor="w", pady=(0, 8))
+        def _draw_metrics_card(_e: tk.Event[tk.Misc] | None = None) -> None:
+            w = max(metrics_card.winfo_width(), 120)
+            h = max(metrics_card.winfo_height(), 86)
+            metrics_card.delete("card_bg")
+            draw_rounded_rect(
+                metrics_card, 1, 1, w - 1, h - 1,
+                radius=10, fill="#47494F", outline="#868A92", width=1, tags="card_bg",
+            )
+            metrics_card.tag_lower("card_bg")
+            metrics_card.itemconfigure(metrics_win, width=max(40, w - 20))
+
+        metrics_card.bind("<Configure>", _draw_metrics_card)
+        _draw_metrics_card()
+
+        self.match_lbl = tk.Label(metrics_inner, text="Symptom Match: --", bg="#47494F", fg=MC_PALETTE["text"], font=FONT_SMALL)
+        self.match_lbl.pack(anchor="w", pady=(2, 2))
+        self.match_bar = CraftingProgressBar(metrics_inner, height=18)
+        self.match_bar.pack(fill="x", pady=(0, 6))
+        self.match_bar.configure(bg="#47494F")
+
+        self.conf_lbl = tk.Label(metrics_inner, text="Confidence: --", bg="#47494F", fg=MC_PALETTE["text"], font=FONT_BODY_BOLD)
+        self.conf_lbl.pack(anchor="w", pady=(0, 2))
 
         tk.Label(parent, text="Recommended Actions", bg=MC_PALETTE["stone_mid"], fg=MC_PALETTE["gold"], font=FONT_BODY_BOLD).pack(anchor="w")
         self.actions_lbl = tk.Label(
             parent,
-            text="- Select crop & symptoms\n- Run forward chaining",
+            text="- Select crop & symptoms\n- Run forward chaining to view conclusion & remedy",
             bg=MC_PALETTE["stone_mid"],
             fg=MC_PALETTE["text"],
             font=FONT_BODY_BOLD,
@@ -378,9 +403,9 @@ class DiagnoseView(tk.Frame):
         tk.Label(parent, text="Sources Cited", bg=MC_PALETTE["stone_mid"], fg=MC_PALETTE["gold"], font=FONT_BODY_BOLD).pack(anchor="w")
         self.sources_lbl = tk.Label(
             parent,
-            text="- Pending KB run",
+            text="• Pending KB run",
             bg=MC_PALETTE["stone_mid"],
-            fg=MC_PALETTE["muted"],
+            fg=MC_PALETTE["text"],
             font=FONT_SMALL,
             justify="left",
             anchor="w",
@@ -397,7 +422,7 @@ class DiagnoseView(tk.Frame):
         for atom_name, slot in self._crop_canvases.items():
             slot.delete("ring")
             if atom_name == active:
-                slot.create_rectangle(2, 2, 62, 62, outline=MC_PALETTE["gold"], width=3, tags="ring")
+                draw_rounded_rect(slot, 2, 2, 62, 62, radius=8, fill="", outline=MC_PALETTE["gold"], width=3, tags="ring")
 
     def _rebuild_symptoms(self) -> None:
         for child in self.sym_frame.winfo_children():
@@ -453,7 +478,7 @@ class DiagnoseView(tk.Frame):
         else:
             self.firing_bar.set_progress(1.0, "FIRED", MC_PALETTE["green"])
 
-    def set_status(self, text: str, color: str = MC_PALETTE["muted"]) -> None:
+    def set_status(self, text: str, color: str = MC_PALETTE["text"]) -> None:
         self.sources_lbl.config(text=text, fg=color)
 
     def _set_chain_text(self, text: str) -> None:
@@ -539,20 +564,54 @@ class DiagnoseView(tk.Frame):
             self._stream_done_cb = None
             cb()
 
+    @staticmethod
+    def _collect_fired_sources(payload: dict[str, Any]) -> list[str]:
+        collected: list[str] = []
+        seen: set[str] = set()
+
+        def _add(raw: Any) -> None:
+            if not raw:
+                return
+            parts = raw if isinstance(raw, (list, tuple, set)) else str(raw).replace(";", ",").split(",")
+            for item in parts:
+                code = str(item).strip()
+                if code and code not in seen:
+                    seen.add(code)
+                    collected.append(code)
+
+        _add(payload.get("sources"))
+        for item in payload.get("trace") or []:
+            if isinstance(item, dict):
+                _add(item.get("source_codes") or item.get("sources") or item.get("source"))
+        return collected
+
     def sync_diagnosis_card(self, payload: dict[str, Any]) -> None:
         title = payload.get("diagnosis_title") or "Rule Inference Complete"
+        subtitle = str(payload.get("diagnosis_subtitle") or "").strip()
         prio = payload.get("priority", 30)
         match_ratio = float(payload.get("symptom_match", 0.75))
         conf_ratio = float(payload.get("confidence", match_ratio))
-        actions = payload.get("actions") or ["Inspect proof chain in Inference Rules tab."]
-        sources = payload.get("sources") or ["KB-SQLITE"]
+        raw_actions = [str(a).strip() for a in (payload.get("actions") or []) if str(a).strip()]
+        filtered_actions = [a for a in raw_actions if "inference rules tab" not in a.lower()]
+        if filtered_actions:
+            action_lines = [f"• {a}" for a in filtered_actions[:4]]
+        elif subtitle:
+            action_lines = [f"• Conclusion: {title}", f"• {subtitle}"]
+        else:
+            action_lines = [f"• Conclusion: {title}"]
+
+        sources = self._collect_fired_sources(payload)
 
         self.diag_title.config(text=title)
         self.priority_badge.config(text=f"Priority: {prio}")
+        self.match_lbl.config(text=f"Symptom Match: {match_ratio * 100:.0f}%")
         self.match_bar.set_progress(match_ratio, f"{match_ratio * 100:.0f}%")
         self.conf_lbl.config(text=f"Confidence: {conf_ratio * 100:.0f}%")
-        self.actions_lbl.config(text="\n".join(f"- {a}" for a in actions[:4]))
-        self.sources_lbl.config(text="- Source: " + ", ".join(sources[:4]))
+        self.actions_lbl.config(text="\n".join(action_lines))
+        if sources:
+            self.sources_lbl.config(text="\n".join(f"• {s}" for s in sources), fg=MC_PALETTE["text"])
+        else:
+            self.sources_lbl.config(text="• No rule sources recorded", fg=MC_PALETTE["text"])
         if self._stream_job is None:
             self.firing_bar.set_progress(1.0, "FIRED", MC_PALETTE["green"])
             self._set_chain_text(payload.get("proof_text") or "")

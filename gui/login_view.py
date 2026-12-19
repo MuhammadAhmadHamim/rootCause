@@ -9,7 +9,6 @@ from db.auth import authenticate_user, ensure_default_user
 from gui.theme import (
     FONT_BODY,
     FONT_BODY_BOLD,
-    FONT_HEADER,
     FONT_SMALL,
     FONT_TITLE,
     MC_PALETTE,
@@ -32,10 +31,9 @@ class LoginView(tk.Frame):
         authenticate: Callable[[str, str], dict[str, Any] | tuple[str, str] | None] | None = None,
         db_conn: sqlite3.Connection | None = None,
         db_path: str | Path = DEFAULT_DB_PATH,
-        allow_demo: bool = True,
+        allow_demo: bool = False,
     ) -> None:
-        base_bg = MC_PALETTE["stone_mid"]
-        super().__init__(parent, bg=base_bg)
+        super().__init__(parent, bg=MC_PALETTE["stone_mid"])
         self.theme = theme or {}
         self.on_authenticated = on_authenticated or (lambda _u, _r: None)
         self._external_authenticate = authenticate
@@ -72,10 +70,11 @@ class LoginView(tk.Frame):
             self._owns_conn = False
 
     def _build_card(self) -> None:
+        card_w, card_h = 500, 456
         card_canvas = tk.Canvas(
             self,
-            width=480,
-            height=410,
+            width=card_w,
+            height=card_h,
             bg=MC_PALETTE["stone_mid"],
             highlightthickness=0,
             bd=0,
@@ -86,16 +85,23 @@ class LoginView(tk.Frame):
             card_canvas,
             2,
             2,
-            478,
-            408,
+            card_w - 2,
+            card_h - 2,
             radius=12,
             fill=MC_PALETTE["stone_dark"],
             outline=MC_PALETTE["stone_light"],
             width=2,
         )
 
-        card = tk.Frame(card_canvas, bg=MC_PALETTE["stone_dark"], padx=24, pady=22)
-        card_canvas.create_window(12, 12, window=card, anchor="nw", width=456, height=386)
+        card = tk.Frame(card_canvas, bg=MC_PALETTE["stone_dark"], padx=24, pady=20)
+        card_canvas.create_window(
+            12,
+            12,
+            window=card,
+            anchor="nw",
+            width=card_w - 24,
+            height=card_h - 24,
+        )
 
         tk.Label(
             card,
@@ -107,11 +113,13 @@ class LoginView(tk.Frame):
 
         tk.Label(
             card,
-            text="Sign in against the SQLite user store or continue in farmer mode.",
+            text="Sign in against SQLite (default admin: admin / admin123) or continue as farmer.",
             bg=MC_PALETTE["stone_dark"],
             fg=MC_PALETTE["muted"],
             font=FONT_SMALL,
-        ).pack(anchor="w", pady=(2, 14))
+            wraplength=404,
+            justify="left",
+        ).pack(anchor="w", pady=(2, 12))
 
         tk.Label(
             card,
@@ -121,8 +129,8 @@ class LoginView(tk.Frame):
             font=FONT_BODY_BOLD,
         ).pack(anchor="w")
         self.user_entry = themed_entry(card, font=FONT_BODY)
-        self.user_entry.pack(fill="x", pady=(4, 12), ipady=5)
-        self.user_entry.insert(0, "farmer_01")
+        self.user_entry.pack(fill="x", pady=(4, 10), ipady=5)
+        self.user_entry.insert(0, "admin")
 
         tk.Label(
             card,
@@ -132,7 +140,7 @@ class LoginView(tk.Frame):
             font=FONT_BODY_BOLD,
         ).pack(anchor="w")
         self.pass_entry = themed_entry(card, show="*", font=FONT_BODY)
-        self.pass_entry.pack(fill="x", pady=(4, 10), ipady=5)
+        self.pass_entry.pack(fill="x", pady=(4, 8), ipady=5)
         self.pass_entry.bind("<Return>", lambda _e: self._submit_credentials())
         self.user_entry.bind("<Return>", lambda _e: self._submit_credentials())
 
@@ -144,87 +152,103 @@ class LoginView(tk.Frame):
             font=FONT_SMALL,
             anchor="w",
             justify="left",
+            wraplength=404,
         )
-        self.status_lbl.pack(fill="x", pady=(0, 10))
+        self.status_lbl.pack(fill="x", pady=(0, 8))
 
         btn_row = tk.Frame(card, bg=MC_PALETTE["stone_dark"])
         btn_row.pack(fill="x")
 
-        PixelButton(
+        sign_in_btn = PixelButton(
             btn_row,
             text="SIGN IN",
             command=self._submit_credentials,
-            width=195,
+            width=192,
             height=44,
             fg=MC_PALETTE["green"],
             bg=MC_PALETTE["slot_bg"],
             active_bg=MC_PALETTE["slot_hover"],
             font=FONT_BODY_BOLD,
             tab_mode=True,
-        ).pack(side="left", padx=(0, 8))
+        )
+        sign_in_btn.configure(bg=MC_PALETTE["stone_dark"])
+        sign_in_btn._canvas.configure(bg=MC_PALETTE["stone_dark"])
+        sign_in_btn.pack(side="left")
 
-        PixelButton(
+        farmer_btn = PixelButton(
             btn_row,
             text="CONTINUE AS FARMER",
             command=lambda: self._complete_login("farmer_guest", "user"),
-            width=205,
+            width=206,
             height=44,
             fg=MC_PALETTE["gold"],
             bg=MC_PALETTE["slot_bg"],
             active_bg=MC_PALETTE["slot_hover"],
             font=FONT_BODY_BOLD,
             tab_mode=True,
-        ).pack(side="right")
+        )
+        farmer_btn.configure(bg=MC_PALETTE["stone_dark"])
+        farmer_btn._canvas.configure(bg=MC_PALETTE["stone_dark"])
+        farmer_btn.pack(side="right")
 
         note_canvas = tk.Canvas(
             card,
-            height=58,
+            height=72,
             bg=MC_PALETTE["stone_dark"],
             highlightthickness=0,
             bd=0,
         )
-        note_canvas.pack(fill="x", pady=(16, 0))
-        draw_rounded_rect(
-            note_canvas,
-            1,
-            1,
-            406,
-            56,
-            radius=8,
-            fill=MC_PALETTE["slot_bg"],
-            outline="#6B6E75",
-            width=1,
-        )
-        note_canvas.create_text(
-            12,
-            29,
-            text="* Rule Manager & KB Editor — Requires 'admin' role in SQLite users table.",
-            fill=MC_PALETTE["red"],
-            font=FONT_SMALL,
-            anchor="w",
-            width=384,
-        )
+        note_canvas.pack(fill="x", pady=(14, 0))
+
+        def _draw_note(_e: tk.Event[tk.Misc] | None = None) -> None:
+            w = max(note_canvas.winfo_width(), 120)
+            h = max(note_canvas.winfo_height(), 68)
+            note_canvas.delete("all")
+            draw_rounded_rect(
+                note_canvas,
+                1,
+                1,
+                w - 1,
+                h - 1,
+                radius=8,
+                fill=MC_PALETTE["slot_bg"],
+                outline="#6B6E75",
+                width=1,
+            )
+            note_canvas.create_text(
+                14,
+                h // 2,
+                text="* Rule Manager & KB Editor — Requires 'admin' role in SQLite users table (default: admin / admin123).",
+                fill=MC_PALETTE["red"],
+                font=FONT_SMALL,
+                anchor="w",
+                width=w - 28,
+            )
+
+        note_canvas.bind("<Configure>", _draw_note)
+        _draw_note()
 
     def _complete_login(self, username: str, role: str) -> None:
         self.status_lbl.config(text="", fg=MC_PALETTE["red"])
         self.on_authenticated(username, role)
 
     def _verify_credentials(self, username: str, password: str) -> tuple[str, str] | None:
+        clean_user = username.strip()
         if callable(self._external_authenticate):
-            result = self._external_authenticate(username, password)
+            result = self._external_authenticate(clean_user, password)
             if isinstance(result, dict):
-                return str(result.get("username") or username), str(result.get("role") or "user")
+                return str(result.get("username") or clean_user), str(result.get("role") or "user")
             if isinstance(result, (tuple, list)) and len(result) >= 2:
                 return str(result[0]), str(result[1])
             return None
 
         if self._db_conn is not None:
-            user = authenticate_user(self._db_conn, username, password)
+            user = authenticate_user(self._db_conn, clean_user, password)
             if user is None:
                 return None
             return str(user["username"]), str(user["role"])
 
-        if self._allow_demo and username.lower() == "admin" and password == "admin123":
+        if self._allow_demo and clean_user.lower() == "admin" and password == "admin123":
             return "admin", "admin"
         return None
 

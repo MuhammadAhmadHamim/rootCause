@@ -10,7 +10,6 @@ from typing import Any, Callable
 from gui.admin_view import AdminView, normalize_status, parse_atom_list
 from gui.diagnose_view import DiagnoseView
 from gui.login_view import LoginView
-from gui.result_view import ResultView
 from gui.theme import (
     FONT_BODY_BOLD,
     FONT_SMALL,
@@ -23,19 +22,22 @@ from gui.theme import (
     shadow_text,
 )
 
+from gui.result_view import ResultsView as _TraceView  # type: ignore[import-not-found]
+
+
 DEFAULT_DB_PATH = Path("data/expert_system.sqlite")
-APP_TITLE = "CROP DISEASE EXPERT SYSTEM"
+APP_TITLE = "ROOT CAUSE"
 ADMIN_ONLY_MSG = "* Not available for the current user (admin only)."
 
 
 @dataclass
 class SessionUser:
     username: str = "Field Guest"
-    role: str = "farmer"  # "farmer" | "admin"
+    role: str = "farmer"  # "farmer" | "user" | "admin"
 
     @property
     def is_admin(self) -> bool:
-        return self.role.lower() == "admin"
+        return self.role.strip().lower() == "admin"
 
 
 class CropExpertApp(tk.Tk):
@@ -79,7 +81,7 @@ class CropExpertApp(tk.Tk):
         self._build_header_plaque(self.root_panel.inner)
         self._build_tab_strip(self.root_panel.inner)
 
-        # Seam rail connecting the top 4 tabs directly to the stage below.
+        # Seam rail connecting the top tabs directly to the stage below.
         tk.Frame(self.root_panel.inner, bg=MC_PALETTE["stone_rim"], height=2).pack(fill="x")
 
         self.stage = tk.Frame(self.root_panel.inner, bg=MC_PALETTE["stone_mid"])
@@ -191,7 +193,8 @@ class CropExpertApp(tk.Tk):
             self.stage,
             on_authenticated=self._handle_login,
             authenticate=self.authenticate,
-            allow_demo=self.authenticate is None
+            db_path=self.db_path,
+            allow_demo=self.authenticate is None,
         )
         self.views["diagnose"] = DiagnoseView(
             self.stage,
@@ -201,20 +204,56 @@ class CropExpertApp(tk.Tk):
             on_export_quick=lambda: self._handle_export_report(self.last_result or {}),
             sprites=self.sprites,
         )
-        self.views["results"] = ResultView(
+        self.views["results"] = _TraceView(
             self.stage,
             on_back=lambda: self.show_view("diagnose"),
-            on_export=self._handle_export_report,
+            on_export_json=lambda: self._handle_export_report(self.last_result or {}),
+            on_export_csv=lambda: self._handle_export_report(self.last_result or {}),
         )
         self.views["admin"] = AdminView(
             self.stage,
             on_save_rule=self._handle_save_rule,
-            on_toggle_rule=self._handle_toggle_rule,
-            on_reload_kb=self._load_rules_from_sqlite,
-            on_list_atoms=self._load_atom_names,
+            on_toggle_rule=self._handle_toggle_rule_bridge,
+            on_delete_rule=self._handle_delete_rule,
+            on_back=lambda: self.show_view("diagnose"),
         )
         for frame in self.views.values():
             frame.place(relx=0, rely=0, relwidth=1, relheight=1)
+
+    # ------------------------------------------------- view compatibility helpers
+    def _sync_admin_view(self, rules: list[dict[str, Any]] | None = None) -> None:
+        admin_view = self.views.get("admin")
+        if not isinstance(admin_view, AdminView):
+            return
+        if hasattr(admin_view, "set_role_access"):
+            admin_view.set_role_access(self.session.is_admin)  # type: ignore[attr-defined]
+        if rules is not None:
+            if hasattr(admin_view, "set_data"):
+                admin_view.set_data(rules, self._load_atom_names())
+            elif hasattr(admin_view, "set_rules"):
+                admin_view.set_rules(rules)  # type: ignore[attr-defined]
+        elif hasattr(admin_view, "refresh"):
+            admin_view.refresh()  # type: ignore[attr-defined]
+
+    def _render_trace_view(self, result: dict[str, Any]) -> None:
+        results_view = self.views.get("results")
+        if results_view is None:
+            return
+        if hasattr(results_view, "render_payload"):
+            results_view.render_payload(result)  # type: ignore[attr-defined]
+        elif hasattr(results_view, "set_results"):
+            results_view.set_results(result)  # type: ignore[attr-defined]
+
+    @staticmethod
+    def _extract_trace_lines(payload: dict[str, Any]) -> list[str]:
+        if hasattr(_TraceView, "build_trace_lines"):
+            raw = _TraceView.build_trace_lines(payload)  # type: ignore[attr-defined]
+            return [item[1] if isinstance(item, (tuple, list)) and len(item) >= 2 else str(item) for item in raw]
+        lines: list[str] = []
+        for idx, item in enumerate(payload.get("trace") or [], start=1):
+            if isinstance(item, dict):
+                lines.append(f"[{idx}] {item.get('rule_code', 'RULE')} -> {item.get('derived_atom', '')}")
+        return lines
 
     # ------------------------------------------------------------ session / roles
     def _refresh_role_ui(self) -> None:
@@ -233,23 +272,23 @@ class CropExpertApp(tk.Tk):
     def _handle_login(self, username: str, role: str) -> None:
         self.session = SessionUser(username=username, role=role)
         self._refresh_role_ui()
-        admin_view = self.views["admin"]
-        if isinstance(admin_view, AdminView):
-            admin_view.set_role_access(self.session.is_admin)
-            if not self.session.is_admin:
-                admin_view.set_rules([])
+        if not self.session.is_admin:
+            self._sync_admin_view([])
+        else:
+            self._sync_admin_view(self._load_rules_from_sqlite())
         self.show_view("diagnose")
 
     def _sign_out(self) -> None:
         self.session = SessionUser()
         self._refresh_role_ui()
-        admin_view = self.views["admin"]
-        if isinstance(admin_view, AdminView):
-            admin_view.set_role_access(False)
-            admin_view.set_rules([])
-        login = self.views["login"]
+        self._sync_admin_view([])
+        login = self.views.get("login")
         if isinstance(login, LoginView):
-            login.reset()
+            if hasattr(login, "reset"):
+                login.reset()  # type: ignore[attr-defined]
+            else:
+                login.pass_entry.delete(0, "end")
+                login.status_lbl.config(text="")
         self.show_view("login")
 
     # --------------------------------------------------------------- diagnosis
@@ -273,10 +312,7 @@ class CropExpertApp(tk.Tk):
             return
 
         self.last_result = result
-
-        results_view = self.views["results"]
-        if isinstance(results_view, ResultView):
-            results_view.render_payload(result)
+        self._render_trace_view(result)
 
         # Stay on Field Journal and animate the chain slowly in the middle column.
         self.show_view("diagnose")
@@ -328,7 +364,8 @@ class CropExpertApp(tk.Tk):
         if not target:
             return
         verify = payload.get("verification") or {}
-        trace_text = "\n".join(text for _tag, text in ResultView.build_trace_lines(payload))
+        trace_lines = self._extract_trace_lines(payload)
+        trace_text = "\n".join(trace_lines)
         sections = [
             payload.get("report_text", ""),
             ("=== LIVE TRACE ===\n" + trace_text) if trace_text else "",
@@ -375,6 +412,7 @@ class CropExpertApp(tk.Tk):
             ):
                 item = dict(row)
                 item["body"] = " AND ".join(bodies.get(item.pop("rule_id"), []))
+                item["enabled"] = normalize_status(item.get("status")) == "enabled"
                 rules.append(item)
             return rules
         except sqlite3.Error as exc:
@@ -386,8 +424,8 @@ class CropExpertApp(tk.Tk):
 
     def _push_admin_message(self) -> None:
         admin_view = self.views.get("admin")
-        if isinstance(admin_view, AdminView) and self._db_error:
-            admin_view.show_message(self._db_error, ok=False)
+        if isinstance(admin_view, AdminView) and self._db_error and hasattr(admin_view, "show_message"):
+            admin_view.show_message(self._db_error, ok=False)  # type: ignore[attr-defined]
 
     def _current_user_id(self, conn: sqlite3.Connection) -> int | None:
         row = conn.execute("SELECT user_id FROM users WHERE username = ?", (self.session.username,)).fetchone()
@@ -401,8 +439,13 @@ class CropExpertApp(tk.Tk):
             return False, ADMIN_ONLY_MSG
 
         code = str(rule.get("rule_code", "")).strip()
-        head = str(rule.get("head_atom", "")).strip()
-        body = parse_atom_list(rule.get("body"))
+        conclusions = parse_atom_list(rule.get("conclusions"))
+        head = str(rule.get("head_atom") or (conclusions[0] if conclusions else "")).strip()
+        raw_body = rule.get("body") if rule.get("body") is not None else rule.get("conditions")
+        body = parse_atom_list(raw_body)
+        sources_list = parse_atom_list(rule.get("sources") or rule.get("source_codes"))
+        sources_str = ", ".join(sources_list) if sources_list else str(rule.get("source_codes", "")).strip()
+
         if not code or any(ch.isspace() for ch in code):
             return False, "* Rule code is required (no spaces)."
         if not head:
@@ -430,13 +473,13 @@ class CropExpertApp(tk.Tk):
 
             normalized = {
                 "rule_code": code,
-                "module": str(rule.get("module", "")).strip(),
+                "module": str(rule.get("module") or rule.get("name") or "").strip(),
                 "head_atom": head,
                 "body": body,
                 "priority": priority,
-                "status": normalize_status(rule.get("status")),
-                "source_codes": str(rule.get("source_codes", "")).strip(),
-                "explanation_template": str(rule.get("explanation_template", "")).strip(),
+                "status": normalize_status(rule.get("status"), enabled=rule.get("enabled")),
+                "source_codes": sources_str,
+                "explanation_template": str(rule.get("explanation_template") or rule.get("remedy") or "").strip(),
                 "is_new": is_new,
             }
             if self.on_validate_rule:
@@ -485,15 +528,17 @@ class CropExpertApp(tk.Tk):
                     "INSERT INTO rule_conditions (rule_id, atom_id) VALUES (?, ?)",
                     [(rule_id, atom_ids[a]) for a in body],
                 )
+            self._sync_admin_view(self._load_rules_from_sqlite())
             return True, f"{'Created' if is_new else 'Saved'} {code}."
         except sqlite3.Error as exc:
             return False, f"SQLite error: {exc}"
         finally:
             conn.close()
 
-    def _handle_toggle_rule(self, rule_code: str, next_status: str) -> tuple[bool, str]:
+    def _handle_toggle_rule(self, rule_code: str, next_status: str | bool) -> tuple[bool, str]:
         if not self.session.is_admin:
             return False, ADMIN_ONLY_MSG
+        resolved_status = normalize_status(next_status, enabled=next_status if isinstance(next_status, bool) else None)
         conn = self._connect_db()
         if conn is None:
             return False, f"SQLite DB not found at {self.db_path}."
@@ -504,8 +549,34 @@ class CropExpertApp(tk.Tk):
                 sql += ", updated_at = datetime('now')"
             sql += " WHERE rule_code = ?"
             with conn:
-                cur = conn.execute(sql, (next_status, rule_code))
-            return (cur.rowcount > 0, f"{rule_code} -> {next_status}." if cur.rowcount else "Rule not found.")
+                cur = conn.execute(sql, (resolved_status, rule_code))
+            if cur.rowcount:
+                self._sync_admin_view(self._load_rules_from_sqlite())
+                return True, f"{rule_code} -> {resolved_status}."
+            return False, "Rule not found."
+        except sqlite3.Error as exc:
+            return False, f"SQLite error: {exc}"
+        finally:
+            conn.close()
+
+    def _handle_toggle_rule_bridge(self, rule_code: str, next_state: str | bool) -> tuple[bool, str]:
+        return self._handle_toggle_rule(rule_code, next_state)
+
+    def _handle_delete_rule(self, rule_code: str) -> tuple[bool, str]:
+        if not self.session.is_admin:
+            return False, ADMIN_ONLY_MSG
+        conn = self._connect_db()
+        if conn is None:
+            return False, f"SQLite DB not found at {self.db_path}."
+        try:
+            with conn:
+                row = conn.execute("SELECT rule_id FROM rules WHERE rule_code = ?", (rule_code,)).fetchone()
+                if row is None:
+                    return False, "Rule not found."
+                conn.execute("DELETE FROM rule_conditions WHERE rule_id = ?", (row["rule_id"],))
+                conn.execute("DELETE FROM rules WHERE rule_id = ?", (row["rule_id"],))
+            self._sync_admin_view(self._load_rules_from_sqlite())
+            return True, f"Deleted {rule_code}."
         except sqlite3.Error as exc:
             return False, f"SQLite error: {exc}"
         finally:
@@ -541,10 +612,8 @@ class CropExpertApp(tk.Tk):
                 child.destroy()
 
         if name == "admin":
-            admin_view = self.views["admin"]
-            if self.session.is_admin and isinstance(admin_view, AdminView):
-                admin_view.set_role_access(True)
-                admin_view.refresh()
+            if self.session.is_admin:
+                self._sync_admin_view(self._load_rules_from_sqlite())
                 self._push_admin_message()
                 target.tkraise()
             else:

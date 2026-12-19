@@ -24,13 +24,12 @@ def _connect_sqlite(db_path: Path) -> sqlite3.Connection | None:
     conn.row_factory = sqlite3.Row
     return conn
 
-
 def _load_optional_auth() -> Any:
     """Attempt to load project auth helper if available; otherwise None (demo mode)."""
     try:
         import auth  # type: ignore[import-not-found]
 
-        for attr in ("authenticate", "verify_user", "login"):
+        for attr in ("authenticate_user", "authenticate", "verify_user", "login"):
             fn = getattr(auth, attr, None)
             if callable(fn):
                 return fn

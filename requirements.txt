@@ -1,0 +1,8 @@
+# Core SAT / CNF verification (optional fallback exists in core/verify.py)
+python-sat>=1.8.22
+
+# Optional: only needed if wiring a real PlantVillage CNN image classifier in main.py
+# pillow>=10.0.0
+# numpy>=1.26.0
+# torch>=2.2.0
+# torchvision>=0.17.0

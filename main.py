@@ -370,21 +370,11 @@ def build_rule_validator(db_path: Path = DEFAULT_DB_PATH):
     return validate_rule
 
 
-def predict_cnn_stub(image_path: str) -> dict[str, Any]:
-    """Worker-thread CNN hook (never share a SQLite connection with this callback)."""
-    return {
-        "label": Path(image_path).stem,
-        "confidence": None,
-        "note": "Stub CNN hook (attach PlantVillage model in main.py).",
-    }
-
-
 def main() -> None:
     db_path = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_DB_PATH
     app = CropExpertApp(
         db_path,
         on_run_diagnosis=build_diagnosis_pipeline(db_path),
-        on_predict_cnn=predict_cnn_stub,
         authenticate=build_authenticate_callback(db_path),
         on_validate_rule=build_rule_validator(db_path),
     )

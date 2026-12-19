@@ -1,8 +1,6 @@
 from __future__ import annotations
 
 import tkinter as tk
-from pathlib import Path
-from tkinter import filedialog
 from typing import Any, Callable
 
 from gui.theme import (
@@ -95,7 +93,6 @@ class DiagnoseView(tk.Frame):
         self.selected_crop = tk.StringVar(value="Crop_Orange")
         self.symptom_vars: dict[str, tk.BooleanVar] = {}
         self.env_vars: dict[str, tk.BooleanVar] = {}
-        self.leaf_image_path: str | None = None
         self._crop_canvases: dict[str, tk.Canvas] = {}
 
         self._build_layout()
@@ -174,21 +171,6 @@ class DiagnoseView(tk.Frame):
                 font=FONT_BODY,
                 anchor="w",
             ).pack(fill="x", pady=2)
-
-        img_row = tk.Frame(parent, bg=MC_PALETTE["stone_mid"])
-        img_row.pack(fill="x", pady=(10, 0))
-        self.img_label = tk.Label(
-            img_row,
-            text="[No leaf PNG]",
-            bg=MC_PALETTE["slot_bg"],
-            fg=MC_PALETTE["muted"],
-            font=FONT_SMALL,
-            anchor="w",
-            padx=6,
-            pady=4,
-        )
-        self.img_label.pack(side="left", fill="x", expand=True, padx=(0, 6))
-        PixelButton(img_row, text="LEAF IMG", command=self._pick_image, width=82, height=30, fg=MC_PALETTE["green"]).pack(side="right")
 
     def _build_crafting_chain(self, parent: tk.Widget) -> None:
         tk.Label(
@@ -332,22 +314,11 @@ class DiagnoseView(tk.Frame):
                 anchor="w",
             ).pack(fill="x", pady=1)
 
-    def _pick_image(self) -> None:
-        path = filedialog.askopenfilename(
-            title="Select PlantVillage Leaf Image",
-            filetypes=[("Images", "*.png *.jpg *.jpeg *.webp"), ("All files", "*.*")],
-        )
-        if path:
-            self.leaf_image_path = path
-            self.img_label.config(text=Path(path).name, fg=MC_PALETTE["gold"])
-
     def _clear_all(self) -> None:
         for v in self.symptom_vars.values():
             v.set(False)
         for v in self.env_vars.values():
             v.set(False)
-        self.leaf_image_path = None
-        self.img_label.config(text="[No leaf PNG]", fg=MC_PALETTE["muted"])
         self.firing_bar.set_progress(0.0, "CLEARED")
         if self.on_clear:
             self.on_clear()
@@ -360,9 +331,9 @@ class DiagnoseView(tk.Frame):
         if self.on_open_admin:
             self.on_open_admin()
 
-    def set_busy(self, busy: bool, message: str = "CNN is analysing the leaf...") -> None:
+    def set_busy(self, busy: bool, message: str = "Running inference...") -> None:
         if busy:
-            self.firing_bar.set_progress(0.55, "CNN...", MC_PALETTE["gold"])
+            self.firing_bar.set_progress(0.55, "BUSY...", MC_PALETTE["gold"])
             self.set_status(message, MC_PALETTE["gold"])
         else:
             self.firing_bar.set_progress(0.75, "CHAINING...", MC_PALETTE["gold"])
@@ -402,6 +373,5 @@ class DiagnoseView(tk.Frame):
             {
                 "crop": self.selected_crop.get(),
                 "input_facts": facts,
-                "leaf_image_path": self.leaf_image_path,
             }
         )

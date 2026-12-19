@@ -1,8 +1,6 @@
 from __future__ import annotations
 
-import queue
 import sqlite3
-import threading
 import tkinter as tk
 from dataclasses import dataclass
 from pathlib import Path
@@ -10,7 +8,7 @@ from tkinter import filedialog, messagebox
 from typing import Any, Callable
 
 from gui.admin_view import AdminView, normalize_status, parse_atom_list
-from gui.diagnose_view import CROP_SLOTS, DiagnoseView
+from gui.diagnose_view import DiagnoseView
 from gui.login_view import LoginView
 from gui.result_view import ResultView
 from gui.theme import (
@@ -28,7 +26,6 @@ from gui.theme import (
 DEFAULT_DB_PATH = Path("data/expert_system.sqlite")
 APP_TITLE = "CROP DISEASE EXPERT SYSTEM"
 ADMIN_ONLY_MSG = "* Not available for the current user (admin only)."
-CNN_CROPS = {crop_atom for crop_atom, _label, _color in CROP_SLOTS}
 
 
 @dataclass
@@ -46,7 +43,6 @@ class CropExpertApp(tk.Tk):
 
     Callbacks (all optional, wired from main.py):
       on_run_diagnosis(payload) -> result dict       (runs on the UI thread: SQLite-safe)
-      on_predict_cnn(image_path) -> {"label","confidence"} | None   (runs in a worker thread)
       authenticate(username, password) -> (username, role) | None
       on_validate_rule(rule_dict) -> (ok, message)   (CNF/SAT consistency check before saving)
     """
@@ -55,7 +51,6 @@ class CropExpertApp(tk.Tk):
         self,
         db_path: Path | str = DEFAULT_DB_PATH,
         on_run_diagnosis: Callable[[dict[str, Any]], dict[str, Any]] | None = None,
-        on_predict_cnn: Callable[[str], dict[str, Any] | None] | None = None,
         authenticate: Callable[[str, str], tuple[str, str] | None] | None = None,
         on_validate_rule: Callable[[dict[str, Any]], tuple[bool, str]] | None = None,
     ) -> None:
@@ -69,7 +64,6 @@ class CropExpertApp(tk.Tk):
         self.sprites = SpriteCache()
         self.session = SessionUser()
         self.on_run_diagnosis = on_run_diagnosis
-        self.on_predict_cnn = on_predict_cnn
         self.authenticate = authenticate
         self.on_validate_rule = on_validate_rule
         self.last_payload: dict[str, Any] | None = None
@@ -229,59 +223,11 @@ class CropExpertApp(tk.Tk):
         self.last_payload = None
         self.last_result = None
 
-    def _run_in_thread(self, work: Callable[[], Any], done: Callable[[str, Any], None]) -> None:
-        results: queue.Queue[tuple[str, Any]] = queue.Queue()
-
-        def runner() -> None:
-            try:
-                results.put(("ok", work()))
-            except Exception as exc:  # noqa: BLE001
-                results.put(("err", exc))
-
-        threading.Thread(target=runner, daemon=True).start()
-
-        def poll() -> None:
-            try:
-                kind, value = results.get_nowait()
-            except queue.Empty:
-                self.after(40, poll)
-                return
-            done(kind, value)
-
-        self.after(40, poll)
-
     def _handle_diagnose(self, payload: dict[str, Any]) -> None:
         self.last_payload = payload
         diag = self.views["diagnose"]
-        leaf_path = payload.get("leaf_image_path")
-        use_cnn = bool(leaf_path and self.on_predict_cnn and payload.get("crop") in CNN_CROPS)
-
-        if not use_cnn:
-            self._finish_diagnosis(payload, None)
-            return
-
-        if isinstance(diag, DiagnoseView):
-            diag.set_busy(True, "CNN is analysing the leaf...")
-
-        def work() -> dict[str, Any] | None:
-            assert self.on_predict_cnn is not None
-            return self.on_predict_cnn(str(leaf_path))
-
-        def done(kind: str, value: Any) -> None:
-            if kind == "err":
-                messagebox.showwarning("CNN", f"Leaf analysis failed, continuing with symptoms only.\n\n{value}")
-                self._finish_diagnosis(payload, None)
-            else:
-                self._finish_diagnosis(payload, value)
-
-        self._run_in_thread(work, done)
-
-    def _finish_diagnosis(self, payload: dict[str, Any], cnn_prediction: dict[str, Any] | None) -> None:
-        diag = self.views["diagnose"]
         if isinstance(diag, DiagnoseView):
             diag.set_busy(False)
-        if cnn_prediction:
-            payload = {**payload, "cnn_prediction": cnn_prediction}
 
         try:
             result = self.on_run_diagnosis(payload) if self.on_run_diagnosis else self._preview_result(payload)
@@ -292,8 +238,6 @@ class CropExpertApp(tk.Tk):
                 diag.firing_bar.set_progress(0.0, "ERROR", MC_PALETTE["red"])
             return
 
-        if cnn_prediction and "cnn_prediction" not in result:
-            result["cnn_prediction"] = cnn_prediction
         self.last_result = result
 
         if isinstance(diag, DiagnoseView):

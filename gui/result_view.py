@@ -119,14 +119,7 @@ class ResultView(tk.Frame):
 
     def render_payload(self, payload: dict[str, Any]) -> None:
         self.current_payload = payload
-        cnn = payload.get("cnn_prediction")
-        cnn_line = ""
-        if cnn:
-            conf = cnn.get("confidence")
-            conf_str = f" ({conf * 100:.1f}%)" if isinstance(conf, (int, float)) else ""
-            cnn_line = f"[CNN Leaf Assist] {cnn.get('label', 'unknown')}{conf_str}\n\n"
-
-        self._set_text(self.boxes["summary"], cnn_line + (payload.get("report_text") or "No report."))
+        self._set_text(self.boxes["summary"], payload.get("report_text") or "No report.")
 
         trace_lines = [text for _tag, text in self.build_trace_lines(payload)]
         proof_text = payload.get("proof_text") or "No proof steps."

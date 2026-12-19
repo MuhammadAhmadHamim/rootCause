@@ -37,12 +37,13 @@ MC_PALETTE: dict[str, str] = {
     "shadow": "#0B0B0C",
 }
 
-FONT_TITLE = ("Courier New", 15, "bold")
-FONT_HEADER = ("Courier New", 11, "bold")
-FONT_BODY = ("Courier New", 10)
-FONT_BODY_BOLD = ("Courier New", 10, "bold")
-FONT_SMALL = ("Courier New", 9, "bold")
-FONT_TINY = ("Courier New", 8, "bold")
+SOFT_FONT_FAMILY = "Trebuchet MS"
+FONT_TITLE = (SOFT_FONT_FAMILY, 15, "bold")
+FONT_HEADER = (SOFT_FONT_FAMILY, 11, "bold")
+FONT_BODY = (SOFT_FONT_FAMILY, 10)
+FONT_BODY_BOLD = (SOFT_FONT_FAMILY, 10, "bold")
+FONT_SMALL = (SOFT_FONT_FAMILY, 9, "bold")
+FONT_TINY = (SOFT_FONT_FAMILY, 8, "bold")
 
 # Lighter "spark" colour drawn at the tip of the progress bar for each fill colour.
 _TIP_COLORS: dict[str, str] = {
@@ -92,7 +93,7 @@ def shadow_text(
     tags: str | tuple[str, ...] = (),
     offset: int = 2,
 ) -> int:
-    """Minecraft-style text with a dark drop shadow."""
+    """Soft-shadowed text helper."""
     canvas.create_text(
         x + offset, y + offset, text=text, fill=MC_PALETTE["shadow"], font=font, anchor=anchor, tags=tags
     )
@@ -110,7 +111,7 @@ def draw_stone_bevel(
     sunken: bool = False,
     tags: str | tuple[str, ...] = (),
 ) -> None:
-    """Draws a crisp Minecraft-style stepped bevel rectangle on a Canvas."""
+    """Draws a crisp stepped bevel rectangle on a Canvas."""
     hi = MC_PALETTE["slot_border_hi"] if sunken else MC_PALETTE["stone_light"]
     lo = MC_PALETTE["stone_light"] if sunken else MC_PALETTE["stone_dark"]
 
@@ -140,14 +141,12 @@ def draw_cobble_slab_border(
 
     t = max(8, min(rail_thickness, min(w, h) // 3))
 
-    # Outer dark mortar frame + interior fill
     canvas.create_rectangle(x1, y1, x2, y2, fill=MC_PALETTE["stone_rim"], outline="", tags=tags)
     canvas.create_rectangle(x1 + t, y1 + t, x2 - t, y2 - t, fill=fill, outline="", tags=tags)
     canvas.create_rectangle(
         x1 + t, y1 + t, x2 - t, y2 - t, outline=MC_PALETTE["stone_rim"], width=2, tags=tags
     )
 
-    # Top and bottom horizontal stone-slab rails (two staggered courses when tall enough)
     slab_w = 34
     course_h = max(4, t // 2)
     for rail_y, flip in ((y1, 0), (y2 - t, 1)):
@@ -166,7 +165,6 @@ def draw_cobble_slab_border(
                         sx1 + 1, ry1 + 1, sx2 - 1, ry2 - 1,
                         fill=tone, outline=MC_PALETTE["stone_rim"], width=1, tags=tags,
                     )
-                    # Top slab bevel highlight and bottom mortar shadow
                     canvas.create_line(
                         sx1 + 1, ry1 + 1, sx2 - 2, ry1 + 1, fill="#C5C9D1", width=1, tags=tags
                     )
@@ -176,7 +174,6 @@ def draw_cobble_slab_border(
                 cur_x += slab_w
                 idx += 1
 
-    # Left and right vertical cobblestone side rails
     cobble_h = 16
     for rail_x, side in ((x1, 0), (x2 - t, 1)):
         cur_y = y1 + t
@@ -196,7 +193,6 @@ def draw_cobble_slab_border(
             cur_y = cy2
             idx += 1
 
-    # Corner cobblestone anchors locking the slab rails together
     for cx, cy in ((x1, y1), (x2 - t, y1), (x1, y2 - t), (x2 - t, y2 - t)):
         canvas.create_rectangle(
             cx, cy, cx + t, cy + t,
@@ -205,6 +201,66 @@ def draw_cobble_slab_border(
         canvas.create_rectangle(
             cx + 2, cy + 2, cx + t - 3, cy + 4, fill="#B2B7C0", outline="", tags=tags
         )
+
+
+def draw_wood_bolt_strip(
+    canvas: tk.Canvas,
+    x1: int,
+    y1: int,
+    x2: int,
+    y2: int,
+    title: str,
+    title_color: str = MC_PALETTE["gold"],
+    tags: str | tuple[str, ...] = (),
+) -> None:
+    """Draws a wooden plank header strip with two small metallic nuts/bolts on either side."""
+    w = max(0, x2 - x1)
+    h = max(0, y2 - y1)
+    if w < 24 or h < 12:
+        return
+
+    wood_dark = "#4D311B"
+    wood_mid = "#7A5230"
+    wood_hi = "#9E6D43"
+    wood_lo = "#3A2413"
+
+    canvas.create_rectangle(x1, y1, x2, y2, fill=wood_mid, outline=MC_PALETTE["stone_rim"], width=2, tags=tags)
+    canvas.create_line(x1 + 2, y1 + 2, x2 - 2, y1 + 2, fill=wood_hi, width=2, tags=tags)
+    canvas.create_line(x1 + 2, y2 - 2, x2 - 2, y2 - 2, fill=wood_lo, width=2, tags=tags)
+
+    seam_step = max(7, h // 3)
+    sy = y1 + seam_step
+    while sy < y2 - 3:
+        canvas.create_line(x1 + 4, sy, x2 - 4, sy, fill=wood_dark, width=1, tags=tags)
+        sy += seam_step
+
+    bolt_r = 3
+    cy = (y1 + y2) // 2
+    for bx in (x1 + 10, x1 + 22, x2 - 22, x2 - 10):
+        canvas.create_rectangle(
+            bx - bolt_r - 1, cy - bolt_r - 1, bx + bolt_r + 1, cy + bolt_r + 1,
+            fill="#27292D", outline="", tags=tags,
+        )
+        canvas.create_rectangle(
+            bx - bolt_r, cy - bolt_r, bx + bolt_r, cy + bolt_r,
+            fill="#B7BCC4", outline="#5E636B", width=1, tags=tags,
+        )
+        canvas.create_rectangle(
+            bx - 1, cy - 1, bx + 1, cy + 1,
+            fill="#5E636B", outline="", tags=tags,
+        )
+
+    shadow_text(
+        canvas,
+        (x1 + x2) // 2,
+        cy,
+        title.upper(),
+        title_color,
+        FONT_HEADER,
+        anchor="center",
+        tags=tags,
+        offset=1,
+    )
 
 
 # --------------------------------------------------------------------------- #
@@ -262,7 +318,7 @@ def themed_listbox(parent: tk.Widget, font: Any = FONT_SMALL, **kw: Any) -> tk.L
         bd=0,
         highlightthickness=0,
         activestyle="none",
-        exportselection=False,  # several listboxes can keep their own selection
+        exportselection=False,
         **kw,
     )
 
@@ -308,7 +364,7 @@ def themed_check(
 # Panels, buttons, bars
 # --------------------------------------------------------------------------- #
 class PixelPanel(tk.Canvas):
-    """Resizable cobblestone + stone-slab paneled frame with an optional gold header bar."""
+    """Resizable cobblestone + stone-slab paneled frame with an optional wood-strip header."""
 
     def __init__(
         self,
@@ -330,7 +386,7 @@ class PixelPanel(tk.Canvas):
 
     def _on_resize(self, event: tk.Event[tk.Misc]) -> None:
         w, h = max(event.width, 40), max(event.height, 40)
-        self.delete("chrome")  # redraw cleanly instead of stacking items on every resize
+        self.delete("chrome")
         rail = 12
         draw_cobble_slab_border(
             self, 0, 0, w, h, fill=self._fill, rail_thickness=rail, tags="chrome"
@@ -339,16 +395,16 @@ class PixelPanel(tk.Canvas):
         inset = max(self._pad, rail + 4)
         top_offset = inset
         if self._title:
-            bar_h = 28
-            self.create_rectangle(
-                inset, rail + 2, w - inset, rail + 2 + bar_h,
-                fill=MC_PALETTE["plaque_bg"],
-                outline=MC_PALETTE["stone_rim"],
+            bar_h = 30
+            draw_wood_bolt_strip(
+                self,
+                inset,
+                rail + 2,
+                w - inset,
+                rail + 2 + bar_h,
+                title=self._title,
+                title_color=self._title_color,
                 tags="chrome",
-            )
-            shadow_text(
-                self, inset + 8, rail + 2 + bar_h // 2, self._title.upper(), self._title_color,
-                FONT_HEADER, anchor="w", tags="chrome", offset=1,
             )
             top_offset = rail + 2 + bar_h + 8
 
@@ -362,7 +418,7 @@ class PixelPanel(tk.Canvas):
 
 
 class PixelButton(tk.Frame):
-    """Chunky inventory-style button with hover/press feedback and role-lock support."""
+    """Chunky inventory-style button/tab with hover/press feedback and role-lock support."""
 
     def __init__(
         self,
@@ -375,6 +431,7 @@ class PixelButton(tk.Frame):
         bg: str = MC_PALETTE["stone_mid"],
         active_bg: str = MC_PALETTE["slot_hover"],
         font: tuple[str, int, str] = FONT_BODY_BOLD,
+        tab_mode: bool = False,
     ) -> None:
         super().__init__(
             parent,
@@ -406,6 +463,7 @@ class PixelButton(tk.Frame):
         self._bg = bg
         self._active_bg = active_bg
         self._font = font
+        self._tab_mode = tab_mode
 
         self._selected = False
         self._hover = False
@@ -451,6 +509,24 @@ class PixelButton(tk.Frame):
         c = self._canvas
         c.delete("all")
         lit = (self._hover or self._selected or self._pressed) and not self._blocked
+
+        if self._tab_mode:
+            tab_fill = MC_PALETTE["stone_mid"] if self._selected else (self._active_bg if lit else "#3E4045")
+            top_y = 0 if self._selected else 4
+            bot_y = self._btn_h
+            c.create_rectangle(0, top_y, self._btn_w, bot_y, fill=tab_fill, outline=MC_PALETTE["stone_rim"], width=2)
+            c.create_line(2, top_y + 2, self._btn_w - 2, top_y + 2, fill="#9BA0A8", width=2)
+            c.create_line(2, top_y + 2, 2, bot_y, fill="#7D8188", width=2)
+            if self._selected:
+                c.create_line(2, bot_y - 1, self._btn_w - 2, bot_y - 1, fill=MC_PALETTE["stone_mid"], width=3)
+                c.create_line(3, top_y + 3, self._btn_w - 3, top_y + 3, fill=MC_PALETTE["gold"], width=2)
+            else:
+                c.create_line(0, bot_y - 1, self._btn_w, bot_y - 1, fill=MC_PALETTE["stone_rim"], width=2)
+            color = self._lock_fg if self._locked else (MC_PALETTE["gold"] if self._selected else self._base_fg)
+            dy = (top_y // 2) + (1 if self._pressed else 0)
+            shadow_text(c, self._btn_w // 2, self._btn_h // 2 + dy, self._text, color, self._font, offset=1)
+            return
+
         fill = self._active_bg if lit else self._bg
         sunken = self._pressed or self._selected
         draw_stone_bevel(c, 0, 0, self._btn_w, self._btn_h, fill=fill, border=3, sunken=sunken)
@@ -549,7 +625,6 @@ class PixelScrollFrame(tk.Frame):
         self.inner.bind("<Configure>", self._on_inner_configure)
         self._canvas.bind("<Configure>", self._on_canvas_configure)
 
-        # bind_all + a pointer check, because <Enter>/<Leave> fire when moving onto child widgets
         self.bind_all("<MouseWheel>", self._on_wheel, add="+")
         self.bind_all("<Button-4>", self._on_wheel, add="+")
         self.bind_all("<Button-5>", self._on_wheel, add="+")
@@ -577,7 +652,7 @@ class PixelScrollFrame(tk.Frame):
             if not self._pointer_inside():
                 return
             if self.inner.winfo_reqheight() <= self._canvas.winfo_height():
-                return  # nothing to scroll
+                return
             num = getattr(event, "num", None)
             if num == 4:
                 step = -1
@@ -590,4 +665,4 @@ class PixelScrollFrame(tk.Frame):
                 step = -1 if delta > 0 else 1
             self._canvas.yview_scroll(step * 2, "units")
         except tk.TclError:
-            return  # widget already destroyed
+            return

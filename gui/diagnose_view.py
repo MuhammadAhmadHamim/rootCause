@@ -4,7 +4,7 @@ import tkinter as tk
 from typing import Any, Callable
 
 from gui.theme import (
-    FONT_BODY,
+    SOFT_FONT_FAMILY,
     FONT_BODY_BOLD,
     FONT_HEADER,
     FONT_SMALL,
@@ -24,6 +24,87 @@ CROP_SLOTS: list[tuple[str, str, str]] = [
     ("Crop_Potato", "Potato", "#D6A86C"),
     ("Crop_Pepper", "Pepper", "#DC2626"),
 ]
+
+CROP_PIXEL_SPRITES: dict[str, tuple[list[str], dict[str, str]]] = {
+    "Crop_Orange": (
+        [
+            "....L...",
+            "...GLL..",
+            "..OOOO..",
+            ".OOBBOO.",
+            ".OOOOOO.",
+            ".OODOOO.",
+            "..OOOO..",
+            "...DD...",
+        ],
+        {"G": "#22C55E", "L": "#86EFAC", "O": "#F97316", "B": "#FDBA74", "D": "#C2410C"},
+    ),
+    "Crop_Mango": (
+        [
+            "....GG..",
+            "...GYR..",
+            "..YYRR..",
+            ".YYYRRR.",
+            ".YYYRRR.",
+            "..YYRR..",
+            "...DR...",
+            "....D...",
+        ],
+        {"G": "#16A34A", "Y": "#FACC15", "R": "#EF4444", "D": "#B91C1C"},
+    ),
+    "Crop_Grapes": (
+        [
+            "...GG...",
+            "..PP.P..",
+            ".PPPPPP.",
+            ".PMPPPP.",
+            ".PPPPPP.",
+            "..PPPP..",
+            "...DP...",
+            "....D...",
+        ],
+        {"G": "#4ADE80", "P": "#9333EA", "M": "#C084FC", "D": "#581C87"},
+    ),
+    "Crop_Tomato": (
+        [
+            "...GG...",
+            "..GGGG..",
+            ".RRRRRR.",
+            ".RWRRRR.",
+            ".RRRRRR.",
+            ".RRRRRR.",
+            "..RRRR..",
+            "...DD...",
+        ],
+        {"G": "#16A34A", "R": "#EF4444", "W": "#FCA5A5", "D": "#991B1B"},
+    ),
+    "Crop_Potato": (
+        [
+            "........",
+            "..TTTT..",
+            ".TBTBTT.",
+            ".TTTTTT.",
+            ".TTDTTT.",
+            "..TTTT..",
+            "...DD...",
+            "........",
+        ],
+        {"T": "#D6A86C", "B": "#E7C596", "D": "#854D0E"},
+    ),
+    "Crop_Pepper": (
+        [
+            "...GG...",
+            "..GRRG..",
+            ".RRRRRR.",
+            ".RWRRRR.",
+            ".RRRRRR.",
+            "..RRRR..",
+            "..R..R..",
+            "..D..D..",
+        ],
+        {"G": "#15803D", "R": "#DC2626", "W": "#FCA5A5", "D": "#7F1D1D"},
+    ),
+}
 
 SYMPTOMS_BY_CROP: dict[str, list[tuple[str, str]]] = {
     "Crop_Orange": [
@@ -72,6 +153,8 @@ ENV_FACTS: list[tuple[str, str]] = [
     ("Field_AsianCitrusPsyllidPresent", "Vector / Soil Risk"),
 ]
 
+MAX_VISIBLE_ROOT_LINES = 8
+
 
 class DiagnoseView(tk.Frame):
     def __init__(
@@ -94,6 +177,11 @@ class DiagnoseView(tk.Frame):
         self.symptom_vars: dict[str, tk.BooleanVar] = {}
         self.env_vars: dict[str, tk.BooleanVar] = {}
         self._crop_canvases: dict[str, tk.Canvas] = {}
+        self._stream_job: str | None = None
+        self._stream_lines: list[str] = []
+        self._visible_root_lines: list[str] = []
+        self._stream_idx = 0
+        self._stream_done_cb: Callable[[], None] | None = None
 
         self._build_layout()
         self._rebuild_symptoms()
@@ -137,8 +225,26 @@ class DiagnoseView(tk.Frame):
         PixelButton(footer, text="EXPORT REPORT", command=self._export_clicked, width=205, height=46, fg=MC_PALETTE["text"]).pack(side="left", padx=6)
         PixelButton(footer, text="RULE MANAGER", command=self._admin_clicked, width=205, height=46, fg=MC_PALETTE["text"]).pack(side="right")
 
+    @staticmethod
+    def _draw_pixel_crop(canvas: tk.Canvas, crop_atom: str, fallback_color: str) -> None:
+        grid_rows, palette = CROP_PIXEL_SPRITES.get(crop_atom, ([], {}))
+        if not grid_rows:
+            canvas.create_oval(16, 14, 48, 46, fill=fallback_color, outline="#1C1917", width=2)
+            return
+
+        ox, oy = 14, 8
+        px = 4
+        for r_idx, row in enumerate(grid_rows):
+            for c_idx, ch in enumerate(row):
+                if ch == ".":
+                    continue
+                color = palette.get(ch, fallback_color)
+                x1 = ox + c_idx * px
+                y1 = oy + r_idx * px
+                canvas.create_rectangle(x1, y1, x1 + px, y1 + px, fill=color, outline="")
+
     def _build_observations(self, parent: tk.Widget) -> None:
-        tk.Label(parent, text="Crop Selection", bg=MC_PALETTE["stone_mid"], fg=MC_PALETTE["text"], font=FONT_HEADER).pack(anchor="w")
+        tk.Label(parent, text="Crop Selection", bg=MC_PALETTE["stone_mid"], fg=MC_PALETTE["gold"], font=FONT_HEADER).pack(anchor="w")
 
         grid = tk.Frame(parent, bg=MC_PALETTE["stone_mid"])
         grid.pack(anchor="w", pady=(6, 12))
@@ -146,16 +252,16 @@ class DiagnoseView(tk.Frame):
             slot = tk.Canvas(grid, width=64, height=64, bg=MC_PALETTE["stone_mid"], highlightthickness=0, cursor="hand2")
             slot.grid(row=idx // 3, column=idx % 3, padx=4, pady=4)
             draw_stone_bevel(slot, 0, 0, 64, 64, fill=MC_PALETTE["slot_bg"], border=3, sunken=True)
-            slot.create_oval(16, 14, 48, 46, fill=accent, outline="#1C1917", width=2)
-            slot.create_text(32, 55, text=label[:6], fill=MC_PALETTE["text"], font=("Courier New", 7, "bold"))
+            self._draw_pixel_crop(slot, atom_name, accent)
+            slot.create_text(32, 55, text=label[:6], fill=MC_PALETTE["text"], font=(SOFT_FONT_FAMILY, 8, "bold"))
             slot.bind("<Button-1>", lambda _e, c=atom_name: self._select_crop(c))
             self._crop_canvases[atom_name] = slot
 
-        tk.Label(parent, text="Symptoms", bg=MC_PALETTE["stone_mid"], fg=MC_PALETTE["text"], font=FONT_HEADER).pack(anchor="w")
+        tk.Label(parent, text="Symptoms", bg=MC_PALETTE["stone_mid"], fg=MC_PALETTE["gold"], font=FONT_HEADER).pack(anchor="w")
         self.sym_frame = tk.Frame(parent, bg=MC_PALETTE["stone_mid"])
         self.sym_frame.pack(fill="x", pady=(4, 12))
 
-        tk.Label(parent, text="Environment", bg=MC_PALETTE["stone_mid"], fg=MC_PALETTE["text"], font=FONT_HEADER).pack(anchor="w")
+        tk.Label(parent, text="Environment", bg=MC_PALETTE["stone_mid"], fg=MC_PALETTE["gold"], font=FONT_HEADER).pack(anchor="w")
         for fact, text in ENV_FACTS:
             var = tk.BooleanVar(value=False)
             self.env_vars[fact] = var
@@ -168,7 +274,7 @@ class DiagnoseView(tk.Frame):
                 selectcolor=MC_PALETTE["slot_bg"],
                 activebackground=MC_PALETTE["stone_mid"],
                 activeforeground=MC_PALETTE["gold"],
-                font=FONT_BODY,
+                font=FONT_BODY_BOLD,
                 anchor="w",
             ).pack(fill="x", pady=2)
 
@@ -177,8 +283,8 @@ class DiagnoseView(tk.Frame):
             parent,
             text="Active Fact Database",
             bg=MC_PALETTE["stone_mid"],
-            fg=MC_PALETTE["text"],
-            font=FONT_BODY_BOLD,
+            fg=MC_PALETTE["gold"],
+            font=FONT_HEADER,
         ).pack(anchor="w")
 
         tk.Label(
@@ -186,7 +292,7 @@ class DiagnoseView(tk.Frame):
             text="Rule Firing",
             bg=MC_PALETTE["stone_mid"],
             fg=MC_PALETTE["text"],
-            font=FONT_HEADER,
+            font=FONT_BODY_BOLD,
         ).pack(pady=(6, 4))
 
         self.firing_bar = CraftingProgressBar(parent, height=26)
@@ -263,7 +369,7 @@ class DiagnoseView(tk.Frame):
             text="- Select crop & symptoms\n- Run forward chaining",
             bg=MC_PALETTE["stone_mid"],
             fg=MC_PALETTE["text"],
-            font=FONT_BODY,
+            font=FONT_BODY_BOLD,
             justify="left",
             anchor="w",
         )
@@ -310,11 +416,20 @@ class DiagnoseView(tk.Frame):
                 selectcolor=MC_PALETTE["slot_bg"],
                 activebackground=MC_PALETTE["stone_mid"],
                 activeforeground=MC_PALETTE["gold"],
-                font=FONT_BODY,
+                font=FONT_BODY_BOLD,
                 anchor="w",
             ).pack(fill="x", pady=1)
 
+    def _cancel_stream(self) -> None:
+        if self._stream_job is not None:
+            try:
+                self.after_cancel(self._stream_job)
+            except tk.TclError:
+                pass
+            self._stream_job = None
+
     def _clear_all(self) -> None:
+        self._cancel_stream()
         for v in self.symptom_vars.values():
             v.set(False)
         for v in self.env_vars.values():
@@ -333,10 +448,10 @@ class DiagnoseView(tk.Frame):
 
     def set_busy(self, busy: bool, message: str = "Running inference...") -> None:
         if busy:
-            self.firing_bar.set_progress(0.55, "BUSY...", MC_PALETTE["gold"])
+            self.firing_bar.set_progress(0.15, "FIRING...", MC_PALETTE["gold"])
             self.set_status(message, MC_PALETTE["gold"])
         else:
-            self.firing_bar.set_progress(0.75, "CHAINING...", MC_PALETTE["gold"])
+            self.firing_bar.set_progress(1.0, "FIRED", MC_PALETTE["green"])
 
     def set_status(self, text: str, color: str = MC_PALETTE["muted"]) -> None:
         self.sources_lbl.config(text=text, fg=color)
@@ -346,6 +461,83 @@ class DiagnoseView(tk.Frame):
         self.chain_box.delete("1.0", "end")
         self.chain_box.insert("1.0", text)
         self.chain_box.configure(state="disabled")
+
+    @staticmethod
+    def _extract_chain_lines(payload: dict[str, Any]) -> list[str]:
+        lines: list[str] = []
+        for item in payload.get("trace") or []:
+            if isinstance(item, dict):
+                step = item.get("step", "?")
+                code = item.get("rule_code", "RULE")
+                atom = item.get("derived_atom", "")
+                msg = item.get("message", "")
+                lines.append(f"[{step}] {code} -> {atom} {msg}".strip())
+                lines.append("          |")
+                lines.append("          v")
+
+        if not lines:
+            raw_proof = str(payload.get("proof_text") or "").strip()
+            if raw_proof:
+                for raw in raw_proof.splitlines():
+                    cleaned = raw.strip()
+                    if cleaned:
+                        lines.append(cleaned)
+                        lines.append("          |")
+                        lines.append("          v")
+
+        facts = payload.get("input_facts") or []
+        if facts and not lines:
+            lines.append("FACTS: " + ", ".join(str(f) for f in facts))
+            lines.append("          |")
+            lines.append("          v")
+
+        lines.append(f"DONE -> {payload.get('diagnosis_title') or 'Inference complete'}")
+        lines.append("(Open Inference Rules tab for full chain)")
+        return lines
+
+    def stream_chain_execution(
+        self,
+        payload: dict[str, Any],
+        step_ms: int = 420,
+        on_complete: Callable[[], None] | None = None,
+    ) -> None:
+        """Steadily fires rules in the middle column, shedding older top lines like roots."""
+        self._cancel_stream()
+        self._stream_lines = self._extract_chain_lines(payload)
+        self._visible_root_lines = []
+        self._stream_idx = 0
+        self._stream_done_cb = on_complete
+        self._set_chain_text("[Starting forward chaining...]")
+        self.firing_bar.set_progress(0.05, "0%", MC_PALETTE["gold"])
+        self._tick_stream(step_ms)
+
+    def _tick_stream(self, step_ms: int) -> None:
+        total = max(1, len(self._stream_lines))
+        if self._stream_idx < len(self._stream_lines):
+            line = self._stream_lines[self._stream_idx]
+            self._stream_idx += 1
+
+            self._visible_root_lines.append(line)
+            if len(self._visible_root_lines) > MAX_VISIBLE_ROOT_LINES:
+                self._visible_root_lines.pop(0)
+
+            rendered = "\n".join(
+                f"{'  ' * i}{entry}" if i > 0 else entry
+                for i, entry in enumerate(self._visible_root_lines)
+            )
+            self._set_chain_text(rendered)
+
+            ratio = min(0.96, self._stream_idx / total)
+            self.firing_bar.set_progress(ratio, f"FIRING {int(ratio * 100)}%", MC_PALETTE["gold"])
+            self._stream_job = self.after(step_ms, lambda: self._tick_stream(step_ms))
+            return
+
+        self._stream_job = None
+        self.firing_bar.set_progress(1.0, "FIRED", MC_PALETTE["green"])
+        if self._stream_done_cb:
+            cb = self._stream_done_cb
+            self._stream_done_cb = None
+            cb()
 
     def sync_diagnosis_card(self, payload: dict[str, Any]) -> None:
         title = payload.get("diagnosis_title") or "Rule Inference Complete"
@@ -361,14 +553,15 @@ class DiagnoseView(tk.Frame):
         self.conf_lbl.config(text=f"Confidence: {conf_ratio * 100:.0f}%")
         self.actions_lbl.config(text="\n".join(f"- {a}" for a in actions[:4]))
         self.sources_lbl.config(text="- Source: " + ", ".join(sources[:4]))
-        self.firing_bar.set_progress(1.0, "FIRED", MC_PALETTE["green"])
-        self._set_chain_text(payload.get("proof_text") or "")
+        if self._stream_job is None:
+            self.firing_bar.set_progress(1.0, "FIRED", MC_PALETTE["green"])
+            self._set_chain_text(payload.get("proof_text") or "")
 
     def _submit(self) -> None:
         facts = [self.selected_crop.get()]
         facts.extend(k for k, v in self.symptom_vars.items() if v.get())
         facts.extend(k for k, v in self.env_vars.items() if v.get())
-        self.firing_bar.set_progress(0.75, "CHAINING...")
+        self.firing_bar.set_progress(0.10, "FIRING...", MC_PALETTE["gold"])
         self.on_submit(
             {
                 "crop": self.selected_crop.get(),

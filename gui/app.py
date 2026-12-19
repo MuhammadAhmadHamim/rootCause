@@ -79,8 +79,11 @@ class CropExpertApp(tk.Tk):
         self._build_header_plaque(self.root_panel.inner)
         self._build_tab_strip(self.root_panel.inner)
 
+        # Seam rail connecting the top 4 tabs directly to the stage below.
+        tk.Frame(self.root_panel.inner, bg=MC_PALETTE["stone_rim"], height=2).pack(fill="x")
+
         self.stage = tk.Frame(self.root_panel.inner, bg=MC_PALETTE["stone_mid"])
-        self.stage.pack(fill="both", expand=True, pady=(8, 0))
+        self.stage.pack(fill="both", expand=True)
 
         self._init_views()
         self._refresh_role_ui()
@@ -119,7 +122,7 @@ class CropExpertApp(tk.Tk):
         strip.pack(fill="x")
 
         badge = tk.Canvas(strip, width=210, height=56, bg=MC_PALETTE["stone_mid"], highlightthickness=0)
-        badge.pack(side="left", padx=(0, 12))
+        badge.pack(side="left", padx=(0, 12), pady=(0, 2))
         draw_stone_bevel(badge, 0, 0, 210, 56, fill=MC_PALETTE["slot_bg"], border=3, sunken=True)
 
         self.player_name_id = badge.create_text(56, 20, text="Field Guest", fill=MC_PALETTE["text"], font=FONT_BODY_BOLD, anchor="w")
@@ -128,10 +131,10 @@ class CropExpertApp(tk.Tk):
         self._draw_role_portrait(False)
 
         tabs = [
-            ("diagnose", "Field Journal", 150),
-            ("results", "Inference Rules", 160),
-            ("login", "Knowledge Base", 160),
-            ("admin", "Admin Settings*", 180),
+            ("diagnose", "Field Journal", 156),
+            ("results", "Inference Rules", 166),
+            ("login", "Knowledge Base", 166),
+            ("admin", "Admin Settings*", 186),
         ]
         for key, label, w in tabs:
             btn = PixelButton(
@@ -139,44 +142,39 @@ class CropExpertApp(tk.Tk):
                 text=label,
                 command=lambda k=key: self.show_view(k),
                 width=int(w),
-                height=44,
+                height=48,
                 font=FONT_BODY_BOLD,
+                tab_mode=True,
             )
-            btn.pack(side="left", padx=4, pady=(8, 0))
+            btn.pack(side="left", padx=(0, 1), pady=(8, 0))
             self.tab_buttons[key] = btn
 
         PixelButton(
             strip, text="SIGN OUT", command=self._sign_out, width=110, height=44, fg=MC_PALETTE["red"], font=FONT_BODY_BOLD
-        ).pack(side="right", pady=(8, 0))
+        ).pack(side="right", pady=(8, 2))
 
     def _draw_role_portrait(self, is_admin: bool) -> None:
         badge = self._player_badge_canvas
         badge.delete("portrait")
 
-        # 36x36 portrait frame at (10, 10, 46, 46)
         badge.create_rectangle(10, 10, 46, 46, fill="#2B1D0E", outline=MC_PALETTE["gold_dark"], width=2, tags="portrait")
 
         if is_admin:
-            # Herobrine: classic head + dark brown hair + solid glowing white eyes
             badge.create_rectangle(12, 12, 44, 44, fill="#D99B66", outline="", tags="portrait")
             badge.create_rectangle(12, 12, 44, 21, fill="#4E3019", outline="", tags="portrait")
             badge.create_rectangle(12, 21, 16, 25, fill="#4E3019", outline="", tags="portrait")
             badge.create_rectangle(40, 21, 44, 25, fill="#4E3019", outline="", tags="portrait")
-            # Glowing eyes with soft outer highlight
             badge.create_rectangle(15, 25, 25, 32, fill="#DFF7FF", outline="", tags="portrait")
             badge.create_rectangle(31, 25, 41, 32, fill="#DFF7FF", outline="", tags="portrait")
             badge.create_rectangle(16, 26, 24, 31, fill="#FFFFFF", outline="", tags="portrait")
             badge.create_rectangle(32, 26, 40, 31, fill="#FFFFFF", outline="", tags="portrait")
             badge.create_rectangle(21, 36, 35, 40, fill="#8C543A", outline="", tags="portrait")
         else:
-            # Villager: tan head, heavy unibrow, dark eyes, protruding nose block
             badge.create_rectangle(12, 12, 44, 44, fill="#C58B63", outline="", tags="portrait")
             badge.create_rectangle(13, 21, 43, 25, fill="#7D5035", outline="", tags="portrait")
             badge.create_rectangle(16, 25, 22, 30, fill="#2B1D0E", outline="", tags="portrait")
             badge.create_rectangle(34, 25, 40, 30, fill="#2B1D0E", outline="", tags="portrait")
-            # Nose block
             badge.create_rectangle(24, 27, 32, 37, fill="#9E6544", outline="#6E4229", width=1, tags="portrait")
-            # Mouth / mustache band
             badge.create_rectangle(20, 38, 36, 42, fill="#6E4229", outline="", tags="portrait")
 
     def _init_views(self) -> None:
@@ -255,7 +253,7 @@ class CropExpertApp(tk.Tk):
         self.last_payload = payload
         diag = self.views["diagnose"]
         if isinstance(diag, DiagnoseView):
-            diag.set_busy(False)
+            diag.set_busy(True, "Running forward chaining...")
 
         try:
             result = self.on_run_diagnosis(payload) if self.on_run_diagnosis else self._preview_result(payload)
@@ -268,12 +266,18 @@ class CropExpertApp(tk.Tk):
 
         self.last_result = result
 
-        if isinstance(diag, DiagnoseView):
-            diag.sync_diagnosis_card(result)
         results_view = self.views["results"]
         if isinstance(results_view, ResultView):
             results_view.render_payload(result)
-        self.show_view("results")
+
+        # Stay on Field Journal and animate the chain slowly in the middle column.
+        self.show_view("diagnose")
+        if isinstance(diag, DiagnoseView):
+            diag.stream_chain_execution(
+                result,
+                step_ms=420,
+                on_complete=lambda r=result: diag.sync_diagnosis_card(r),
+            )
 
     @staticmethod
     def _preview_result(payload: dict[str, Any]) -> dict[str, Any]:
@@ -541,6 +545,7 @@ class CropExpertApp(tk.Tk):
             return
 
         target.tkraise()
+
 
 if __name__ == "__main__":
     CropExpertApp().mainloop()

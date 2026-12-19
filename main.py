@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import importlib
 import sqlite3
 import sys
 from pathlib import Path
@@ -24,17 +25,19 @@ def _connect_sqlite(db_path: Path) -> sqlite3.Connection | None:
     conn.row_factory = sqlite3.Row
     return conn
 
+
 def _load_optional_auth() -> Any:
-    """Attempt to load project auth helper if available; otherwise None (demo mode)."""
-    try:
-        import auth  # type: ignore[import-not-found]
+    """Attempt to load project auth helper from db.auth or auth; otherwise None."""
+    for module_name in ("db.auth", "auth"):
+        try:
+            mod = importlib.import_module(module_name)
+        except ImportError:
+            continue
 
         for attr in ("authenticate_user", "authenticate", "verify_user", "login"):
-            fn = getattr(auth, attr, None)
+            fn = getattr(mod, attr, None)
             if callable(fn):
                 return fn
-    except ImportError:
-        pass
     return None
 
 
@@ -43,7 +46,7 @@ def build_authenticate_callback(db_path: Path = DEFAULT_DB_PATH):
     auth_fn = _load_optional_auth()
 
     def authenticate(username: str, password: str) -> tuple[str, str] | None:
-        user = username.strip()
+        user = (username or "").strip()
         if not user:
             return None
 
@@ -64,8 +67,8 @@ def build_authenticate_callback(db_path: Path = DEFAULT_DB_PATH):
                 return str(result.get("username", user)), str(result["role"])
             return None
 
-        # Fallback demo mode when auth.py is not wired
-        if user == "admin" and password == "admin":
+        # Fallback demo mode when neither db.auth nor auth is importable
+        if user == "admin" and password == "admin123":
             return ("admin", "admin")
         if user == "farmer" and password == "farmer":
             return ("farmer", "farmer")

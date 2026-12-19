@@ -466,7 +466,7 @@ class PixelPanel(tk.Canvas):
 
 
 class PixelButton(tk.Frame):
-    """Soft-edged inventory button/tab with hover/press feedback and role-lock support."""
+    """Soft-edged inventory button/tab with depth shading, hover/press feedback, and role-lock support."""
 
     def __init__(
         self,
@@ -559,19 +559,27 @@ class PixelButton(tk.Frame):
         lit = (self._hover or self._selected or self._pressed) and not self._blocked
 
         if self._tab_mode:
-            # Blend unselected tabs seamlessly with the main stone_mid backdrop.
-            tab_fill = "#6A6D74" if self._selected else ("#62656B" if lit else MC_PALETTE["stone_mid"])
-            outline_col = MC_PALETTE["gold"] if self._selected else "#7E828A"
+            # Stepped tab depth: recessed shadow lip, lighter top bevel, and active gold ridge.
             top_y = 2 if self._selected else 6
             bot_y = self._btn_h - 1
+            tab_fill = "#70747C" if self._selected else ("#646870" if lit else "#52555B")
+            lip_fill = "#3A3C41" if self._pressed else "#2F3136"
+            outline_col = MC_PALETTE["gold"] if self._selected else "#858992"
+
+            draw_rounded_rect(c, 2, top_y + 2, self._btn_w - 2, bot_y + 1, radius=9, fill=lip_fill, outline="")
             draw_rounded_rect(
-                c, 2, top_y, self._btn_w - 2, bot_y,
+                c, 2, top_y, self._btn_w - 2, bot_y - 2,
                 radius=9, fill=tab_fill, outline=outline_col, width=2 if self._selected else 1,
             )
+            if not self._pressed:
+                c.create_line(10, top_y + 3, self._btn_w - 10, top_y + 3, fill="#A9AEB8", width=2)
             if self._selected:
-                c.create_line(10, bot_y, self._btn_w - 10, bot_y, fill=MC_PALETTE["gold"], width=3)
+                c.create_line(10, bot_y - 2, self._btn_w - 10, bot_y - 2, fill=MC_PALETTE["gold"], width=3)
+            else:
+                c.create_line(10, bot_y - 3, self._btn_w - 10, bot_y - 3, fill="#3B3D42", width=2)
+
             color = self._lock_fg if self._locked else (MC_PALETTE["gold"] if self._selected else self._base_fg)
-            dy = (top_y // 2) + (1 if self._pressed else 0)
+            dy = (top_y // 2) + (1 if self._pressed else 0) - 1
             shadow_text(c, self._btn_w // 2, self._btn_h // 2 + dy, self._text, color, self._font, offset=1)
             return
 

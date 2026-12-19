@@ -178,6 +178,7 @@ class DiagnoseView(tk.Frame):
         self.symptom_vars: dict[str, tk.BooleanVar] = {}
         self.env_vars: dict[str, tk.BooleanVar] = {}
         self._crop_canvases: dict[str, tk.Canvas] = {}
+        self.footer_tab_buttons: dict[str, PixelButton] = {}
         self._stream_job: str | None = None
         self._stream_lines: list[str] = []
         self._visible_root_lines: list[str] = []
@@ -220,11 +221,45 @@ class DiagnoseView(tk.Frame):
 
         footer = tk.Frame(self, bg=MC_PALETTE["stone_mid"])
         footer.pack(fill="x", pady=(10, 0))
+        tk.Frame(footer, bg=MC_PALETTE["stone_rim"], height=2).pack(fill="x", pady=(0, 2))
 
-        PixelButton(footer, text="RUN FORWARD CHAINING", command=self._submit, width=235, height=46, fg=MC_PALETTE["text"]).pack(side="left", padx=(0, 10))
-        PixelButton(footer, text="RESET FIELD FACTS", command=self._clear_all, width=225, height=46, fg=MC_PALETTE["text"]).pack(side="left", padx=6)
-        PixelButton(footer, text="EXPORT REPORT", command=self._export_clicked, width=205, height=46, fg=MC_PALETTE["text"]).pack(side="left", padx=6)
-        PixelButton(footer, text="RULE MANAGER", command=self._admin_clicked, width=205, height=46, fg=MC_PALETTE["text"]).pack(side="right")
+        footer_tabs = tk.Frame(footer, bg=MC_PALETTE["stone_mid"])
+        footer_tabs.pack(fill="x")
+
+        def _select_footer_tab(key: str, action: Callable[[], None]) -> None:
+            for k, b in self.footer_tab_buttons.items():
+                b.set_selected(k == key)
+            action()
+
+        left_footer_tabs = [
+            ("run", "RUN FORWARD CHAINING", 235, self._submit),
+            ("clear", "RESET FIELD FACTS", 225, self._clear_all),
+            ("export", "EXPORT REPORT", 205, self._export_clicked),
+        ]
+        for key, label, w, cb in left_footer_tabs:
+            btn = PixelButton(
+                footer_tabs,
+                text=label,
+                command=lambda k=key, fn=cb: _select_footer_tab(k, fn),
+                width=w,
+                height=46,
+                fg=MC_PALETTE["text"],
+                tab_mode=True,
+            )
+            btn.pack(side="left", padx=(0, 4))
+            self.footer_tab_buttons[key] = btn
+
+        admin_tab = PixelButton(
+            footer_tabs,
+            text="RULE MANAGER",
+            command=lambda: _select_footer_tab("admin", self._admin_clicked),
+            width=205,
+            height=46,
+            fg=MC_PALETTE["text"],
+            tab_mode=True,
+        )
+        admin_tab.pack(side="right")
+        self.footer_tab_buttons["admin"] = admin_tab
 
     @staticmethod
     def _draw_pixel_crop(canvas: tk.Canvas, crop_atom: str, fallback_color: str) -> None:

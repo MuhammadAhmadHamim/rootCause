@@ -131,10 +131,10 @@ class CropExpertApp(tk.Tk):
         self._draw_role_portrait(False)
 
         tabs = [
-            ("diagnose", "Field Journal", 156),
-            ("results", "Inference Rules", 166),
-            ("login", "Knowledge Base", 166),
-            ("admin", "Admin Settings*", 186),
+            ("diagnose", "Field Journal", 150),
+            ("results", "Inference Rules", 160),
+            ("login", "Knowledge Base", 160),
+            ("admin", "Admin Settings*", 176),
         ]
         for key, label, w in tabs:
             btn = PixelButton(
@@ -149,9 +149,18 @@ class CropExpertApp(tk.Tk):
             btn.pack(side="left", padx=(0, 1), pady=(8, 0))
             self.tab_buttons[key] = btn
 
-        PixelButton(
-            strip, text="SIGN OUT", command=self._sign_out, width=110, height=44, fg=MC_PALETTE["red"], font=FONT_BODY_BOLD
-        ).pack(side="right", pady=(8, 2))
+        sign_out_tab = PixelButton(
+            strip,
+            text="SIGN OUT",
+            command=self._sign_out,
+            width=116,
+            height=48,
+            fg=MC_PALETTE["red"],
+            font=FONT_BODY_BOLD,
+            tab_mode=True,
+        )
+        sign_out_tab.pack(side="right", pady=(8, 0))
+        self.tab_buttons["signout"] = sign_out_tab
 
     def _draw_role_portrait(self, is_admin: bool) -> None:
         badge = self._player_badge_canvas
@@ -182,8 +191,7 @@ class CropExpertApp(tk.Tk):
             self.stage,
             on_authenticated=self._handle_login,
             authenticate=self.authenticate,
-            allow_demo=self.authenticate is None,
-            sprites=self.sprites,
+            allow_demo=self.authenticate is None
         )
         self.views["diagnose"] = DiagnoseView(
             self.stage,

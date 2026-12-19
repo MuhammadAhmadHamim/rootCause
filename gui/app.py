@@ -121,14 +121,11 @@ class CropExpertApp(tk.Tk):
         badge = tk.Canvas(strip, width=210, height=56, bg=MC_PALETTE["stone_mid"], highlightthickness=0)
         badge.pack(side="left", padx=(0, 12))
         draw_stone_bevel(badge, 0, 0, 210, 56, fill=MC_PALETTE["slot_bg"], border=3, sunken=True)
-        badge.create_rectangle(10, 10, 46, 46, fill="#D99B66", outline=MC_PALETTE["gold_dark"], width=2)
-        badge.create_rectangle(16, 18, 24, 24, fill="#2B1D0E", outline="")
-        badge.create_rectangle(32, 18, 40, 24, fill="#2B1D0E", outline="")
-        badge.create_rectangle(18, 32, 38, 40, fill="#6B3E26", outline="")
 
         self.player_name_id = badge.create_text(56, 20, text="Field Guest", fill=MC_PALETTE["text"], font=FONT_BODY_BOLD, anchor="w")
         self.player_role_id = badge.create_text(56, 39, text="Farmer Module", fill=MC_PALETTE["muted"], font=FONT_SMALL, anchor="w")
         self._player_badge_canvas = badge
+        self._draw_role_portrait(False)
 
         tabs = [
             ("diagnose", "Field Journal", 150),
@@ -151,6 +148,36 @@ class CropExpertApp(tk.Tk):
         PixelButton(
             strip, text="SIGN OUT", command=self._sign_out, width=110, height=44, fg=MC_PALETTE["red"], font=FONT_BODY_BOLD
         ).pack(side="right", pady=(8, 0))
+
+    def _draw_role_portrait(self, is_admin: bool) -> None:
+        badge = self._player_badge_canvas
+        badge.delete("portrait")
+
+        # 36x36 portrait frame at (10, 10, 46, 46)
+        badge.create_rectangle(10, 10, 46, 46, fill="#2B1D0E", outline=MC_PALETTE["gold_dark"], width=2, tags="portrait")
+
+        if is_admin:
+            # Herobrine: classic head + dark brown hair + solid glowing white eyes
+            badge.create_rectangle(12, 12, 44, 44, fill="#D99B66", outline="", tags="portrait")
+            badge.create_rectangle(12, 12, 44, 21, fill="#4E3019", outline="", tags="portrait")
+            badge.create_rectangle(12, 21, 16, 25, fill="#4E3019", outline="", tags="portrait")
+            badge.create_rectangle(40, 21, 44, 25, fill="#4E3019", outline="", tags="portrait")
+            # Glowing eyes with soft outer highlight
+            badge.create_rectangle(15, 25, 25, 32, fill="#DFF7FF", outline="", tags="portrait")
+            badge.create_rectangle(31, 25, 41, 32, fill="#DFF7FF", outline="", tags="portrait")
+            badge.create_rectangle(16, 26, 24, 31, fill="#FFFFFF", outline="", tags="portrait")
+            badge.create_rectangle(32, 26, 40, 31, fill="#FFFFFF", outline="", tags="portrait")
+            badge.create_rectangle(21, 36, 35, 40, fill="#8C543A", outline="", tags="portrait")
+        else:
+            # Villager: tan head, heavy unibrow, dark eyes, protruding nose block
+            badge.create_rectangle(12, 12, 44, 44, fill="#C58B63", outline="", tags="portrait")
+            badge.create_rectangle(13, 21, 43, 25, fill="#7D5035", outline="", tags="portrait")
+            badge.create_rectangle(16, 25, 22, 30, fill="#2B1D0E", outline="", tags="portrait")
+            badge.create_rectangle(34, 25, 40, 30, fill="#2B1D0E", outline="", tags="portrait")
+            # Nose block
+            badge.create_rectangle(24, 27, 32, 37, fill="#9E6544", outline="#6E4229", width=1, tags="portrait")
+            # Mouth / mustache band
+            badge.create_rectangle(20, 38, 36, 42, fill="#6E4229", outline="", tags="portrait")
 
     def _init_views(self) -> None:
         self.views["login"] = LoginView(
@@ -186,6 +213,7 @@ class CropExpertApp(tk.Tk):
     # ------------------------------------------------------------ session / roles
     def _refresh_role_ui(self) -> None:
         self._player_badge_canvas.itemconfigure(self.player_name_id, text=self.session.username)
+        self._draw_role_portrait(self.session.is_admin)
         admin_btn = self.tab_buttons["admin"]
         if self.session.is_admin:
             self._player_badge_canvas.itemconfigure(self.player_role_id, text="Admin Module", fill=MC_PALETTE["green"])
@@ -513,7 +541,6 @@ class CropExpertApp(tk.Tk):
             return
 
         target.tkraise()
-
 
 if __name__ == "__main__":
     CropExpertApp().mainloop()

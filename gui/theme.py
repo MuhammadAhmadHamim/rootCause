@@ -51,6 +51,9 @@ _TIP_COLORS: dict[str, str] = {
     MC_PALETTE["red"]: "#FFC4C4",
 }
 
+_COBBLE_SHADES: tuple[str, ...] = ("#43454A", "#56595F", "#34363A", "#64676E")
+_SLAB_SHADES: tuple[str, ...] = ("#8E9299", "#7C8087", "#9CA0A8")
+
 
 class SpriteCache:
     """Loads and caches resized PhotoImage sprites (with graceful fallback)."""
@@ -117,6 +120,91 @@ def draw_stone_bevel(
     canvas.create_rectangle(
         x1 + border, y1 + border, x2 - border, y2 - border, fill=fill, outline="", tags=tags
     )
+
+
+def draw_cobble_slab_border(
+    canvas: tk.Canvas,
+    x1: int,
+    y1: int,
+    x2: int,
+    y2: int,
+    fill: str = MC_PALETTE["stone_mid"],
+    rail_thickness: int = 12,
+    tags: str | tuple[str, ...] = (),
+) -> None:
+    """Draws horizontal stone-slab rails along top/bottom with cobblestone sides and corners."""
+    w = max(0, x2 - x1)
+    h = max(0, y2 - y1)
+    if w == 0 or h == 0:
+        return
+
+    t = max(8, min(rail_thickness, min(w, h) // 3))
+
+    # Outer dark mortar frame + interior fill
+    canvas.create_rectangle(x1, y1, x2, y2, fill=MC_PALETTE["stone_rim"], outline="", tags=tags)
+    canvas.create_rectangle(x1 + t, y1 + t, x2 - t, y2 - t, fill=fill, outline="", tags=tags)
+    canvas.create_rectangle(
+        x1 + t, y1 + t, x2 - t, y2 - t, outline=MC_PALETTE["stone_rim"], width=2, tags=tags
+    )
+
+    # Top and bottom horizontal stone-slab rails (two staggered courses when tall enough)
+    slab_w = 34
+    course_h = max(4, t // 2)
+    for rail_y, flip in ((y1, 0), (y2 - t, 1)):
+        for row in range(2):
+            ry1 = rail_y + row * course_h
+            ry2 = rail_y + t if row == 1 else ry1 + course_h
+            offset = ((row + flip) % 2) * (slab_w // 2)
+            cur_x = x1 - offset
+            idx = row + flip
+            while cur_x < x2:
+                sx1 = max(x1, cur_x)
+                sx2 = min(x2, cur_x + slab_w)
+                if sx2 > sx1 + 1:
+                    tone = _SLAB_SHADES[idx % len(_SLAB_SHADES)]
+                    canvas.create_rectangle(
+                        sx1 + 1, ry1 + 1, sx2 - 1, ry2 - 1,
+                        fill=tone, outline=MC_PALETTE["stone_rim"], width=1, tags=tags,
+                    )
+                    # Top slab bevel highlight and bottom mortar shadow
+                    canvas.create_line(
+                        sx1 + 1, ry1 + 1, sx2 - 2, ry1 + 1, fill="#C5C9D1", width=1, tags=tags
+                    )
+                    canvas.create_line(
+                        sx1 + 1, ry2 - 1, sx2 - 1, ry2 - 1, fill="#3D4045", width=1, tags=tags
+                    )
+                cur_x += slab_w
+                idx += 1
+
+    # Left and right vertical cobblestone side rails
+    cobble_h = 16
+    for rail_x, side in ((x1, 0), (x2 - t, 1)):
+        cur_y = y1 + t
+        idx = side
+        while cur_y < y2 - t:
+            cy1 = cur_y
+            cy2 = min(y2 - t, cur_y + cobble_h + ((idx % 3) - 1) * 2)
+            if cy2 > cy1 + 2:
+                tone = _COBBLE_SHADES[idx % len(_COBBLE_SHADES)]
+                canvas.create_rectangle(
+                    rail_x + 1, cy1 + 1, rail_x + t - 1, cy2 - 1,
+                    fill=tone, outline=MC_PALETTE["stone_rim"], width=1, tags=tags,
+                )
+                canvas.create_line(
+                    rail_x + 1, cy1 + 1, rail_x + t - 2, cy1 + 1, fill="#7E828A", width=1, tags=tags
+                )
+            cur_y = cy2
+            idx += 1
+
+    # Corner cobblestone anchors locking the slab rails together
+    for cx, cy in ((x1, y1), (x2 - t, y1), (x1, y2 - t), (x2 - t, y2 - t)):
+        canvas.create_rectangle(
+            cx, cy, cx + t, cy + t,
+            fill="#6C7078", outline=MC_PALETTE["stone_rim"], width=2, tags=tags,
+        )
+        canvas.create_rectangle(
+            cx + 2, cy + 2, cx + t - 3, cy + 4, fill="#B2B7C0", outline="", tags=tags
+        )
 
 
 # --------------------------------------------------------------------------- #
@@ -220,7 +308,7 @@ def themed_check(
 # Panels, buttons, bars
 # --------------------------------------------------------------------------- #
 class PixelPanel(tk.Canvas):
-    """Resizable stone-beveled panel with an optional gold header bar."""
+    """Resizable cobblestone + stone-slab paneled frame with an optional gold header bar."""
 
     def __init__(
         self,
@@ -243,29 +331,33 @@ class PixelPanel(tk.Canvas):
     def _on_resize(self, event: tk.Event[tk.Misc]) -> None:
         w, h = max(event.width, 40), max(event.height, 40)
         self.delete("chrome")  # redraw cleanly instead of stacking items on every resize
-        draw_stone_bevel(self, 0, 0, w, h, fill=self._fill, border=4, sunken=False, tags="chrome")
+        rail = 12
+        draw_cobble_slab_border(
+            self, 0, 0, w, h, fill=self._fill, rail_thickness=rail, tags="chrome"
+        )
 
-        top_offset = self._pad
+        inset = max(self._pad, rail + 4)
+        top_offset = inset
         if self._title:
             bar_h = 28
             self.create_rectangle(
-                6, 6, w - 6, 6 + bar_h,
+                inset, rail + 2, w - inset, rail + 2 + bar_h,
                 fill=MC_PALETTE["plaque_bg"],
                 outline=MC_PALETTE["stone_rim"],
                 tags="chrome",
             )
             shadow_text(
-                self, 14, 6 + bar_h // 2, self._title.upper(), self._title_color,
+                self, inset + 8, rail + 2 + bar_h // 2, self._title.upper(), self._title_color,
                 FONT_HEADER, anchor="w", tags="chrome", offset=1,
             )
-            top_offset = 6 + bar_h + 8
+            top_offset = rail + 2 + bar_h + 8
 
         self.tag_lower("chrome")
-        self.coords(self._window_id, self._pad, top_offset)
+        self.coords(self._window_id, inset, top_offset)
         self.itemconfigure(
             self._window_id,
-            width=max(w - self._pad * 2, 20),
-            height=max(h - top_offset - self._pad, 20),
+            width=max(w - inset * 2, 20),
+            height=max(h - top_offset - inset, 20),
         )
 
 
